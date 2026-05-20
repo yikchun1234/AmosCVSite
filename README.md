@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Responsive-Mobile_First-5A0FC8?style=for-the-badge" alt="Responsive">
   <img src="https://img.shields.io/badge/HTML5_Canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="Canvas API">
   <img src="https://img.shields.io/badge/Web_Animations-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS Animations">
-  <img src="https://img.shields.io/badge/License-Non--Commercial-red?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge" alt="License">
 
   <br><br>
 
