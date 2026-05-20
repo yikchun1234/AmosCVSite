@@ -2,10 +2,28 @@
   <h1>👨‍💻 Amos Tan - Interactive CV & Portfolio</h1>
   <p><i>A beautifully crafted, bilingual, and fully responsive personal portfolio website built with pure HTML, CSS, and Vanilla JavaScript.</i></p>
   
+  <a href="https://amosportfolio.us.ci/">
+    <img src="https://img.shields.io/badge/🔥_LIVE_CV-amosportfolio.us.ci-FF416C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live View">
+  </a>
+  
+  <br>
+
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="Vanilla JS">
+  <img src="https://img.shields.io/badge/Zero--Build-HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="Zero Build">
+  
+  <br>
+  
   <img src="https://img.shields.io/badge/Responsive-Mobile_First-5A0FC8?style=for-the-badge" alt="Responsive">
+  <img src="https://img.shields.io/badge/HTML5_Canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="Canvas API">
+  <img src="https://img.shields.io/badge/Web_Animations-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS Animations">
+  <img src="https://img.shields.io/badge/License-Non--Commercial-red?style=for-the-badge" alt="License">
+
+  <br><br>
+
+  <img src="https://img.shields.io/github/last-commit/yikchun1234/AmosCVSite?style=for-the-badge" alt="Last Commit">
+  <img src="https://img.shields.io/github/repo-size/yikchun1234/AmosCVSite?style=for-the-badge" alt="Repo Size">
 </div>
 
 ---
