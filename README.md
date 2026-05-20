@@ -3,7 +3,7 @@
   <p><i>A beautifully crafted, bilingual, and fully responsive personal portfolio website built with pure HTML, CSS, and Vanilla JavaScript.</i></p>
   
   <a href="https://amosportfolio.us.ci/">
-    <img src="https://img.shields.io/badge/🔥_LIVE_CV-amosportfolio.us.ci-FF416C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live View">
+    <img src="https://img.shields.io/badge/🔥_LIVE_APP-amosportfolio.us.ci-FF416C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live View">
   </a>
   
   <br>
