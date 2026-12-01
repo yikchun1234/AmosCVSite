@@ -1034,9 +1034,9 @@ function initSwarm(){
     ctx.clearRect(0,0,SWARM.W,SWARM.H);
     const t=performance.now()*.001,m=SWARM.main;
 
-    // main cursor: follows the pointer, or gently drifts on touch
-    if(!SWARM.coarse && SWARM.mouse.on){ m.tx=SWARM.mouse.x; m.ty=SWARM.mouse.y; }
-    else { m.tx=SWARM.W*.5+Math.cos(t*.5)*SWARM.W*.13; m.ty=SWARM.H*.6+Math.sin(t*.7)*SWARM.H*.07; }
+    // main cursor: follows the pointer / finger; no idle drifting on touch
+    if(SWARM.mouse.on){ m.tx=SWARM.mouse.x; m.ty=SWARM.mouse.y; }
+    else if(!SWARM.coarse){ m.tx=SWARM.W*.5+Math.cos(t*.5)*SWARM.W*.13; m.ty=SWARM.H*.6+Math.sin(t*.7)*SWARM.H*.07; }
     m.vx=(m.tx-m.x)*.14; m.vy=(m.ty-m.y)*.14;
     m.x+=m.vx; m.y+=m.vy;
     if(Math.hypot(m.vx,m.vy)>.3) m.hd=Math.atan2(m.vy,m.vx)+Math.PI/2;
