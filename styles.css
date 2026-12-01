@@ -41,6 +41,27 @@ button,input{font-family:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 
+/* ===== custom mission-control scrollbar (acid-lime) ===== */
+html{scrollbar-color:var(--signal-dim) var(--ink-2);scrollbar-width:thin}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{
+  background:var(--ink-2);
+  border-left:1px solid var(--line-soft);
+}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--signal) 0%,var(--signal) 40%,rgba(198,255,46,.55) 100%);
+  border:2px solid var(--ink-2);
+  border-radius:0;
+  box-shadow:inset 0 0 0 1px rgba(198,255,46,.25),0 0 8px var(--signal-glow);
+  min-height:40px;
+}
+::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,var(--signal-2) 0%,var(--signal) 100%);
+  box-shadow:inset 0 0 0 1px var(--signal),0 0 12px var(--signal-glow);
+}
+::-webkit-scrollbar-thumb:active{background:var(--signal-2)}
+::-webkit-scrollbar-corner{background:var(--ink-2)}
+
 /* subtle grid backdrop */
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
