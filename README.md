@@ -52,7 +52,7 @@ No frameworks, no build step, no dependencies. Open `index.html` and it runs.
 | --- | --- | --- |
 | 1. Boot / Hero | `BOOT` | Intro, rotating role titles, live telemetry readout, CTAs |
 | 2. Experience | `LOGS` | Career timeline (SF Express, Sense Embroidery, MAP, and more) |
-| 3. Projects | `BUILDS` | Selected open-source projects with direct GitHub links |
+| 3. Projects | `BUILDS` | Selected work — public repositories with source links, private projects marked `PRIVATE` |
 | 4. Skills | `STACK` | Categorized capability matrix + proficiency radar |
 | 5. About | `PROFILE` | Profile, stats, education, certifications, languages |
 | 6. Contact | `UPLINK` | Email (one-click copy), LinkedIn, GitHub |

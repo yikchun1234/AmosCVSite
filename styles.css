@@ -282,12 +282,16 @@ main{position:relative;z-index:1}
 .proj-top{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;color:var(--muted-2)}
 .proj-status{color:var(--signal);display:flex;align-items:center;gap:.4rem}
 .proj-status i{width:5px;height:5px;border-radius:50%;background:var(--signal)}
+.proj-status--private{color:var(--muted)}
+.proj-status--private i{background:var(--muted-2);border-radius:1px}
 .proj h3{font-size:clamp(1.2rem,2.5vw,1.6rem);margin:1.6rem 0 .7rem;letter-spacing:-.02em;line-height:1.15}
 .proj p{color:var(--muted);font-size:.9rem;line-height:1.7;margin:0;flex:1}
 .proj-foot{display:flex;justify-content:space-between;align-items:center;margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--line-soft)}
 .proj-link{font-family:var(--font-mono);font-size:.7rem;color:var(--signal);display:inline-flex;align-items:center;gap:.5rem}
 .proj-link .arw{transition:transform .3s var(--ease)}
 .proj:hover .proj-link .arw{transform:translate(4px,-4px)}
+.proj-link--locked{color:var(--muted-2);cursor:default}
+.proj-link--locked .lock-ico{font-size:.8rem;line-height:1}
 .proj-tags{display:flex;gap:.4rem;flex-wrap:wrap}
 
 /* ============================================================

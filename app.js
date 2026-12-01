@@ -179,6 +179,42 @@ const DATA = {
       desc:{en:"A single-file browser puzzle game with multiple selectable challenge levels and a God Mode level selector.",zh:"单文件浏览器解谜游戏，包含多个可选挑战关卡与 God Mode 关卡选择器。"},
       tags:["HTML","Game","Logic"],
       link:"https://github.com/yikchun1234/challengergame", linkLabel:"GITHUB"
+    },
+    {
+      id:"09", status:{en:"PRIVATE",zh:"私人项目"}, private:true,
+      title:{en:"Obsidian Vault — AI Knowledge Base",zh:"Obsidian 知识库 — AI 驱动"},
+      desc:{en:"A personal knowledge base powered by Obsidian + AI. Flat-index design for one-step lookup, Dataview auto-views, and automated GitHub sync — the AI reads one file and finds any note instantly.",zh:"由 Obsidian + AI 驱动的个人知识库。扁平索引一步到位、Dataview 自动视图与 GitHub 自动同步 —— AI 读一个文件即可瞬时找到任意笔记。"},
+      tags:["Obsidian","AI","Dataview","Sync"]
+    },
+    {
+      id:"10", status:{en:"PRIVATE",zh:"私人项目"}, private:true,
+      title:{en:"Wedding Blessing Wall",zh:"婚礼祝福墙"},
+      desc:{en:"Guest photo & message wall for a banquet LED screen: QR upload, auto-play display, admin moderation and CSV/ZIP export. Cloudflare Workers + R2 + Turnstile.",zh:"婚宴大屏宾客照片与祝福墙：扫码上传、自动轮播展示、后台审核与 CSV/ZIP 导出。基于 Cloudflare Workers + R2 + Turnstile。"},
+      tags:["Cloudflare","R2","Full Stack"]
+    },
+    {
+      id:"11", status:{en:"PRIVATE",zh:"私人项目"}, private:true,
+      title:{en:"AI Assistant Web",zh:"AI 助手网页"},
+      desc:{en:"A full-featured AI assistant on Cloudflare Workers AI. Password-protected chat where the AI reads files, runs Python and controls a browser — all in real time.",zh:"基于 Cloudflare Workers AI 的全功能助手。密码保护的对话中，AI 可实时读文件、运行 Python 并操控浏览器。"},
+      tags:["Cloudflare","LLM","Agents"]
+    },
+    {
+      id:"12", status:{en:"PRIVATE",zh:"私人项目"}, private:true,
+      title:{en:"Wedding Invitations",zh:"婚礼请柬"},
+      desc:{en:"20 unique, data-driven wedding invitation themes with scroll animations, opening ceremonies and real-time content from Cloudflare D1.",zh:"20 套数据驱动的婚礼请柬主题，含滚动动画、开场仪式与来自 Cloudflare D1 的实时内容。"},
+      tags:["Cloudflare D1","Animation","Web"]
+    },
+    {
+      id:"13", status:{en:"PRIVATE",zh:"私人项目"}, private:true,
+      title:{en:"SQL Code Library",zh:"SQL 代码库"},
+      desc:{en:"A curated library of production SQL scripts and queries from real database work (MAPINFO & SF systems) — tuning, migration and reporting patterns.",zh:"来自真实数据库工作（MAPINFO 与 SF 系统）的生产级 SQL 脚本与查询合集 —— 涵盖调优、迁移与报表模式。"},
+      tags:["SQL Server","Data","Queries"]
+    },
+    {
+      id:"14", status:{en:"PRIVATE",zh:"私人项目"}, private:true,
+      title:{en:"Cloud Sync API",zh:"云同步 API"},
+      desc:{en:"A lightweight, secure, ephemeral sync backend on Cloudflare Workers + D1. Transfers data across devices using temporary 5-digit PINs — no accounts, no traces.",zh:"基于 Cloudflare Workers + D1 的轻量、安全、临时同步后端。用 5 位临时 PIN 跨设备传输数据 —— 无需账号、不留痕迹。"},
+      tags:["Cloudflare","D1","API","Security"]
     }
   ],
 
@@ -303,12 +339,14 @@ function renderProjects(){
   $('#projects-grid').innerHTML = DATA.projects.map(p=>`
     <article class="proj">
       <div class="proj-top"><span>${p.id} / ${LANG==='zh'?'项目':'PROJECT'}</span>
-        <span class="proj-status"><i></i>${pick(p.status)}</span></div>
+        <span class="proj-status${p.private?' proj-status--private':''}"><i></i>${pick(p.status)}</span></div>
       <h3>${pick(p.title)}</h3>
       <p>${pick(p.desc)}</p>
       <div class="proj-foot">
         <div class="proj-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-        <a class="proj-link" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel} <span class="arw">↗</span></a>
+        ${p.link
+          ? `<a class="proj-link" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel} <span class="arw">↗</span></a>`
+          : `<span class="proj-link proj-link--locked">${LANG==='zh'?'源码私密':'SOURCE PRIVATE'} <span class="lock-ico">▣</span></span>`}
       </div>
     </article>`).join('');
   $('#proj-count').textContent = `${DATA.projects.length} ${LANG==='zh'?'个精选':'SELECTED'}`;
