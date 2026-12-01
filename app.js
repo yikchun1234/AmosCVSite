@@ -1073,7 +1073,7 @@ function initSwarm(){
     arrow(m.x,m.y,m.hd,1.12,'rgba(198,255,46,.98)',true,t);
     ctx.font='8px "IBM Plex Mono",monospace';
     ctx.fillStyle='rgba(198,255,46,.7)';
-    ctx.fillText('AMOS',m.x+12,m.y-5);
+    ctx.fillText('main',m.x+12,m.y-5);
 
     SWARM.raf=requestAnimationFrame(loop);
   };
