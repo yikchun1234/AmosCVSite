@@ -781,24 +781,54 @@ const Builder={
     // draw: diagonal across the element
     return [r.left+r.width*p, r.top+r.height*(0.15+0.7*p)];
   },
+  // finish an item instantly (reveal full content) — used when it scrolls off
+  // screen before a worker could build it, so it never clogs the queue
+  finish(it){
+    it.state='done'; it.p=1;
+    it.el.style.setProperty('--p','1');
+    it.el.classList.add('locked');
+    if(it.isText) it.el.innerHTML=it.full;
+    if(it.worker){ SWARM.release(it.worker); it.worker=null; }
+  },
   tick(now){
     const sw=this.swarm;
     // assign queued jobs to idle cursors (one cursor per element). Start on claim.
+    // Off-screen items are revealed instantly so they never clog the queue.
+    // On-screen items are picked by distance to viewport centre, so the section
+    // you're actually looking at builds first instead of starving behind others.
     if(sw){
-      for(let q=0;q<this.queue.length;){
+      // 1) flush any queued item that has scrolled off screen
+      for(let q=this.queue.length-1;q>=0;q--){
         const it=this.queue[q];
         const r=it.el.getBoundingClientRect();
         it.r=r;
-        const onScreen=r.bottom>0 && r.top<innerHeight;
-        if(!onScreen){ q++; continue; } // only work on-screen elements
+        if(!(r.bottom>0 && r.top<innerHeight)){
+          this.finish(it);
+          this.queue.splice(q,1);
+        }
+      }
+      // 2) keep claiming workers for the most central on-screen item
+      const mid=innerHeight*0.5;
+      while(true){
+        let best=-1,bestD=Infinity,bestR=null;
+        for(let q=0;q<this.queue.length;q++){
+          const it=this.queue[q];
+          const r=it.el.getBoundingClientRect();
+          it.r=r;
+          if(!(r.bottom>0 && r.top<innerHeight)) continue;
+          const d=Math.abs((r.top+r.bottom)/2-mid);
+          if(d<bestD){ bestD=d; best=q; bestR=r; }
+        }
+        if(best<0) break;
         const cur=sw.claim();
         if(!cur) break; // no free cursor; wait
-        it.worker=cur; it.state='building'; it.start=now; cur.job=it;
-        this.queue.splice(q,1);
+        const it=this.queue[best];
+        it.r=bestR; it.worker=cur; it.state='building'; it.start=now; cur.job=it;
+        this.queue.splice(best,1);
       }
     } else {
       // no swarm (reduced motion) — run immediately
-      for(const it of this.queue){ it.state='building'; it.start=now; }
+      for(const it of this.queue){ this.finish(it); }
       this.queue=[];
     }
 
@@ -902,16 +932,20 @@ function initSwarm(){
   }));
   Builder.swarm=SWARM;
 
-  // spawn a worker out of the main cursor
+  // spawn a worker out of the main cursor. When none are idle, retarget a
+  // worker that is on its way home so a pending queue never starves.
   SWARM.claim=function(){
-    const active=this.c.filter(w=>w.state!=='idle').length;
+    const active=this.c.filter(w=>w.state==='out').length;
     if(active>=this.maxActive) return null;
-    const w=this.c.find(w=>w.state==='idle');
+    let w=this.c.find(w=>w.state==='idle');
+    if(!w) w=this.c.find(w=>w.state==='back'); // reuse a returning worker
     if(!w) return null;
+    if(w.state==='idle'){
+      w.x=this.main.x+(Math.random()-.5)*10;
+      w.y=this.main.y+(Math.random()-.5)*10;
+      w.vx=this.main.vx; w.vy=this.main.vy;
+    }
     w.state='out';w.job=null;
-    w.x=this.main.x+(Math.random()-.5)*10;
-    w.y=this.main.y+(Math.random()-.5)*10;
-    w.vx=this.main.vx; w.vy=this.main.vy;
     return w;
   };
   // send a worker home; it disappears once it reaches the main cursor
