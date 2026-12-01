@@ -1,0 +1,996 @@
+/* ============================================================
+   PORTFOLIO_OS — app logic
+   ALL CONTENT lives in DATA. Edit here to update the site.
+   ============================================================ */
+const DATA = {
+  meta:{ name:"TAN YIK CHUN", years:"12", uptime:"99.9", projects:"12", domains:"4" },
+
+  i18n:{
+    "hud.brand":["AMOS.TAN","AMOS.TAN"],
+    "hud.sub":["PORTFOLIO_OS","PORTFOLIO_OS"],
+    "hero.eyebrow":["SYSTEM ONLINE · AVAILABLE FOR OPPORTUNITIES","系统在线 · 开放新机会"],
+    "hero.intro":[
+      "I build systems that move data — and now systems that put AI to work. ETL pipelines, databases and intelligent platforms at SF Express Malaysia, turning LLMs and agents into real operations. Twelve years from SQL Server internals to AI-driven products.",
+      "我搭建让数据流动的系统 —— 如今也让 AI 真正落地。在顺丰马来西亚构建 ETL 管道、数据库与智能平台，把大模型与智能体变成实际生产力。十二年从 SQL Server 内核走到 AI 驱动的产品。"
+    ],
+    "hero.explore":["EXPLORE SYSTEM","探索系统"],
+    "hero.contact":["INITIATE CONTACT","发起联系"],
+    "hero.readout":["LIVE TELEMETRY","实时遥测"],
+    "hero.location":["BASE","驻地"],
+    "hero.focus":["FOCUS","领域"],
+    "hero.status":["STATUS","状态"],
+    "hero.statusVal":["ACCEPTING WORK","接受工作邀约"],
+    "hero.scroll":["SCROLL TO TRACE SIGNAL","向下滚动追踪信号"],
+    "sec.experienceKicker":["CAREER LOG // TIMELINE","职业日志 // 时间线"],
+    "sec.experience":["EXPERIENCE","工作经历"],
+    "sec.projectsKicker":["SHIPPED ARTIFACTS // SELECTED","已交付作品 // 精选"],
+    "sec.projects":["PROJECTS","项目"],
+    "sec.skillsKicker":["CAPABILITY MATRIX // LOADOUT","能力矩阵 // 装备"],
+    "sec.skills":["SKILL MATRIX","技能矩阵"],
+    "sec.aboutKicker":["OPERATOR PROFILE // BRIEF","操作员档案 // 简介"],
+    "sec.about":["ABOUT","关于我"],
+    "sec.contactKicker":["OPEN CHANNEL // UPLINK READY","通道开启 // 链路就绪"],
+    "skills.radar":["PROFICIENCY SCAN","熟练度扫描"],
+    "about.text":[
+      "I'm a data engineer turned <em>AI implementation strategist</em>. My work lives at the seam between data, systems and intelligence — designing ETL pipelines, keeping mission-critical SQL environments healthy, and building company-wide AI platforms with LLMs and agents. I care about reliability, clean architecture, and AI that actually ships.",
+      "我从数据工程师成长为 <em>AI 落地策略师</em>。我的工作位于数据、系统与智能的交界处 —— 设计 ETL 管道、维护关键 SQL 环境、用大模型与智能体构建全公司级 AI 平台。我在意可靠性、干净的架构，以及真正能上线的 AI。"
+    ],
+    "about.quote":[
+      "“Looking forward to be part of a dynamic, challenging environment where I can fully utilize my skills and acknowledge learnt.”",
+      "“期待加入充满活力、富有挑战的环境，充分发挥我的技能并持续学习成长。”"
+    ],
+    "stat.years":["YEARS IN THE FIELD","行业年限"],
+    "stat.uptime":["SYSTEM UPTIME","系统在线率"],
+    "stat.projects":["PROJECTS SHIPPED","交付项目"],
+    "stat.domains":["DOMAINS MASTERED","涉足领域"],
+    "edu.title":["EDUCATION","教育经历"],
+    "cert.title":["LICENSES & CERTIFICATIONS","证书与认证"],
+    "lang.title":["LANGUAGES","语言能力"],
+    "contact.title":["LET'S BUILD<br><span class='hl'>SOMETHING.</span>","一起创造<br><span class='hl'>点什么。</span>"],
+    "contact.sub":[
+      "Open to AI implementation, data engineering and platform roles — or a good conversation about putting AI to work. My inbox is a direct line.",
+      "开放 AI 落地、数据工程与平台方向的机会，也欢迎聊聊如何让 AI 真正产生价值。我的收件箱是直通线路。"
+    ],
+    "contact.copy":["COPY EMAIL","复制邮箱"],
+    "footer.built":["BUILT WITH CURIOSITY & TOO MUCH COFFEE","由好奇心与过量咖啡驱动"],
+    "cmd.placeholder":["type a command or jump to section...","输入命令或跳转区块..."],
+  },
+
+  nav:[
+    {id:"home",en:"BOOT",zh:"首页"},
+    {id:"experience",en:"LOGS",zh:"经历"},
+    {id:"projects",en:"BUILDS",zh:"项目"},
+    {id:"skills",en:"STACK",zh:"技能"},
+    {id:"about",en:"PROFILE",zh:"关于"},
+    {id:"contact",en:"UPLINK",zh:"联系"},
+  ],
+
+  roles:["AI IMPLEMENTATION STRATEGIST","DATA ENGINEER","SYSTEMS BUILDER","ETL ARCHITECT"],
+
+  experience:[
+    {
+      date:{en:"AUG 2026",zh:"2026年8月"}, to:{en:"PRESENT",zh:"至今"},
+      role:{en:"AI Implementation Strategist",zh:"AI 落地策略师"},
+      org:{en:"SF Express Malaysia",zh:"顺丰速运 马来西亚"},
+      points:[
+        {en:"Leading <b>AI implementation</b> across operations — LLM-based agents, AI for knowledge work and <b>AI-powered development</b> workflows.",zh:"主导运营侧的 <b>AI 落地</b> —— 基于大模型的智能体、AI 知识工作与 <b>AI 辅助开发</b>流程。"},
+        {en:"Built the <b>Company-Wide Intelligent Executive Dashboard Platform</b> — AI-driven operations analytics with FastAPI, BI and data visualization.",zh:"构建 <b>全公司智能经营看板平台</b> —— 基于 FastAPI、BI 与数据可视化的 AI 驱动运营分析。"},
+        {en:"Applied <b>AI prompting</b>, web scraping and AI model analysis to ship real solutions; earned multiple SF Express AI certifications.",zh:"运用 <b>AI 提示工程</b>、网页抓取与模型分析交付真实方案，并取得多项顺丰 AI 认证。"},
+      ],
+      tags:["LLM","AI Agents","FastAPI","AI Prompting","Business Intelligence","Web Scraping"]
+    },
+    {
+      date:{en:"OCT 2025",zh:"2025年10月"}, to:{en:"PRESENT",zh:"至今"},
+      role:{en:"Senior Data Engineer",zh:"高级数据工程师"},
+      org:{en:"SF Express Malaysia",zh:"顺丰速运 马来西亚"},
+      points:[
+        {en:"Designed and optimised <b>ETL pipelines</b> with Visual Studio and <b>SSIS</b>; own SQL Server administration and database maintenance.",zh:"使用 Visual Studio 与 <b>SSIS</b> 设计并优化 <b>ETL 管道</b>，负责 SQL Server 管理与数据库维护。"},
+        {en:"Deployed on <b>Alibaba Cloud</b>; safeguard availability through continuous monitoring, stress testing and leading <b>data migrations</b>.",zh:"部署于 <b>阿里云</b>，通过持续监控、压力测试与主导 <b>数据迁移</b>保障高可用。"},
+        {en:"Applied <b>AI-assisted prompting</b> to accelerate code generation, and support the team as AV operator.",zh:"运用 <b>AI 提示工程</b>加速代码生成，并兼任团队视听技术支持。"},
+      ],
+      tags:["SSIS","SQL Server","ETL","Alibaba Cloud","Data Migration"]
+    },
+    {
+      date:{en:"NOV 2023",zh:"2023年11月"}, to:{en:"OCT 2025",zh:"2025年10月"},
+      role:{en:"Senior Data Engineer",zh:"高级数据工程师"},
+      org:{en:"Sense Embroidery Sdn Bhd",zh:"Sense Embroidery 有限公司"},
+      points:[
+        {en:"Built a cloud database layer on <b>AWS + MySQL</b>; owned ERD design, relationships and query tuning to centralise scattered sources.",zh:"基于 <b>AWS + MySQL</b> 构建云数据库层，负责 ERD 设计、表关系与查询调优，整合分散数据源。"},
+        {en:"Delivered BI dashboards in <b>Looker Studio</b> and <b>Power BI</b> covering ads, customer profiling and SEO — lifting marketing ROI.",zh:"使用 <b>Looker Studio</b> 与 <b>Power BI</b> 交付广告、客户画像与 SEO 仪表板，提升营销投资回报。"},
+        {en:"Automated workflows in <b>HubSpot</b> and <b>Power Automate</b>, integrating Facebook / WhatsApp and scraping leads for sales.",zh:"在 <b>HubSpot</b> 与 <b>Power Automate</b> 搭建自动化流程，集成 Facebook / WhatsApp 并为销售抓取线索。"},
+      ],
+      tags:["AWS","MySQL","Power BI","Looker Studio","HubSpot","Power Automate"]
+    },
+    {
+      date:{en:"OCT 2014",zh:"2014年10月"}, to:{en:"NOV 2023",zh:"2023年11月"},
+      role:{en:"Database Administrator",zh:"数据库管理员"},
+      org:{en:"Map Information Solutions Sdn Bhd",zh:"Map Information Solutions 有限公司"},
+      points:[
+        {en:"Managed core databases — <b>IBM DB2, Oracle, SQL Server, PostGIS</b> — for MAXIS and MCMC at <b>99.9% uptime</b>, leading seamless migrations.",zh:"为 MAXIS、MCMC 管理 <b>IBM DB2、Oracle、SQL Server、PostGIS</b> 核心数据库，保持 <b>99.9% 在线率</b>并主导无缝迁移。"},
+        {en:"Core developer on GIS applications for JUPEM — fibre network tagging and spatial processing in <b>C#, Java and JS</b>.",zh:"作为 JUPEM GIS 应用核心开发者，使用 <b>C#、Java 与 JS</b> 实现光纤网络标注与空间数据处理。"},
+        {en:"Full-stack delivery across front-end and back-end (<b>PHP / Java / C#</b>), plus deployment on Windows Server and Ubuntu.",zh:"覆盖前后端全栈交付（<b>PHP / Java / C#</b>），并在 Windows Server 与 Ubuntu 环境部署。"},
+      ],
+      tags:["DB2","Oracle","PostGIS","C#","Java","GIS","CCNA"]
+    },
+    {
+      date:{en:"FEB 2014",zh:"2014年2月"}, to:{en:"JUL 2014",zh:"2014年7月"},
+      role:{en:"Developer Intern",zh:"开发实习生"},
+      org:{en:"Demgr Solution Sdn Bhd",zh:"Demgr Solution 有限公司"},
+      points:[
+        {en:"Built modules for POS and delivery systems in <b>C#, JavaScript, PHP, HTML/CSS</b>; shipped features and fixed bugs alongside senior devs.",zh:"使用 <b>C#、JavaScript、PHP、HTML/CSS</b> 开发 POS 与配送系统模块，与资深开发者一起交付功能并修复缺陷。"},
+      ],
+      tags:["C#","JavaScript","PHP","POS"]
+    }
+  ],
+
+  projects:[
+    {
+      id:"01", status:{en:"ACTIVE",zh:"进行中"},
+      title:{en:"Intelligent Executive Dashboard Platform",zh:"智能经营看板平台"},
+      desc:{en:"Company-wide AI-driven operations analytics — FastAPI, LLM, BI and data visualization for real-time decisions.",zh:"全公司级 AI 驱动运营分析 —— 融合 FastAPI、大模型、BI 与数据可视化，支撑实时决策。"},
+      tags:["AI Platform","FastAPI","LLM","BI"],
+      link:"https://www.linkedin.com/in/yik-chun-tan-7219332b1/", linkLabel:"LINKEDIN"
+    },
+    {
+      id:"02", status:{en:"ACTIVE",zh:"进行中"},
+      title:{en:"Loot Game Radar",zh:"白嫖雷达"},
+      desc:{en:"Tracks free game giveaways across Steam, Epic and GOG. Multi-language, theme switching and a personal loot library.",zh:"追踪 Steam、Epic、GOG 等平台的免费游戏领取。支持多语言、主题切换与个人游戏库。"},
+      tags:["Web App","API","i18n"],
+      link:"https://github.com/yikchun1234/loot-game-radar", linkLabel:"GITHUB"
+    },
+    {
+      id:"03", status:{en:"ACTIVE",zh:"进行中"},
+      title:{en:"Mahjong & Lami Score Tracker",zh:"麻将与拉米计分器"},
+      desc:{en:"Score and payment tracking for Mahjong and Lami, with intuitive transfer flows and error-proof logic.",zh:"麻将与拉米游戏的计分与支付追踪，提供直观转账流程与防呆逻辑。"},
+      tags:["JavaScript","Logic Design","PWA"],
+      link:"https://github.com/yikchun1234/mahjonglamitracker", linkLabel:"GITHUB"
+    },
+    {
+      id:"04", status:{en:"BUILT",zh:"已构建"},
+      title:{en:"This Portfolio — PORTFOLIO_OS",zh:"本站 — PORTFOLIO_OS"},
+      desc:{en:"An interactive mission-control portfolio built word-by-word by a cursor swarm. Live telemetry, command palette, zero dependencies.",zh:"交互式任务控制台作品集，文字由光标群逐字构建。实时遥测、命令面板、零依赖。"},
+      tags:["Vanilla JS","Canvas","Design"],
+      link:"https://github.com/yikchun1234/AmosCVSite", linkLabel:"SOURCE"
+    },
+    {
+      id:"05", status:{en:"ACTIVE",zh:"进行中"},
+      title:{en:"Pickleball Point Counter",zh:"匹克球计分器"},
+      desc:{en:"A beautifully minimal, zero-build Pickleball scoreboard. A single HTML file that runs entirely in the browser with offline PWA support — standard, 14-point and custom rally scoring with a visual timeline and voice announcements.",zh:"极简、零构建的匹克球计分板。单一 HTML 文件，完全在浏览器运行并支持离线 PWA —— 支持标准、14 分与自定义回合计分，带可视化时间线与语音报分。"},
+      tags:["HTML","JavaScript","PWA"],
+      link:"https://github.com/yikchun1234/pickleball-point-counter", linkLabel:"GITHUB"
+    },
+    {
+      id:"06", status:{en:"ACTIVE",zh:"进行中"},
+      title:{en:"Pickleball DUPR Fair Scheduler",zh:"匹克球 DUPR 公平赛程编排"},
+      desc:{en:"An AI-powered web app that generates fair Round Robin pickleball schedules from DUPR ratings — balancing matchups instantly for event organisers.",zh:"基于 AI 的网页应用，根据 DUPR 评分生成公平的循环赛赛程 —— 为赛事组织者即时平衡对阵。"},
+      tags:["AI","HTML","Scheduling"],
+      link:"https://github.com/yikchun1234/pickleball-dupr-fair-scheduler", linkLabel:"GITHUB"
+    },
+    {
+      id:"07", status:{en:"ACTIVE",zh:"进行中"},
+      title:{en:"SQL Server Health Monitor",zh:"SQL Server 健康监控面板"},
+      desc:{en:"A lightweight, zero-footprint read-only dashboard for real-time SQL Server health, active query analysis and security validation — no agents, no installs.",zh:"轻量、零占用的只读仪表板，实时监控 SQL Server 健康状态、活动查询分析与安全校验 —— 无需代理或安装。"},
+      tags:["Python","HTML","SQL Server","Monitoring"],
+      link:"https://github.com/yikchun1234/lite_db_health_monitor_mssql", linkLabel:"GITHUB"
+    },
+    {
+      id:"08", status:{en:"BUILT",zh:"已构建"},
+      title:{en:"Dynamic Puzzle Game — Remastered",zh:"动态解谜游戏 — 重制版"},
+      desc:{en:"A single-file browser puzzle game with multiple selectable challenge levels and a God Mode level selector.",zh:"单文件浏览器解谜游戏，包含多个可选挑战关卡与 God Mode 关卡选择器。"},
+      tags:["HTML","Game","Logic"],
+      link:"https://github.com/yikchun1234/challengergame", linkLabel:"GITHUB"
+    }
+  ],
+
+  skills:[
+    {name:{en:"Databases & Data Engineering",zh:"数据库与数据工程"},items:["Databases","MS SQL Server","SSIS","ETL","SQL Tuning","Data Migration","MySQL","IBM DB2","Oracle","PostGIS","AWS DB"]},
+    {name:{en:"AI & Programming",zh:"AI 与编程"},items:["AI Implementation","Large Language Models (LLM)","AI Agents","AI Models Analysis","AI for Operations","AI for Knowledge Work","AI Prompting","Web Scraping","AI-Powered Development","FastAPI","C#","Java","JavaScript","PHP"]},
+    {name:{en:"Analytics & Platform",zh:"分析与平台"},items:["Business Intelligence (BI)","Data Visualization","Power BI","Looker Studio","Alibaba Cloud","AWS","Cybersecurity","Visual Studio"]},
+    {name:{en:"Systems & Automation",zh:"系统与自动化"},items:["Windows Server","Ubuntu","HubSpot","Power Automate","CCNA","AV Operations"]}
+  ],
+
+  radar:[
+    {label:"SQL / Data",v:95},{label:"ETL / Pipelines",v:90},{label:"AI / LLM",v:85},
+    {label:"Architecture",v:82},{label:"Cloud",v:76},{label:"BI / Visual",v:84}
+  ],
+
+  stats:[
+    {num:"12",suffix:"+",key:"stat.years"},
+    {num:"99.9",suffix:"%",key:"stat.uptime"},
+    {num:"12",suffix:"+",key:"stat.projects"},
+    {num:"4",suffix:"",key:"stat.domains"}
+  ],
+
+  education:[
+    {en:"BSc Information System Engineering",zh:"信息系统工程学士",metaEn:"Campbell University · Sep 2012 – Oct 2014",metaZh:"Campbell 大学 · 2012年9月 – 2014年10月"},
+    {en:"Diploma, Computer Science / IT (Information System Engineering)",zh:"计算机科学／信息技术文凭（信息系统工程）",metaEn:"TAR UMT · Apr 2010 – Sep 2012",metaZh:"拉曼理工大学 · 2010年4月 – 2012年9月"},
+    {en:"Science Stream",zh:"理科班",metaEn:"SMK Cheras Jaya · Jan 2005 – Dec 2010",metaZh:"SMK Cheras Jaya 中学 · 2005年1月 – 2010年12月"},
+    {en:"Primary School",zh:"小学",metaEn:"SJK (C) Balakong · Jan 1999 – Dec 2005",metaZh:"巴生港华小 · 1999年1月 – 2005年12月"}
+  ],
+
+  certifications:[
+    {en:"中阶认证证书 · 丰芒星·AI办公训练营中阶认证",zh:"中阶认证证书 · 丰芒星·AI办公训练营中阶认证",issuer:"S.F. EXPRESS CO. LTD",date:"Sep 2026",id:"FMC20269"},
+    {en:"初阶认证证书 · 丰芒星·AI办公训练营初阶认证",zh:"初阶认证证书 · 丰芒星·AI办公训练营初阶认证",issuer:"S.F. EXPRESS CO. LTD",date:"Sep 2026",id:"FMC20269"},
+    {en:"中阶领慧智造者",zh:"中阶领慧智造者",issuer:"S.F. EXPRESS CO. LTD",date:"Aug 2026",id:"01452153"},
+    {en:"Claude Code in Action",zh:"Claude Code in Action",issuer:"Anthropic",date:"Jul 2026",id:"kejdtqhvwh92",url:"https://www.anthropic.com"},
+    {en:"Claude Platform 101",zh:"Claude 平台 101",issuer:"Anthropic",date:"Jul 2026",id:"da39o4qr9tva",url:"https://www.anthropic.com"},
+    {en:"Introduction to A.I and Practical Prompting with ChatGPT",zh:"人工智能导论与 ChatGPT 实用提示工程",issuer:"S.F. EXPRESS CO. LTD",date:"Dec 2025",id:"01452153"},
+    {en:"Claude Code 101",zh:"Claude Code 101",issuer:"Anthropic",date:"Jul 2026",id:"dnehbrhx2ayq",url:"https://www.anthropic.com"},
+    {en:"Introduction to Claude Cowork",zh:"Claude Cowork 入门",issuer:"Anthropic",date:"Jul 2026",id:"9gwvi8npzjpv",url:"https://www.anthropic.com"},
+    {en:"Claude 101",zh:"Claude 101",issuer:"Anthropic",date:"Jul 2026",id:"b6466wnbp8qv",url:"https://www.anthropic.com"}
+  ],
+
+  languages:[
+    {en:"Chinese (Mandarin / Cantonese)",zh:"中文（普通话 / 粤语）",v:95},
+    {en:"English",zh:"英语",v:82},
+    {en:"Malay",zh:"马来语",v:70}
+  ],
+
+  contact:{
+    email:"yikchun1234@gmail.com",
+    links:[
+      {label:"LINKEDIN",url:"https://www.linkedin.com/in/yik-chun-tan-7219332b1/"},
+      {label:"GITHUB",url:"https://github.com/yikchun1234"},
+      {label:"EMAIL",url:"mailto:yikchun1234@gmail.com"},
+      {label:"WHATSAPP",url:"https://wa.me/60146413102"}
+    ],
+    terminal:{en:"connection established — ready when you are.",zh:"连接已建立 —— 随时待命。"}
+  },
+
+  commands:[
+    {id:"home",icon:"◈",en:"Boot",zh:"首页",desc:"00 / BOOT"},
+    {id:"experience",icon:"◷",en:"Experience",zh:"工作经历",desc:"01 / LOGS"},
+    {id:"projects",icon:"◇",en:"Projects",zh:"项目",desc:"02 / BUILDS"},
+    {id:"skills",icon:"⌗",en:"Skill Matrix",zh:"技能矩阵",desc:"03 / STACK"},
+    {id:"about",icon:"◉",en:"About",zh:"关于",desc:"04 / PROFILE"},
+    {id:"contact",icon:"↗",en:"Contact",zh:"联系",desc:"05 / UPLINK"},
+    {id:"link:linkedin",icon:"⌘",en:"Open LinkedIn",zh:"打开 LinkedIn",desc:"external"},
+    {id:"link:github",icon:"⌘",en:"Open GitHub",zh:"打开 GitHub",desc:"external"},
+    {id:"action:copy",icon:"⧉",en:"Copy email",zh:"复制邮箱",desc:"clipboard"},
+  ]
+};
+
+/* ============================================================
+   State + helpers
+   ============================================================ */
+let LANG = localStorage.getItem('po-lang') || 'en';
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+const pick = (obj)=> obj[LANG==='zh'?'zh':'en'] ?? obj.en;
+const esc = (s)=>String(s);
+
+/* ============================================================
+   i18n
+   ============================================================ */
+function applyI18n(){
+  $$('[data-i18n]').forEach(el=>{
+    const key = el.dataset.i18n;
+    const pair = DATA.i18n[key];
+    if(!pair) return;
+    el.innerHTML = pair[LANG==='zh'?1:0];
+  });
+  $$('.lang-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.lang===LANG));
+  document.documentElement.lang = LANG==='zh'?'zh-CN':'en';
+  localStorage.setItem('po-lang',LANG);
+}
+
+/* ============================================================
+   Renderers
+   ============================================================ */
+function renderNav(){
+  const hudNav = $('#hud-nav'); const rail = $('#rail');
+  hudNav.innerHTML = DATA.nav.map(n=>`<button data-scroll="${n.id}">${pick({en:n.en,zh:n.zh})}</button>`).join('');
+  rail.innerHTML = DATA.nav.map(n=>`<button data-scroll="${n.id}"><span class="rail-label">${pick({en:n.en,zh:n.zh})}</span><span class="rail-dot"></span></button>`).join('');
+}
+
+function renderTimeline(){
+  $('#timeline').innerHTML = DATA.experience.map(e=>`
+    <div class="tl-item">
+      <div class="tl-node"></div>
+      <div class="tl-date"><b>${pick(e.date)}</b>${pick(e.to)}</div>
+      <div class="tl-body">
+        <h3 class="tl-role">${pick(e.role)}</h3>
+        <div class="tl-org">${pick(e.org)} <span>// ${pick(e.date)} — ${pick(e.to)}</span></div>
+        <ul class="tl-points">${e.points.map(p=>`<li>${pick(p)}</li>`).join('')}</ul>
+        <div class="tl-tags">${e.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+  $('#exp-count').textContent = `${DATA.experience.length} ${LANG==='zh'?'个岗位':'ROLES'} / ${DATA.meta.years}+ YRS`;
+}
+
+function renderProjects(){
+  $('#projects-grid').innerHTML = DATA.projects.map(p=>`
+    <article class="proj">
+      <div class="proj-top"><span>${p.id} / ${LANG==='zh'?'项目':'PROJECT'}</span>
+        <span class="proj-status"><i></i>${pick(p.status)}</span></div>
+      <h3>${pick(p.title)}</h3>
+      <p>${pick(p.desc)}</p>
+      <div class="proj-foot">
+        <div class="proj-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <a class="proj-link" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel} <span class="arw">↗</span></a>
+      </div>
+    </article>`).join('');
+  $('#proj-count').textContent = `${DATA.projects.length} ${LANG==='zh'?'个精选':'SELECTED'}`;
+}
+
+function renderSkills(){
+  $('#skill-groups').innerHTML = DATA.skills.map((g,i)=>`
+    <div class="skill-group">
+      <div class="skill-group-head"><span class="num">0${i+1}</span><h3>${pick(g.name)}</h3><span class="rule"></span></div>
+      <div class="skill-chips">${g.items.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+    </div>`).join('');
+  const total = DATA.skills.reduce((a,g)=>a+g.items.length,0);
+  $('#skill-count').textContent = `${total} ${LANG==='zh'?'项技能':'SKILLS'}`;
+  $('#radar-legend').innerHTML = DATA.radar.map(r=>`<span><i></i>${r.label}</span>`).join('');
+}
+
+function renderAbout(){
+  const grid = $('#stat-grid');
+  grid.innerHTML = DATA.stats.map(s=>`<div class="stat"><div class="stat-num" data-num="${s.num}">0<span class="suffix">${s.suffix}</span></div><div class="stat-label">${DATA.i18n[s.key][LANG==='zh'?1:0]}</div></div>`).join('');
+  $('#edu-block').innerHTML = `<h4>${DATA.i18n['edu.title'][LANG==='zh'?1:0]}</h4>` + DATA.education.map(e=>`
+    <div class="edu-item"><b>${pick(e)}</b><span>${LANG==='zh'?e.metaZh:e.metaEn}</span></div>`).join('');
+  $('#lang-block').innerHTML = `<h4>${DATA.i18n['lang.title'][LANG==='zh'?1:0]}</h4>` + DATA.languages.map(l=>`
+    <div class="lang-row"><span>${pick(l)}</span><div class="lang-bar"><i data-v="${l.v}"></i></div></div>`).join('');
+  $('#cert-block').innerHTML = `<h4>${DATA.i18n['cert.title'][LANG==='zh'?1:0]} <span class="cert-count">${String(DATA.certifications.length).padStart(2,'0')}</span></h4>` +
+    `<div class="cert-grid">` + DATA.certifications.map(c=>{
+      const title=pick(c), meta=`${c.issuer} · ${c.date}` + (c.id?` · ID ${c.id}`:'');
+      return `<div class="cert-item"><span class="cert-badge">◇</span><div class="cert-info"><b>${title}</b><span>${meta}</span></div></div>`;
+    }).join('') + `</div>`;
+  $('#terminal-text').textContent = pick(DATA.contact.terminal);
+  $('#year').textContent = new Date().getFullYear();
+}
+
+function renderContact(){
+  $('#contact-links').innerHTML = DATA.contact.links.map(l=>`
+    <a class="clink" href="${l.url}" ${l.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${l.label} <span class="arw">↗</span></a>`).join('');
+}
+
+function renderAll(){
+  applyI18n(); renderNav(); renderTimeline(); renderProjects(); renderSkills(); renderAbout(); renderContact();
+  setupScrollReveal();
+  setupLangButtons();
+}
+
+function rebuildContent(){
+  applyI18n(); renderNav(); renderTimeline(); renderProjects(); renderSkills(); renderAbout(); renderContact();
+  setupScrollReveal();
+  markBuildables(); requestBuildUpdate();
+}
+
+/* ============================================================
+   Boot sequence
+   ============================================================ */
+function boot(){
+  const lines = ['INITIALIZING SYSTEM...','LOADING CAPABILITY MATRIX...','ESTABLISHING UPLINK...','ALL SYSTEMS NOMINAL █'];
+  const bar = $('#boot-bar'), lineEl = $('#boot-line'), bootEl = $('#boot');
+  const finish=()=>{ bootEl.classList.add('done'); startTypewriter(); if(window.Builder) Builder.start(); };
+  if(reduced){ bootEl.classList.add('done'); if(window.Builder) Builder.start(); return; }
+  let i=0; const step = 420;
+  const t = setInterval(()=>{
+    lineEl.textContent = lines[i];
+    bar.style.width = ((i+1)/lines.length*100)+'%';
+    i++;
+    if(i>=lines.length){
+      clearInterval(t);
+      setTimeout(finish, 380);
+    }
+  }, step);
+}
+
+/* ============================================================
+   Hero typewriter + scramble
+   ============================================================ */
+let typeTimer;
+function startTypewriter(){
+  const el = $('#role-type'); let ri=0, ci=0, deleting=false;
+  clearInterval(typeTimer);
+  typeTimer = setInterval(()=>{
+    const word = DATA.roles[ri];
+    if(!deleting){
+      el.textContent = word.slice(0,++ci);
+      if(ci===word.length){ deleting=true; ci=word.length; clearInterval(typeTimer); typeTimer=setInterval(()=>{
+        el.textContent = word.slice(0,--ci);
+        if(ci===0){ clearInterval(typeTimer); deleting=false; ri=(ri+1)%DATA.roles.length; startTypewriter(); }
+      },45); }
+    }
+  },90);
+}
+function scrambleName(){
+  if(reduced) return;
+  const el = $('#hero-name'); const text = el.dataset.name;
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ!<>-_\\/[]{}—=+*^?#';
+  let iter=0; const total=26;
+  const t=setInterval(()=>{
+    el.innerHTML = text.split('').map((c,i)=> c===' ' ? ' ' : (i < iter/ total*text.length ? c : chars[Math.floor(Math.random()*chars.length)])).join('');
+    iter++;
+    if(iter>total){ clearInterval(t); el.textContent=text; }
+  },34);
+}
+
+/* ============================================================
+   Canvas: hero data-flow particles
+   ============================================================ */
+let heroRAF, heroW, heroH, heroDpr;
+function initHeroCanvas(){
+  const c = $('#hero-canvas'), ctx = c.getContext('2d');
+  const resize = ()=>{
+    const r=c.getBoundingClientRect(); heroDpr=Math.min(devicePixelRatio||1,2);
+    heroW=r.width; heroH=r.height; c.width=heroW*heroDpr; c.height=heroH*heroDpr; ctx.setTransform(heroDpr,0,0,heroDpr,0,0);
+    makeNodes();
+  };
+  let nodes=[];
+  const makeNodes=()=>{ nodes=Array.from({length:Math.min(46,Math.floor(heroW/26))},()=>({
+    x:Math.random()*heroW, y:Math.random()*heroH,
+    vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25,
+    r:Math.random()*1.6+.5, a:Math.random()*.5+.15
+  })); };
+  const draw=()=>{
+    ctx.clearRect(0,0,heroW,heroH);
+    // faint horizontal signal lines
+    ctx.strokeStyle='rgba(198,255,46,.045)'; ctx.lineWidth=1;
+    for(let y=heroH*0.2;y<heroH;y+=heroH*0.16){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(heroW,y);ctx.stroke(); }
+    nodes.forEach(n=>{
+      n.x+=n.vx; n.y+=n.vy;
+      if(n.x<0||n.x>heroW)n.vx*=-1; if(n.y<0||n.y>heroH)n.vy*=-1;
+      ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(198,255,46,${n.a})`; ctx.fill();
+      // connect nearby
+      nodes.forEach(m=>{ const d=Math.hypot(n.x-m.x,n.y-m.y); if(d<90&&d>0){ ctx.strokeStyle=`rgba(198,255,46,${(1-d/90)*0.06})`;ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke(); } });
+    });
+    heroRAF=requestAnimationFrame(draw);
+  };
+  resize(); window.addEventListener('resize',resize);
+  if(!reduced) draw(); else { /* static frame */ ctx.clearRect(0,0,heroW,heroH); }
+}
+
+/* ============================================================
+   Canvas: waveform
+   ============================================================ */
+function initWave(){
+  const c=$('#wave-canvas'),ctx=c.getContext('2d'); let w,h,dpr,phase=0;
+  const resize=()=>{const r=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
+  const draw=()=>{
+    ctx.clearRect(0,0,w,h); phase+=reduced?0:.06;
+    ctx.beginPath();
+    for(let x=0;x<w;x++){
+      const y=h/2 + Math.sin(x*.05+phase)*h*.18*Math.sin(phase*.4+1) + Math.sin(x*.11-phase*1.6)*h*.06;
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(198,255,46,.9)';ctx.lineWidth=1.4;ctx.stroke();
+    // grid ticks
+    ctx.strokeStyle='rgba(198,255,46,.12)';
+    for(let x=0;x<w;x+=20){ctx.beginPath();ctx.moveTo(x,h/2-3);ctx.lineTo(x,h/2+3);ctx.stroke();}
+    if(!reduced) requestAnimationFrame(draw);
+  };
+  resize();window.addEventListener('resize',resize);draw();
+}
+
+/* ============================================================
+   Canvas: radar
+   ============================================================ */
+function initRadar(){
+  const c=$('#radar-canvas'),ctx=c.getContext('2d'); let size,dpr,prog=0;
+  const resize=()=>{const r=c.getBoundingClientRect();size=r.width;dpr=Math.min(devicePixelRatio||1,2);c.width=size*dpr;c.height=size*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
+  const draw=()=>{
+    const cx=size/2,cy=size/2,R=size*.38;
+    prog=reduced?1:Math.min(1,prog+.08);
+    ctx.clearRect(0,0,size,size);
+    // rings
+    for(let i=1;i<=4;i++){ctx.beginPath();ctx.arc(cx,cy,R*i/4,0,Math.PI*2);ctx.strokeStyle='rgba(141,149,129,.25)';ctx.lineWidth=1;ctx.stroke();}
+    const n=DATA.radar.length, ang=i=>i/n*Math.PI*2-Math.PI/2;
+    // spokes
+    for(let i=0;i<n;i++){ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(ang(i))*R,cy+Math.sin(ang(i))*R);ctx.strokeStyle='rgba(141,149,129,.18)';ctx.stroke();}
+    // polygon
+    ctx.beginPath();
+    DATA.radar.forEach((r,i)=>{const rr=R*(r.v/100)*prog;const x=cx+Math.cos(ang(i))*rr,y=cy+Math.sin(ang(i))*rr;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+    ctx.closePath();ctx.fillStyle='rgba(198,255,46,.12)';ctx.fill();ctx.strokeStyle='rgba(198,255,46,.85)';ctx.lineWidth=1.5;ctx.stroke();
+    // dots
+    DATA.radar.forEach((r,i)=>{const rr=R*(r.v/100)*prog;const x=cx+Math.cos(ang(i))*rr,y=cy+Math.sin(ang(i))*rr;ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fillStyle='#c6ff2e';ctx.fill();});
+    if(prog<1) requestAnimationFrame(draw);
+  };
+  resize();window.addEventListener('resize',()=>{resize();prog=0;draw();});
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){draw();obs.disconnect();}})});
+  obs.observe(c);
+}
+
+/* ============================================================
+   Scroll reveals + active section + counters + language bars
+   ============================================================ */
+function setupScrollReveal(){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+  }),{threshold:.08});
+  $$('.section,.tl-item').forEach(s=>obs.observe(s));
+}
+function setupGlobalScroll(){
+  const spine=$('#spine-fill');
+  const onScroll=()=>{
+    const st=window.scrollY, sh=document.documentElement.scrollHeight-window.innerHeight;
+    spine.style.height=(sh>0?(st/sh*100):0)+'%';
+    let active=DATA.nav[0].id;
+    $$('.section').forEach(s=>{ if(s.getBoundingClientRect().top<=window.innerHeight*.45) active=s.id; });
+    $$('[data-scroll]').forEach(b=>b.classList.toggle('active',b.dataset.scroll===active));
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+function setupCounters(){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target, target=parseFloat(el.dataset.num), suf=el.querySelector('.suffix').outerHTML;
+    if(reduced){el.innerHTML=target+suf;return;}
+    let cur=0; const dur=1100, t0=performance.now();
+    const tick=t=>{const p=Math.min(1,(t-t0)/dur);const val=(1-Math.pow(1-p,3))*target;
+      el.innerHTML=(Number.isInteger(target)?Math.round(val):val.toFixed(1))+suf;
+      if(p<1)requestAnimationFrame(tick);};
+    requestAnimationFrame(tick); obs.unobserve(el);
+  }),{threshold:.5});
+  $$('.stat-num').forEach(el=>obs.observe(el));
+}
+function setupLangBars(){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.lang-bar i',e.target).forEach(b=>b.style.width=b.dataset.v+'%');obs.unobserve(e.target);}}));
+  obs.observe($('#lang-block'));
+}
+function setupChips(){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){
+      const chips=$$('.chip',e.target);
+      chips.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*18));
+      obs.unobserve(e.target);
+    }
+  }),{threshold:.2});
+  $$('.skill-group').forEach(g=>obs.observe(g));
+}
+
+/* ============================================================
+   Language toggle
+   ============================================================ */
+function setupLangButtons(){
+  $$('.lang-btn').forEach(b=>b.addEventListener('click',()=>{
+    const next=b.dataset.lang;
+    if(next===LANG)return;
+    LANG=next; localStorage.setItem('po-lang',LANG);
+    document.documentElement.lang=LANG==='zh'?'zh-CN':'en';
+    rebuildContent(); setupLangButtons();
+    startTypewriter(); setupCounters(); setupLangBars();
+    renderPalette();
+  }));
+}
+
+/* ============================================================
+   Command palette
+   ============================================================ */
+let paletteItems=[], selIdx=0;
+function renderPalette(filter=''){
+  const q=filter.trim().toLowerCase();
+  paletteItems=DATA.commands.filter(c=> !q || c.en.toLowerCase().includes(q) || c.zh.includes(q) || c.desc.toLowerCase().includes(q));
+  const list=$('#palette-list');
+  if(!paletteItems.length){list.innerHTML=`<div class="palette-empty">NO MATCH // ${esc(filter)}</div>`;return;}
+  selIdx=0;
+  list.innerHTML=paletteItems.map((c,i)=>`<button class="palette-item ${i===0?'sel':''}" data-i="${i}"><span class="pico">${c.icon}</span><span>${pick({en:c.en,zh:c.zh})}</span><span class="pdesc">${c.desc}</span></button>`).join('');
+  $$('.palette-item',list).forEach(b=>b.addEventListener('click',()=>runCommand(paletteItems[+b.dataset.i])));
+}
+function openPalette(){ $('#palette').classList.add('on');$('#palette').setAttribute('aria-hidden','false');renderPalette();$('#palette-input').value='';setTimeout(()=>$('#palette-input').focus(),30); }
+function closePalette(){ $('#palette').classList.remove('on');$('#palette').setAttribute('aria-hidden','true');$('#palette-input').blur(); }
+function moveSel(d){ if(!paletteItems.length)return; selIdx=(selIdx+d+paletteItems.length)%paletteItems.length; $$('.palette-item').forEach((b,i)=>b.classList.toggle('sel',i===selIdx)); }
+function runCommand(c){
+  if(!c)return; closePalette();
+  if(c.id.startsWith('link:')){ const map={linkedin:DATA.contact.links[0].url,github:DATA.contact.links[1].url}; window.open(map[c.id.split(':')[1]],'_blank','noopener'); return; }
+  if(c.id==='action:copy'){ copyEmail(); return; }
+  document.getElementById(c.id)?.scrollIntoView({behavior:reduced?'auto':'smooth'});
+}
+function setupPalette(){
+  $('#cmd-trigger').addEventListener('click',openPalette);
+  $('#palette-input').addEventListener('input',e=>renderPalette(e.target.value));
+  $('#palette').addEventListener('click',e=>{if(e.target===$('#palette'))closePalette();});
+  document.addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
+    else if(e.key==='Escape'){closePalette();}
+    else if($('#palette').classList.contains('on')){
+      if(e.key==='ArrowDown'){e.preventDefault();moveSel(1);}
+      if(e.key==='ArrowUp'){e.preventDefault();moveSel(-1);}
+      if(e.key==='Enter'){e.preventDefault();runCommand(paletteItems[selIdx]);}
+    }
+  });
+}
+
+/* ============================================================
+   Crosshair, magnetic buttons, copy, scroll buttons
+   ============================================================ */
+function setupCursor(){
+  if(matchMedia('(pointer:coarse)').matches)return;
+  document.addEventListener('mousemove',e=>{
+    $('#crosshair').classList.add('on');$('#cursor-dot').classList.add('on');
+    $('.ch-x').style.top=e.clientY+'px';$('.ch-y').style.left=e.clientX+'px';
+    $('#ch-coord').style.transform=`translate(${e.clientX+14}px,${e.clientY+14}px)`;
+    $('#ch-coord').textContent=`${(e.clientX/window.innerWidth*100).toFixed(2)} / ${(e.clientY/window.innerHeight*100).toFixed(2)}`;
+    $('#cursor-dot').style.left=e.clientX+'px';$('#cursor-dot').style.top=e.clientY+'px';
+  });
+  document.addEventListener('mouseover',e=>{ if(e.target.closest('button,a'))$('#cursor-dot').classList.add('hot'); else $('#cursor-dot').classList.remove('hot'); });
+}
+function setupMagnetic(){
+  if(reduced||matchMedia('(pointer:coarse)').matches)return;
+  $$('.magnetic').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*.18,y=(e.clientY-r.top-r.height/2)*.25;b.style.transform=`translate(${x}px,${y}px)`;});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+}
+function showToast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function copyEmail(){
+  const email=DATA.contact.email;
+  if(navigator.clipboard) navigator.clipboard.writeText(email).then(()=>showToast('✓ '+email+' — COPIED')).catch(()=>showToast(email));
+  else showToast(email);
+}
+function setupMisc(){
+  $$('[data-scroll]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:reduced?'auto':'smooth'})));
+  $$('[data-cmd]').forEach(b=>b.addEventListener('click',()=>runCommand(DATA.commands.find(c=>c.id===b.dataset.cmd))));
+  $('#copy-mail').addEventListener('click',copyEmail);
+  const menu=$('#menu-toggle'),nav=$('#hud-nav');
+  menu.addEventListener('click',()=>{menu.classList.toggle('open');nav.classList.toggle('mobile-open');});
+  $$('[data-scroll]',nav).forEach(b=>b.addEventListener('click',()=>{menu.classList.remove('open');nav.classList.remove('mobile-open');}));
+  const clock=$('#hud-clock');
+  const tick=()=>{const d=new Date();clock.textContent=d.toLocaleTimeString('en-GB',{hour12:false})+' MY';};
+  tick();setInterval(tick,1000);
+}
+
+/* ============================================================
+   CURSOR-BUILT PAGE — one cursor claims one element and DOES the work.
+   When an element enters the viewport it is queued. An idle cursor
+   claims it and stays until the job is finished: text is typed at the
+   caret, boxes are traced frame-by-frame, decorations are drawn as
+   lines. Each cursor does a different job. Time-driven; finishes even
+   if scrolling stops. Only on-screen elements are worked on.
+   ============================================================ */
+const TYPE_SELECTOR=[
+  '.hero .eyebrow','.hero-intro','.sec-kicker','.sec-title',
+  '.tl-role','.tl-org','.tl-points li','.proj h3','.proj p',
+  '.skill-group-head h3','.about-text','.about-quote','.stat-label','.edu-item b',
+  '.cert-block h4','.cert-info b',
+  '.contact-title','.contact-sub','.clink','.contact-terminal'
+].join(',');
+const BOX_SELECTOR=[
+  '.tl-item','.proj','.stat','.skill-group','.card','.radar-wrap',
+  '.contact-terminal','.readout','.hero-actions','.cert-item'
+].join(',');
+const BUILD_SELECTOR = [
+  '.hero .eyebrow','.hero-name','.hero-role','.hero-intro','.hero-actions','.readout',
+  '.sec-head > *','.tl-item','.proj','.skill-group','.radar-wrap',
+  '.about-text','.about-quote','.stat','.edu-item','.lang-row','.cert-block h4','.cert-item',
+  '.contact-title','.contact-sub','.clink','.contact-terminal','.footer > *'
+].join(',');
+
+// reveal the first n characters of an HTML string while keeping tags balanced
+function typeHTML(full,n){
+  if(n>=full.length) return full;
+  let out='',count=0,i=0,stack=[];
+  while(i<full.length && count<n){
+    if(full[i]==='<'){
+      const j=full.indexOf('>',i);
+      if(j<0)break;
+      const tag=full.slice(i,j+1);
+      out+=tag;
+      if(/^<\//.test(tag)) stack.pop();
+      else if(!/\/>$/.test(tag) && !/^<(br|img|hr|input)\b/i.test(tag)){
+        const m=tag.match(/^<([a-zA-Z0-9]+)/); if(m) stack.push(m[1]);
+      }
+      i=j+1;
+    } else { out+=full[i]; count++; i++; }
+  }
+  for(let k=stack.length-1;k>=0;k--) out+='</'+stack[k]+'>';
+  return out;
+}
+
+const Builder={
+  els:[], items:[], queue:[], active:[], overlay:document.getElementById('build-overlay'),
+  io:null, raf:null, swarm:null,
+  agents:['AMOS','SYS','BUILD','ETL','DATA','SQL','AGENT-7','MOS','NOVA','KAI','REX','ZOE'],
+  init(){
+    const sel=BUILD_SELECTOR+','+TYPE_SELECTOR+','+BOX_SELECTOR;
+    $$(sel).forEach(el=>{ if(!el.hasAttribute('data-build')) el.setAttribute('data-build',''); });
+    this.els=$$('main [data-build]');
+    this.items=this.els.map((el,i)=>{
+      const isText=el.matches(TYPE_SELECTOR);
+      const isBox=!isText && el.matches(BOX_SELECTOR);
+      const job=isText?'type':(isBox?'box':'draw');
+      const n=(el.textContent.length*7+i*13)||1;
+      const rand=s=>{const x=Math.sin(n*s)*10000;return x-Math.floor(x);};
+      const amp=isText?16:44;
+      el.style.setProperty('--sx',((rand(2)*2-1)*amp).toFixed(0)+'px');
+      el.style.setProperty('--sy',((rand(3)*2-1)*amp*.7).toFixed(0)+'px');
+      el.style.setProperty('--sr',((rand(4)*2-1)*(isText?3:8)).toFixed(1)+'deg');
+      const full=isText?el.innerHTML:null;
+      if(isText) el.dataset.full=full;
+      el.style.setProperty('--p','0');
+      el.classList.remove('locked');
+      return {el,i,isText,isBox,job,full,name:this.agents[i%this.agents.length],
+              state:'idle',start:0,dur:0,p:0,r:null,worker:null};
+    });
+    this.active=[];
+    this.queue=[];
+    this.started=false;
+    if(!this.raf){ const loop=now=>{ this.tick(now); this.raf=requestAnimationFrame(loop); }; this.raf=requestAnimationFrame(loop); }
+  },
+  start(){
+    if(this.started) return;
+    this.started=true;
+    this.observe();
+  },
+  observe(){
+    if(reduced){
+      this.items.forEach(it=>{it.state='done';it.p=1;it.el.style.setProperty('--p','1');it.el.classList.add('locked');});
+      return;
+    }
+    if(this.io) this.io.disconnect();
+    this.io=new IntersectionObserver(entries=>{
+      for(const ent of entries){
+        if(!ent.isIntersecting) continue;
+        const it=this.items.find(x=>x.el===ent.target);
+        if(!it||it.state!=='idle') continue;
+        this.io.unobserve(it.el);
+        it.state='queued';
+        const len=(it.full||it.el.textContent||'').length;
+        it.dur=it.isText?Math.min(1700,Math.max(440,len*17)):(it.isBox?720:560);
+        it.start=0; // start when a worker claims it
+        this.queue.push(it);
+      }
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.01});
+    this.items.forEach(it=>{
+      if(it.el.getBoundingClientRect().bottom<0){
+        it.state='done';it.p=1;it.el.style.setProperty('--p','1');it.el.classList.add('locked');
+        if(it.isText) it.el.innerHTML=it.full;
+        this.io.unobserve(it.el);
+      } else this.io.observe(it.el);
+    });
+  },
+  // point where the assigned cursor must be to perform this job at progress p
+  workPoint(it){
+    const r=it.r||it.el.getBoundingClientRect(), p=it.p;
+    if(it.job==='type'){
+      if(it.isText){
+        const w=document.createTreeWalker(it.el,NodeFilter.SHOW_TEXT); let last=null,n;
+        while((n=w.nextNode())) last=n;
+        if(last&&last.nodeValue.length){
+          try{
+            const rg=document.createRange();
+            rg.setStart(last,Math.max(0,last.nodeValue.length-1)); rg.setEnd(last,last.nodeValue.length);
+            const cr=rg.getBoundingClientRect();
+            if(cr.width||cr.height) return [cr.right+1, cr.top+cr.height/2];
+          }catch(e){}
+        }
+      }
+      return [r.left+r.width*p, r.top+r.height*0.5];
+    }
+    if(it.job==='box'){
+      // trace the rectangle perimeter: top edge, right, bottom, left
+      const x=r.left-4,y=r.top-4,w=r.width+8,h=r.height+8,per=2*(w+h),d=p*per;
+      if(d<w) return [x+d,y];
+      if(d<w+h) return [x+w,y+(d-w)];
+      if(d<2*w+h) return [x+w-(d-w-h),y+h];
+      return [x,y+h-(d-2*w-h)];
+    }
+    // draw: diagonal across the element
+    return [r.left+r.width*p, r.top+r.height*(0.15+0.7*p)];
+  },
+  tick(now){
+    const sw=this.swarm;
+    // assign queued jobs to idle cursors (one cursor per element). Start on claim.
+    if(sw){
+      for(let q=0;q<this.queue.length;){
+        const it=this.queue[q];
+        const r=it.el.getBoundingClientRect();
+        it.r=r;
+        const onScreen=r.bottom>0 && r.top<innerHeight;
+        if(!onScreen){ q++; continue; } // only work on-screen elements
+        const cur=sw.claim();
+        if(!cur) break; // no free cursor; wait
+        it.worker=cur; it.state='building'; it.start=now; cur.job=it;
+        this.queue.splice(q,1);
+      }
+    } else {
+      // no swarm (reduced motion) — run immediately
+      for(const it of this.queue){ it.state='building'; it.start=now; }
+      this.queue=[];
+    }
+
+    const active=[];
+    for(const it of this.items){
+      if(it.state!=='building') continue;
+      let p=it.dur>0?(now-it.start)/it.dur:1;
+      p=Math.min(1,Math.max(0,p)); it.p=p;
+      it.el.style.setProperty('--p',p.toFixed(3));
+      if(it.isText){
+        const n=Math.floor(p*(it.full||'').length);
+        it.el.innerHTML=p>=1?it.full:(typeHTML(it.full,n)+(n>0?'<span class="build-caret"></span>':''));
+      }
+      it.r=it.el.getBoundingClientRect();
+      if(p>=1){
+        it.state='done'; it.el.classList.add('locked');
+        it.el.style.setProperty('--p','1');
+        if(it.isText) it.el.innerHTML=it.full;
+        if(it.worker){ SWARM.release(it.worker); it.worker=null; }
+      } else active.push(it);
+    }
+    this.active=active;
+    this.drawOverlay();
+    this.updateStatus();
+  },
+  drawOverlay(){
+    let s='';
+    this.active.filter(a=>a.r&&a.r.width>10&&a.r.height>8).forEach(a=>{
+      const r=a.r,pad=4,p=a.p,nm=a.name,y=r.top+scrollY;
+      if(r.bottom<0||r.top>innerHeight) return; // on-screen only
+      if(a.job==='box'||a.job==='draw'){
+        // frame being traced, revealed by progress
+        const x=r.left-pad,yy=y-pad,w=r.width+pad*2,h=r.height+pad*2,per=2*(w+h),d=p*per;
+        let path=`M${x} ${yy} `;
+        if(d>0){
+          const s1=Math.min(d,w); path+=`L${x+s1} ${yy} `;
+          if(d>w){const s2=Math.min(d-w,h);path+=`L${x+w} ${yy+s2} `;}
+          if(d>w+h){const s3=Math.min(d-w-h,w);path+=`L${x+w-s3} ${yy+h} `;}
+          if(d>2*w+h){const s4=Math.min(d-2*w-h,h);path+=`L${x} ${yy+h-s4} `;}
+        }
+        s+=`<path d="${path}" fill="none" stroke="var(--signal)" stroke-width="1.2" opacity="0.9"/>`;
+      } else {
+        s+=`<rect class="bo-sel" x="${r.left-pad}" y="${y-pad}" width="${r.width+pad*2}" height="${r.height+pad*2}" rx="2" opacity="${(0.25+0.55*Math.sin(p*Math.PI)).toFixed(2)}"/>`;
+      }
+      const tw=nm.length*6.4+12;
+      s+=`<rect class="bo-tag-bg" x="${r.left-pad}" y="${y-pad-16}" width="${tw}" height="15" rx="2"/>`;
+      s+=`<text class="bo-tag" x="${r.left-pad+5}" y="${y-pad-5}">${nm}</text>`;
+    });
+    this.overlay.setAttribute('viewBox',`0 ${scrollY} ${innerWidth} ${innerHeight}`);
+    this.overlay.setAttribute('width',innerWidth);
+    this.overlay.setAttribute('height',scrollY+innerHeight);
+    this.overlay.innerHTML=s;
+  },
+  updateStatus(){
+    const n=this.active.length,st=document.getElementById('build-status');
+    if(!st)return;
+    document.getElementById('bs-agents').textContent=Math.max(1,n+3)+' agents';
+    document.getElementById('bs-tasks').textContent=(n+6)+' tasks in flight';
+  }
+};
+function requestBuildUpdate(){ if(Builder.items.length) Builder.tick(performance.now()); }
+
+function markBuildables(){
+  const sel=BUILD_SELECTOR+','+TYPE_SELECTOR+','+BOX_SELECTOR;
+  $$(sel).forEach(el=>{ if(!el.hasAttribute('data-build')) el.setAttribute('data-build',''); });
+  Builder.init();
+  // after boot, (re)start immediately — e.g. language toggle re-renders content
+  if(document.getElementById('boot')?.classList.contains('done')) Builder.start();
+}
+window.Builder=Builder;
+
+/* ---------- cursor workers: each claims ONE element and stays until done ---------- */
+/* ---------- one main cursor that spawns workers to build, then reels them back in ---------- */
+const SWARM={
+  c:[], W:0,H:0,dpr:1,raf:null,
+  main:{x:0,y:0,vx:0,vy:0,tx:0,ty:0,hd:Math.PI/2},
+  mouse:{x:0,y:0,on:false},lastScroll:0,sv:0,coarse:false,maxActive:6
+};
+function initSwarm(){
+  const cv=$('#swarm-canvas'),ctx=cv.getContext('2d');
+  SWARM.coarse=matchMedia('(pointer:coarse)').matches||innerWidth<700;
+  if(reduced){cv.style.display='none';return;}
+  SWARM.maxActive=SWARM.coarse?4:6;
+  const resize=()=>{
+    SWARM.W=innerWidth; SWARM.H=innerHeight; SWARM.dpr=Math.min(devicePixelRatio||1,2);
+    cv.width=SWARM.W*SWARM.dpr; cv.height=SWARM.H*SWARM.dpr;
+    ctx.setTransform(SWARM.dpr,0,0,SWARM.dpr,0,0);
+  };
+  resize(); addEventListener('resize',resize);
+
+  SWARM.main.x=SWARM.W*.5; SWARM.main.y=SWARM.H*.62;
+  SWARM.main.tx=SWARM.main.x; SWARM.main.ty=SWARM.main.y;
+
+  // worker pool — idle workers are invisible; they spawn from the main cursor
+  const names=['SYS','BUILD','ETL','DATA','SQL','MOS','KAI','NOVA'];
+  const POOL=SWARM.coarse?5:8;
+  SWARM.c=Array.from({length:POOL},(_,i)=>({
+    x:SWARM.main.x,y:SWARM.main.y,vx:0,vy:0,hd:Math.PI/2,
+    job:null,state:'idle',label:names[i%names.length],phase:Math.random()*Math.PI*2,
+    sc:.74+Math.random()*.3
+  }));
+  Builder.swarm=SWARM;
+
+  // spawn a worker out of the main cursor
+  SWARM.claim=function(){
+    const active=this.c.filter(w=>w.state!=='idle').length;
+    if(active>=this.maxActive) return null;
+    const w=this.c.find(w=>w.state==='idle');
+    if(!w) return null;
+    w.state='out';w.job=null;
+    w.x=this.main.x+(Math.random()-.5)*10;
+    w.y=this.main.y+(Math.random()-.5)*10;
+    w.vx=this.main.vx; w.vy=this.main.vy;
+    return w;
+  };
+  // send a worker home; it disappears once it reaches the main cursor
+  SWARM.release=function(w){ if(w && w.state==='out'){ w.job=null; w.state='back'; } };
+
+  const setPointer=(x,y)=>{SWARM.mouse.x=x;SWARM.mouse.y=y;SWARM.mouse.on=true;};
+  if(!SWARM.coarse) addEventListener('mousemove',e=>setPointer(e.clientX,e.clientY),{passive:true});
+  addEventListener('touchstart',e=>{const t=e.touches[0];if(t)setPointer(t.clientX,t.clientY);},{passive:true});
+  addEventListener('touchmove',e=>{const t=e.touches[0];if(t)setPointer(t.clientX,t.clientY);},{passive:true});
+  addEventListener('scroll',()=>{const y=scrollY;SWARM.sv=y-SWARM.lastScroll;SWARM.lastScroll=y;},{passive:true});
+
+  // arrow cursor glyph
+  function arrow(x,y,hd,sc,fill,main,t){
+    if(main){
+      const pr=12+Math.sin(t*3)*2.5;
+      ctx.beginPath();ctx.arc(x,y,pr,0,Math.PI*2);
+      ctx.strokeStyle='rgba(198,255,46,.22)';ctx.lineWidth=1;ctx.stroke();
+    }
+    ctx.save();ctx.translate(x,y);ctx.rotate(hd);ctx.scale(sc,sc);
+    ctx.beginPath();
+    ctx.moveTo(0,0);ctx.lineTo(0,17);ctx.lineTo(4.2,12.6);ctx.lineTo(7.4,20.5);
+    ctx.lineTo(10.2,19);ctx.lineTo(7,11.2);ctx.lineTo(13.2,11.2);ctx.closePath();
+    ctx.fillStyle=fill;ctx.fill();
+    ctx.strokeStyle='rgba(11,13,10,.9)';ctx.lineWidth=1.2;ctx.stroke();
+    ctx.restore();
+  }
+
+  const loop=()=>{
+    ctx.clearRect(0,0,SWARM.W,SWARM.H);
+    const t=performance.now()*.001,m=SWARM.main;
+
+    // main cursor: follows the pointer, or gently drifts on touch
+    if(!SWARM.coarse && SWARM.mouse.on){ m.tx=SWARM.mouse.x; m.ty=SWARM.mouse.y; }
+    else { m.tx=SWARM.W*.5+Math.cos(t*.5)*SWARM.W*.13; m.ty=SWARM.H*.6+Math.sin(t*.7)*SWARM.H*.07; }
+    m.vx=(m.tx-m.x)*.14; m.vy=(m.ty-m.y)*.14;
+    m.x+=m.vx; m.y+=m.vy;
+    if(Math.hypot(m.vx,m.vy)>.3) m.hd=Math.atan2(m.vy,m.vx)+Math.PI/2;
+
+    // workers
+    for(const c of SWARM.c){
+      if(c.state==='out' && !c.job) c.state='back'; // safety: never leave a jobless worker out
+      if(c.state==='out' && c.job){
+        const wp=Builder.workPoint(c.job);
+        c.vx=(wp[0]-c.x)*.34+Math.cos(t*8+c.phase)*.5;
+        c.vy=(wp[1]-c.y)*.34+Math.sin(t*7+c.phase)*.5;
+        if(Math.hypot(c.vx,c.vy)>.3) c.hd=Math.atan2(c.vy,c.vx)+Math.PI/2;
+        c.x+=c.vx; c.y+=c.vy;
+      } else if(c.state==='back'){
+        c.vx=(m.x-c.x)*.22; c.vy=(m.y-c.y)*.22;
+        c.x+=c.vx; c.y+=c.vy;
+        if(Math.hypot(c.x-m.x,c.y-m.y)<9){ c.state='idle'; c.job=null; }
+        if(Math.hypot(c.vx,c.vy)>.3) c.hd=Math.atan2(c.vy,c.vx)+Math.PI/2;
+      }
+    }
+    SWARM.sv*=.88;
+
+    // draw worker cursors first (working = white + label), then the single main cursor on top
+    for(const c of SWARM.c){
+      if(c.state==='idle') continue;
+      const working=c.state==='out' && !!c.job;
+      arrow(c.x,c.y,c.hd,c.sc,working?'rgba(255,255,255,.98)':'rgba(198,255,46,.85)',false,t);
+      if(working){
+        ctx.font='8px "IBM Plex Mono",monospace';
+        ctx.fillStyle='rgba(255,255,255,.85)';
+        ctx.fillText(c.label,c.x+11,c.y-4);
+      }
+    }
+    arrow(m.x,m.y,m.hd,1.12,'rgba(198,255,46,.98)',true,t);
+    ctx.font='8px "IBM Plex Mono",monospace';
+    ctx.fillStyle='rgba(198,255,46,.7)';
+    ctx.fillText('AMOS',m.x+12,m.y-5);
+
+    SWARM.raf=requestAnimationFrame(loop);
+  };
+  loop();
+}
+
+/* ============================================================
+   Init
+   ============================================================ */
+function init(){
+  renderAll();
+  markBuildables(); requestBuildUpdate();
+  boot();
+  scrambleName();
+  initHeroCanvas(); initWave(); initRadar();
+  initSwarm();
+  setupGlobalScroll(); setupCounters(); setupLangBars();
+  setupPalette(); setupCursor(); setupMagnetic(); setupMisc();
+  renderPalette();
+}
+document.addEventListener('DOMContentLoaded',init);

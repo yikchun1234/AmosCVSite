@@ -1,976 +1,192 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>个人简历 / CV - Tan Yik Chun (Amos)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-/* --- 全局设置与变量 --- */
-:root {
-    --primary-color: #e6e6e6;
-    --secondary-color: #a8a8a8;
-    --background-color: #0a0a14;
-    --accent-color: #4a90e2;
-    --glow-color: rgba(74, 144, 226, 0.7);
-    --card-background: rgba(25, 25, 40, 0.7);
-    --font-family-main: 'Fira Code', 'Noto Sans SC', monospace;
-}
-
-/* --- 浅色模式 (Light Theme) 变量覆盖 --- */
-[data-theme="light"] {
-    --primary-color: #1a1a24;
-    --secondary-color: #4a4a4a;
-    --background-color: #f5f7fa;
-    --card-background: rgba(255, 255, 255, 0.85);
-    --accent-color: #0056b3;
-}
-[data-theme="light"] body {
-    background-image: radial-gradient(circle at 20% 80%, rgba(0, 86, 179, 0.05), transparent 30%),
-                      radial-gradient(circle at 80% 30%, rgba(0, 86, 179, 0.05), transparent 30%);
-}
-[data-theme="light"] .company-logo {
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    border: 1px solid #eee;
-}
-[data-theme="light"] .project-card { 
-    border: 1px solid rgba(0, 0, 0, 0.05); 
-}
-
-/* --- 基础样式 --- */
-html {
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-html::-webkit-scrollbar { display: none; }
-
-body {
-    font-family: var(--font-family-main);
-    background-color: var(--background-color);
-    background-image: radial-gradient(circle at 20% 80%, rgba(74, 144, 226, 0.1), transparent 30%),
-                      radial-gradient(circle at 80% 30%, rgba(74, 144, 226, 0.1), transparent 30%);
-    color: var(--primary-color);
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* --- 导航栏样式 --- */
-.navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background: rgba(10, 10, 20, 0.5);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-    transition: top 0.3s;
-}
-[data-theme="light"] .navbar { background: rgba(255, 255, 255, 0.8); }
-
-.nav-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    padding: 1rem 2rem;
-    box-sizing: border-box;
-}
-.nav-logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--primary-color);
-    text-decoration: none;
-}
-.nav-links { display: flex; align-items: center; gap: 1.5rem; }
-.nav-link { color: var(--primary-color); text-decoration: none; font-weight: 500; position: relative; transition: color 0.3s; }
-.hamburger-menu { display: none; } /* Hide on desktop */
-
-/* --- 区块通用样式 --- */
-.full-section {
-    min-height: 100vh;
-    width: 100vw;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    position: relative;
-    overflow-x: hidden;
-    padding: 6rem 2rem;
-    box-sizing: border-box;
-    scroll-snap-align: start;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-.full-section::-webkit-scrollbar { display: none; }
-
-h1, h2, h3, h4 { margin: 0.5rem 0; font-weight: 600; }
-h1 { font-size: 3.5rem; }
-h2 { font-size: 2rem; color: var(--accent-color); }
-h3 { font-size: 1.6rem; }
-h4 { font-size: 1.2rem; color: var(--accent-color); margin-top: 1.5rem; }
-p { font-size: 1.1rem; color: var(--secondary-color); line-height: 1.7; }
-
-/* --- 动画效果 --- */
-@keyframes matrix-typing {
-    from { width: 0; }
-    to { width: 100%; }
-}
-
-@keyframes blink-caret {
-    from, to { border-color: transparent; }
-    50% { border-color: var(--accent-color); }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-.pre-animate { visibility: hidden; }
-
-/* 桌面端打字效果 */
-.typing-effect {
-    display: inline-block;
-    white-space: nowrap;
-    overflow: hidden;
-    border-right: .15em solid var(--accent-color);
-    vertical-align: bottom;
-    animation: matrix-typing 2s steps(40, end) forwards,
-               blink-caret .5s step-end 4 forwards;
-}
-
-/* 移动端淡入效果 */
-.fade-in-effect {
-    display: block;
-    white-space: normal;
-    animation: fadeIn 1.5s ease-in-out forwards;
-}
-
-/* --- 其他组件样式 --- */
-.lang-switcher { display: flex; align-items: center; color: var(--secondary-color); }
-.lang-switcher button { background: none; border: none; color: var(--secondary-color); font-family: var(--font-family-main); font-size: 1rem; cursor: pointer; padding: 0.5rem; transition: color 0.3s; }
-.lang-switcher button:hover { color: var(--primary-color); }
-.lang-switcher button.active { color: var(--accent-color); font-weight: bold; }
-#hero { flex-direction: column; }
-.profile-photo-container { width: 180px; height: 180px; border-radius: 50%; border: 5px solid var(--accent-color); overflow: hidden; margin-bottom: 1.5rem; box-shadow: 0 0 30px rgba(74, 144, 226, 0.5); }
-.profile-photo { width: 100%; height: 100%; object-fit: cover; }
-#hero .bio { max-width: 700px; margin-top: 1rem; font-size: 1.2rem; line-height: 1.8; }
-.scroll-down-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; }
-.scroll-down-indicator span { display: block; width: 20px; height: 20px; border-bottom: 2px solid var(--primary-color); border-right: 2px solid var(--primary-color); transform: rotate(45deg); }
-.experience-section .experience-content { display: flex; flex-direction: row; align-items: stretch; justify-content: center; gap: 4rem; width: 100%; max-width: 1400px; text-align: left; }
-.company-info { flex: 1 1 35%; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.job-details { flex: 1 1 65%; min-width: 0; }
-.company-info, .job-details { padding: 2.5rem; background: var(--card-background); backdrop-filter: blur(10px); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); }
-.company-logo { width: 100px; height: 100px; object-fit: contain; border-radius: 15px; margin-bottom: 1.5rem; background-color: white; padding: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-.job-details .date { font-style: italic; color: var(--accent-color); margin-bottom: 1.5rem; }
-.achievements ul { list-style: none; padding: 0; margin-top: 1rem; }
-.achievements ul li { margin-bottom: 1rem; padding-left: 25px; position: relative; line-height: 1.6; }
-.achievements ul li::before { content: '🚀'; position: absolute; left: 0; font-size: 1.2rem; }
-.achievements ul li strong { color: var(--primary-color); }
-.skills-container { width: 100%; max-width: 1000px; }
-.skill-category { margin: 2.5rem 0; }
-.skills-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
-.skill-category span { background: var(--card-background); color: var(--primary-color); padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 500; }
-.education-container { width: 100%; max-width: 900px; background: var(--card-background); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); }
-.education-entry { margin-bottom: 2rem; }
-.education-entry:last-child { margin-bottom: 0; }
-.certifications { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 2rem; }
-.languages-container { width: 100%; max-width: 800px; background: var(--card-background); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); }
-.language-entry { display: flex; align-items: center; margin-bottom: 1.5rem; }
-.language-entry:last-child { margin-bottom: 0; }
-.lang-name { font-size: 1.2rem; width: 200px; text-align: right; margin-right: 1.5rem; }
-.proficiency-bar-container { flex-grow: 1; background-color: rgba(0, 0, 0, 0.3); border-radius: 5px; height: 20px; overflow: hidden; }
-.proficiency-bar { background-color: var(--accent-color); height: 100%; border-radius: 5px; }
-.contact-content { display: flex; flex-direction: column; align-items: center; }
-.contact-details { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-.contact-link { display: inline-flex; align-items: center; color: var(--primary-color); text-decoration: none; font-size: 1.3rem; transition: color 0.3s; }
-.contact-link:hover { color: var(--accent-color); }
-.contact-link svg { margin-right: 10px; }
-#bored-btn { margin-top: 2rem; padding: 1rem 2rem; font-size: 1.1rem; font-weight: bold; color: var(--primary-color); background: var(--accent-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; }
-#bored-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(74, 144, 226, 0.3); }
-.game-container { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
-.game-controls { display: flex; align-items: center; gap: 1rem; }
-.game-controls select, .game-controls button { padding: 0.5rem 1rem; font-size: 1rem; background-color: var(--card-background); color: var(--primary-color); border: 1px solid var(--accent-color); border-radius: 8px; }
-.game-controls button { cursor: pointer; background-color: var(--accent-color); }
-#puzzle-container { width: 90vmin; height: 90vmin; max-width: 500px; max-height: 500px; background-color: rgba(0,0,0,0.2); border: 2px solid var(--accent-color); border-radius: 10px; }
-#puzzle-canvas { width: 100%; height: 100%; cursor: pointer; }
-#win-message { font-size: 2rem; color: var(--accent-color); font-weight: bold; height: 3rem; }
-.hidden { display: none !important; }
-.lang-zh, .lang-en { display: contents; }
-@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); } 40% { transform: translate(-50%, -20px); } 60% { transform: translate(-50%, -10px); } }
-
-/* --- 按钮样式 (下载简历 / GitHub链接) --- */
-.btn-download {
-    display: inline-block;
-    padding: 0.8rem 1.8rem;
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: #fff !important;
-    background: var(--accent-color);
-    border-radius: 30px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
-}
-.btn-download:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
-}
-
-/* --- 项目卡片样式 --- */
-.project-card {
-    background: var(--card-background);
-    padding: 2rem;
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    text-align: left;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    display: flex;
-    flex-direction: column;
-}
-.project-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-.project-card h3 { color: var(--accent-color); margin-top: 0; }
-.tech-tags { margin: 1.5rem 0; display: flex; gap: 0.5rem; flex-wrap: wrap; flex-grow: 1; }
-.tech-tags span { background: rgba(74, 144, 226, 0.1); color: var(--accent-color); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
-.project-link { color: var(--primary-color); text-decoration: none; font-weight: bold; align-self: flex-start; transition: color 0.3s; }
-.project-link:hover { color: var(--accent-color); }
-
-/* --- 回到顶部按钮 --- */
-#back-to-top {
-    display: none;
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    z-index: 99;
-    font-size: 1.5rem;
-    border: none;
-    outline: none;
-    background-color: var(--accent-color);
-    color: white;
-    cursor: pointer;
-    padding: 10px 15px;
-    border-radius: 50%;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    transition: background-color 0.3s, transform 0.3s;
-}
-#back-to-top:hover { background-color: var(--primary-color); color: var(--background-color); transform: scale(1.1); }
-
-/* --- 响应式设计 --- */
-@media (min-width: 1025px) {
-    .matrix-text {
-        display: inline-block;
-        white-space: nowrap;
-        border-right: .15em solid var(--accent-color);
-    }
-    
-    /* 核心修复：防止 project-card 被设置为不换行且失去 Flex 布局 */
-    .is-visible .matrix-text:not(.bio):not(.achievements ul li):not(.company-info p):not(.company-info h3):not(.job-details h4):not(.project-card) {
-        animation: matrix-typing 2s steps(40, end) forwards,
-                   blink-caret .5s step-end 4 forwards;
-    }
-    
-    .bio.matrix-text,
-    .achievements ul li.matrix-text,
-    .company-info p.matrix-text,
-    .company-info h3.matrix-text,
-    .job-details h4.matrix-text,
-    .project-card.matrix-text {
-        white-space: normal;
-        border-right: none;
-    }
-    
-    .bio.matrix-text,
-    .achievements ul li.matrix-text,
-    .company-info p.matrix-text,
-    .company-info h3.matrix-text,
-    .job-details h4.matrix-text {
-        display: block;
-    }
-
-    /* 恢复项目卡片的 Flex 布局 */
-    .project-card.matrix-text {
-        display: flex;
-    }
-
-    .is-visible .bio.matrix-text,
-    .is-visible .achievements ul li.matrix-text,
-    .is-visible .company-info p.matrix-text,
-    .is-visible .company-info h3.matrix-text,
-    .is-visible .job-details h4.matrix-text,
-    .is-visible .project-card.matrix-text {
-        animation: fadeIn 1.5s ease-in-out forwards;
-    }
-}
-
-@media (max-width: 1024px) {
-    h1 { font-size: 2.2rem; }
-    h2 { font-size: 1.4rem; }
-    #hero .bio { font-size: 1.1rem; }
-    .full-section { padding: 5rem 1rem; height: auto; min-height: 100vh; }
-    
-    #hero .hero-content,
-    .experience-section .experience-content,
-    .skills-container,
-    .education-container,
-    .languages-container,
-    .contact-content,
-    .game-container {
-        width: 90%;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .navbar .nav-content { flex-wrap: wrap; }
-    .nav-links {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        background-color: rgba(10, 10, 20, 0.9);
-        padding: 1rem 0;
-        gap: 0;
-        order: 1;
-    }
-    [data-theme="light"] .nav-links { background-color: rgba(255, 255, 255, 0.95); }
-    
-    .nav-links.active { display: flex; }
-    .nav-link { margin: 0.5rem 0; text-align: center; width: 100%; padding: 0.5rem 0; }
-    .lang-switcher { margin-top: 1rem; justify-content: center; width: 100%; }
-
-    .hamburger-menu {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-around;
-        width: 30px;
-        height: 25px;
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-    }
-    .hamburger-menu span {
-        width: 30px;
-        height: 3px;
-        background-color: var(--primary-color);
-        border-radius: 5px;
-        transition: all 0.3s linear;
-    }
-
-    html { scroll-snap-type: y proximity; }
-    .experience-section .experience-content { flex-direction: column; gap: 2rem; }
-    .language-entry { flex-direction: column; align-items: center; }
-    .lang-name { text-align: center; margin: 0 0 0.5rem 0; }
-    .proficiency-bar-container { width: 100%; }
-}
-
-@media (max-width: 520px) {
-    .company-info, .job-details { padding: 1.5rem; }
-    .job-details h2 { font-size: 1.2rem; }
-}
-
-@media (max-width: 400px) {
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.0rem; }
-}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Amos Tan — Data Engineer & Systems Builder. Interactive mission-control portfolio.">
+<title>AMOS.TAN // PORTFOLIO_OS</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-content">
-            <div class="nav-header" style="display:flex; justify-content: space-between; width: 100%;">
-                 <a href="#hero" class="nav-logo"><span class="lang-zh">Amos Tan</span><span class="lang-en">Amos Tan</span></a>
-                 <button class="hamburger-menu" id="hamburger-menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-            <div class="nav-links" id="nav-links">
-                <a href="#hero" class="nav-link"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
-                <a href="#exp-sf" class="nav-link"><span class="lang-zh">工作经历</span><span class="lang-en">Experience</span></a>
-                <a href="#projects" class="nav-link"><span class="lang-zh">个人项目</span><span class="lang-en">Projects</span></a>
-                <a href="#skills" class="nav-link"><span class="lang-zh">专业技能</span><span class="lang-en">Skills</span></a>
-                <a href="#education" class="nav-link"><span class="lang-zh">教育背景</span><span class="lang-en">Education</span></a>
-                <a href="#languages" class="nav-link"><span class="lang-zh">语言能力</span><span class="lang-en">Languages</span></a>
-                <a href="#contact" class="nav-link"><span class="lang-zh">联系我</span><span class="lang-en">Contact</span></a>
-                 <div class="lang-switcher">
-                    <button id="theme-toggle" style="margin-right: 15px; font-size: 1.2rem;" title="Toggle Theme">☀️</button>
-                    <button id="lang-en-btn">EN</button>
-                    <span>/</span>
-                    <button id="lang-zh-btn" class="active">中文</button>
-                </div>
-            </div>
+<!-- ambient layers -->
+<div class="grain" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<canvas class="swarm-canvas" id="swarm-canvas" aria-hidden="true"></canvas>
+<div class="crosshair" id="crosshair" aria-hidden="true"><span class="ch-x"></span><span class="ch-y"></span><span class="ch-coord" id="ch-coord">00.00 / 00.00</span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<svg class="build-overlay" id="build-overlay" aria-hidden="true"></svg>
+<div class="build-status" id="build-status" aria-hidden="true">
+  <span class="bs-dot"></span>
+  <span id="bs-agents">0 agents</span><span class="bs-sep">·</span>
+  <span id="bs-tasks">0 tasks in flight</span><span class="bs-sep">·</span>
+  <span id="bs-conflicts">0 conflicts</span>
+</div>
+
+<!-- boot overlay -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-mark">◈</div>
+    <div class="boot-title">PORTFOLIO_OS</div>
+    <div class="boot-line" id="boot-line">INITIALIZING SYSTEM...</div>
+    <div class="boot-bar"><i id="boot-bar"></i></div>
+  </div>
+</div>
+
+<!-- top HUD -->
+<header class="hud" id="hud">
+  <div class="hud-left">
+    <span class="hud-diamond">◆</span>
+    <span class="hud-brand" data-i18n="hud.brand">AMOS.TAN</span>
+    <span class="hud-sep">//</span>
+    <span class="hud-sub" data-i18n="hud.sub">PORTFOLIO_OS</span>
+    <span class="hud-ver">v2.6</span>
+  </div>
+  <nav class="hud-nav" id="hud-nav" aria-label="Primary"></nav>
+  <div class="hud-right">
+    <button class="cmd-trigger" id="cmd-trigger" aria-label="Open command palette">
+      <span class="cmd-key">⌘</span><span>K</span>
+    </button>
+    <div class="hud-clock" id="hud-clock">--:--:--</div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button data-lang="en" class="lang-btn">EN</button><span class="lang-slash">/</span><button data-lang="zh" class="lang-btn is-active">中</button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu toggle -->
+<button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu"><span></span><span></span></button>
+
+<!-- right section rail -->
+<aside class="rail" id="rail" aria-label="Section navigation"></aside>
+
+<!-- progress spine -->
+<div class="spine" aria-hidden="true"><i id="spine-fill"></i></div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="section hero" id="home" data-label="00 / BOOT">
+    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-grid">
+      <div class="hero-main">
+        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="hero.eyebrow">SYSTEM ONLINE · AVAILABLE FOR OPPORTUNITIES</span></div>
+        <h1 class="hero-name" id="hero-name" data-name="TAN YIK CHUN">TAN YIK CHUN</h1>
+        <div class="hero-role">
+          <span class="role-bracket">[</span>
+          <span class="role-type" id="role-type" data-text="DATA ENGINEER"></span>
+          <span class="role-caret">_</span>
+          <span class="role-bracket">]</span>
         </div>
-    </nav>
-
-    <section id="hero" class="full-section animated-section">
-        <div class="hero-content">
-            <div class="profile-photo-container">
-                <img src="https://media.licdn.com/dms/image/v2/D5603AQHQXWNjiw_7wQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1706692187692?e=1757548800&v=beta&t=wB4BYPnhxmSQr7enSIJxsr5xEBLaC3-xJViPYtm5UWg" 
-                     onerror="this.src='https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?auto=format&fit=crop&w=400&q=80'" 
-                     alt="Tan Yik Chun 的头像" class="profile-photo">
-            </div>
-            <h1 class="matrix-text"><span class="lang-zh">Tan Yik Chun (陈毅俊)</span><span class="lang-en">Tan Yik Chun (Amos)</span></h1>
-            <h2 class="matrix-text"><span class="lang-zh">数据工程师 & 软件开发者</span><span class="lang-en">Data Engineer & Software Developer</span></h2>
-            <p class="bio matrix-text">
-                <span class="lang-zh">我是一位积极乐观、抗压能力强的技术专家，无论是独立完成任务还是作为团队一员都能按时交付高效成果。我热衷于在充满活力的挑战性环境中不断学习和应用新技能，驱动业务增长。</span>
-                <span class="lang-en">An optimist with a positive attitude who can take pressure and work independently or as a team member in completing assignments on time with effectual outcome. I thrive in dynamic, challenging environments where I can fully utilize my skills and continuously learn.</span>
-            </p>
-            
-            <div class="hero-actions matrix-text" style="margin-top: 2rem; z-index: 10; position: relative;">
-                <a href="./Amos_Tan_CV.pdf" download class="btn-download">
-                    <span class="lang-zh">📄 下载简历 (PDF)</span>
-                    <span class="lang-en">📄 Download CV (PDF)</span>
-                </a>
-            </div>
-
-            <div class="scroll-down-indicator">
-                <span></span>
-            </div>
+        <p class="hero-intro" data-i18n="hero.intro"></p>
+        <div class="hero-actions">
+          <button class="btn btn-primary magnetic" data-scroll="experience"><span data-i18n="hero.explore">EXPLORE SYSTEM</span><span class="btn-arrow">↘</span></button>
+          <button class="btn btn-ghost magnetic" data-cmd="contact"><span data-i18n="hero.contact">INITIATE CONTACT</span></button>
         </div>
-    </section>
-
-    <section id="exp-sf" class="full-section experience-section animated-section">
-        <div class="experience-content">
-            <div class="company-info">
-                <img src="https://media.licdn.com/dms/image/v2/D560BAQFcuG7xMJ1Yuw/company-logo_200_200/company-logo_200_200/0/1693276964362?e=2147483647&v=beta&t=jDCdmvoQ_t3YDMPzn1_Rb4QLjcCnx6Jg_N-ukKowLrg" 
-                     onerror="this.src='https://placehold.co/200x200/e3000f/ffffff?text=SF'"
-                     alt="SF Express Logo" class="company-logo">
-                <h3 class="matrix-text">SF Express Malaysia</h3>
-                <p class="matrix-text">
-                    <span class="lang-zh">知名的国际物流与快递服务提供商，致力于提供高效的物流解决方案。</span>
-                    <span class="lang-en">A renowned international logistics and express delivery service provider dedicated to efficient logistics solutions.</span>
-                </p>
-            </div>
-            <div class="job-details">
-                <h2 class="matrix-text"><span class="lang-zh">数据工程师 (Data Engineer)</span><span class="lang-en">Data Engineer</span></h2>
-                <p class="date matrix-text"><span class="lang-zh">2025年10月 - 至今</span><span class="lang-en">October 2025 - Present</span></p>
-                <div class="achievements">
-                    <h4 class="matrix-text"><span class="lang-zh">主要成就与技能:</span><span class="lang-en">Key Achievements & Skills:</span></h4>
-                    <ul>
-                        <li class="matrix-text">
-                            <span class="lang-zh"><strong>核心数据工程:</strong> 运用 <strong>Visual Studio</strong> 和 <strong>SSIS (SQL Server Integration Services)</strong> 设计并优化 <strong>Extract, Transform, Load (ETL)</strong> 流程。负责 <strong>Databases</strong> 与 <strong>Microsoft SQL Server</strong> 的日常管理及 <strong>Database Maintenance</strong>。</span>
-                            <span class="lang-en"><strong>Core Data Engineering:</strong> Designed and optimized <strong>Extract, Transform, Load (ETL)</strong> pipelines using <strong>Visual Studio</strong> and <strong>SSIS</strong>. Responsible for <strong>Databases</strong> management, <strong>Microsoft SQL Server</strong> administration, and routine <strong>Database Maintenance</strong>.</span>
-                        </li>
-                        <li class="matrix-text">
-                            <span class="lang-zh"><strong>架构与云端服务:</strong> 部署基于 <strong>Alibaba Cloud</strong> 的云端架构，通过持续的 <strong>Database Monitoring</strong> (数据库监控) 和严格的 <strong>Stress Testing</strong> (压力测试) 保障系统高可用性。主导执行关键系统的 <strong>Data Migration</strong> (数据迁移)。</span>
-                            <span class="lang-en"><strong>Architecture & Cloud:</strong> Deployed solutions on <strong>Alibaba Cloud</strong>. Ensured stability through continuous <strong>Database Monitoring</strong> and rigorous <strong>Stress Testing</strong>. Led critical <strong>Data Migration</strong> projects.</span>
-                        </li>
-                        <li class="matrix-text">
-                            <span class="lang-zh"><strong>数据管理与AI赋能:</strong> 深入实施 <strong>Engineering Data Management</strong> (工程数据管理) 规范，确保数据完整性。积极运用 <strong>AI Prompting</strong> 提升代码生成与处理效率。此外，在团队中兼任 <strong>Audio-Visual Operator</strong> 提供技术支持。</span>
-                            <span class="lang-en"><strong>Data Management & AI:</strong> Implemented <strong>Engineering Data Management</strong> standards. Actively utilized <strong>AI Prompting</strong> to enhance efficiency. Provided additional technical support as an <strong>Audio-Visual Operator</strong>.</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+      </div>
+      <div class="hero-side">
+        <div class="readout">
+          <div class="readout-head"><span data-i18n="hero.readout">LIVE TELEMETRY</span><span class="readout-id">SYS/01</span></div>
+          <div class="wave-wrap"><canvas id="wave-canvas" aria-hidden="true"></canvas></div>
+          <div class="readout-row"><span data-i18n="hero.location">BASE</span><b>CHERAS, SELANGOR, MY</b></div>
+          <div class="readout-row"><span data-i18n="hero.focus">FOCUS</span><b>AI / DATA / PLATFORM</b></div>
+          <div class="readout-row"><span data-i18n="hero.status">STATUS</span><b class="ok" data-i18n="hero.statusVal">ACCEPTING WORK</b></div>
         </div>
-    </section>
+      </div>
+    </div>
+    <div class="scroll-cue"><span data-i18n="hero.scroll">SCROLL TO TRACE SIGNAL</span><i></i></div>
+  </section>
 
-    <section id="exp-sense" class="full-section experience-section animated-section">
-        <div class="experience-content">
-            <div class="company-info">
-                <img src="https://beautyinsider.my/wp-content/uploads/2019/12/Screenshot-2019-12-18-at-6.18.59-PM.png" 
-                     onerror="this.src='https://placehold.co/200x200/d4af37/000000?text=Sense'"
-                     alt="Sense Embroidery Logo" class="company-logo">
-                <h3 class="matrix-text">Sense Embroidery Sdn Bhd</h3>
-                <p class="matrix-text">
-                    <span class="lang-zh">一家专注于专业纹绣和美容服务的公司，致力于提供高品质的美容护理。</span>
-                    <span class="lang-en">A beauty and wellness company specializing in professional embroidery services, dedicated to providing high-quality aesthetic treatments.</span>
-                </p>
-            </div>
-            <div class="job-details">
-                <h2 class="matrix-text"><span class="lang-zh">数据工程师 (执行级)</span><span class="lang-en">Data Engineer (Executive Level)</span></h2>
-                <p class="date matrix-text"><span class="lang-zh">2023年11月 - 2025年10月</span><span class="lang-en">November 2023 - October 2025</span></p>
-                <div class="achievements">
-                    <h4 class="matrix-text"><span class="lang-zh">主要成就与技能:</span><span class="lang-en">Key Achievements & Skills:</span></h4>
-                    <ul>
-                        <li class="matrix-text"><span class="lang-zh"><strong>数据平台与架构:</strong> 设计并实施基于 <strong>AWS</strong> 和 <strong>MySQL</strong> 的云数据库架构，负责ERD设计、数据表关系管理和脚本调优，成功将分散数据源集中化。</span><span class="lang-en"><strong>Data Platform & Architecture:</strong> Designed and implemented a cloud database architecture using <strong>AWS</strong> and <strong>MySQL</strong>, responsible for ERD design, table relationship management, and script tuning to centralize disparate data sources.</span></li>
-                        <li class="matrix-text"><span class="lang-zh"><strong>商业智能与可视化:</strong> 使用 <strong>Looker Studio</strong> 和 <strong>Power BI</strong> 开发多维度业务仪表板，为市场团队提供广告投放、客户画像和SEO策略的深度洞察，有效提升营销ROI。</span><span class="lang-en"><strong>BI & Visualization:</strong> Developed multi-dimensional business dashboards with <strong>Looker Studio</strong> and <strong>Power BI</strong>, providing deep insights on ad performance, customer profiles, and SEO strategies to improve marketing ROI.</span></li>
-                        <li class="matrix-text"><span class="lang-zh"><strong>CRM与自动化:</strong> 精通 <strong>HubSpot</strong>，创建自动化工作流、管理销售管道、集成第三方应用(Facebook, WhatsApp)。利用 <strong>Power Automate</strong> 抓取网站数据，为销售团队提供线索。</span><span class="lang-en"><strong>CRM & Automation:</strong> Proficient in <strong>HubSpot</strong> for creating automated workflows, managing sales pipelines, and integrating third-party apps (Facebook, WhatsApp). Used <strong>Power Automate</strong> for web scraping to generate sales leads.</span></li>
-                         <li class="matrix-text"><span class="lang-zh"><strong>广告与SEO:</strong> 管理及分析 <strong>Meta, Google, TikTok, 小红书</strong> 的广告活动。通过关键词细分和内容优化执行SEO策略，提升自然流量。</span><span class="lang-en"><strong>Ads & SEO:</strong> Managed and analyzed ad campaigns on <strong>Meta, Google, TikTok, and 小红书</strong>. Executed SEO strategies through keyword segmentation and content optimization to increase organic traffic.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience" data-label="01 / LOGS">
+    <div class="sec-head">
+      <div class="sec-index">01</div>
+      <div><div class="sec-kicker" data-i18n="sec.experienceKicker">CAREER LOG // TIMELINE</div><h2 class="sec-title" data-i18n="sec.experience">EXPERIENCE</h2></div>
+      <div class="sec-meta" id="exp-count"></div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
 
-    <section id="exp-map" class="full-section experience-section animated-section">
-        <div class="experience-content">
-            <div class="company-info">
-                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn5n5McDJg8vPuIqHxh5zmGKPqFgTaSURQ0w&s" 
-                      onerror="this.src='https://placehold.co/200x200/0052cc/ffffff?text=MAP+Info'"
-                      alt="Map Information Solutions Logo" class="company-logo">
-                <h3 class="matrix-text">Map Information Solutions Sdn Bhd</h3>
-                <p class="matrix-text"><span class="lang-zh">马来西亚领先的地理信息系统 (GIS) 软件和数据库解决方案提供商。</span><span class="lang-en">A leading provider of Geographic Information System (GIS) software and database solutions in Malaysia.</span></p>
-            </div>
-            <div class="job-details">
-                <h2 class="matrix-text"><span class="lang-zh">软件工程师 & 数据库管理员 (高级)</span><span class="lang-en">Software Engineer & Database Administrator (Senior)</span></h2>
-                <p class="date matrix-text"><span class="lang-zh">2014年10月 - 2023年11月</span><span class="lang-en">October 2014 - November 2023</span></p>
-                <div class="achievements">
-                    <h4 class="matrix-text"><span class="lang-zh">主要成就与技能:</span><span class="lang-en">Key Achievements & Skills:</span></h4>
-                    <ul>
-                        <li class="matrix-text"><span class="lang-zh"><strong>核心数据库管理:</strong> 长期负责MAXIS、MCMC等大型客户的核心数据库 (<strong>IBM DB2, Oracle, SQL Server, PostGIS</strong>)，确保系统99.9%稳定运行，并主导多次无缝迁移与升级。</span><span class="lang-en"><strong>Core Database Management:</strong> Managed core databases (<strong>IBM DB2, Oracle, SQL Server, PostGIS</strong>) for major clients like MAXIS and MCMC, ensuring 99.9% uptime and leading multiple seamless database migrations.</span></li>
-                        <li class="matrix-text"><span class="lang-zh"><strong>GIS应用开发:</strong> 作为核心开发者，使用 <strong>C#, Java, 与 JS</strong>，为JUPEM开发光纤网络标记和空间数据处理的关键应用程序，提升数据处理效率。</span><span class="lang-en"><strong>GIS Application Development:</strong> As a core developer, built key applications for JUPEM for fiber network tagging and spatial data processing using <strong>C#, Java, and JS</strong>, enhancing data processing efficiency.</span></li>
-                        <li class="matrix-text"><span class="lang-zh"><strong>全栈开发能力:</strong> 负责从前端 (<strong>HTML/CSS/JS</strong>) 到后端 (<strong>PHP/Java/C#</strong>) 再到数据库的全栈开发与维护工作，交付了多个稳定的Web应用和软件系统。</span><span class="lang-en"><strong>Full-Stack Development:</strong> Handled full-stack development from front-end (<strong>HTML/CSS/JS</strong>) to back-end (<strong>PHP/Java/C#</strong>) and database, delivering multiple stable web applications and software systems.</span></li>
-                         <li class="matrix-text"><span class="lang-zh"><strong>系统与网络:</strong> 具备在 <strong>Windows Server</strong> 和 <strong>Ubuntu</strong> 环境下的部署和管理经验，并拥有 <strong>CCNA</strong> 认证的网络知识。</span><span class="lang-en"><strong>Systems & Networking:</strong> Experienced in deployment and management in <strong>Windows Server</strong> and <strong>Ubuntu</strong> environments, with network knowledge backed by <strong>CCNA</strong> certification.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- PROJECTS -->
+  <section class="section" id="projects" data-label="02 / BUILDS">
+    <div class="sec-head">
+      <div class="sec-index">02</div>
+      <div><div class="sec-kicker" data-i18n="sec.projectsKicker">SHIPPED ARTIFACTS // SELECTED</div><h2 class="sec-title" data-i18n="sec.projects">PROJECTS</h2></div>
+      <div class="sec-meta" id="proj-count"></div>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </section>
 
-    <section id="exp-intern" class="full-section experience-section animated-section">
-        <div class="experience-content">
-            <div class="company-info">
-                 <img src="https://placehold.co/100x100/ffffff/1e1e2e?text=D" alt="Demgr Solution Logo" class="company-logo">
-                <h3 class="matrix-text">Demgr Solution Sdn Bhd</h3>
-                <p class="matrix-text"><span class="lang-zh">一家专注于网站系统开发与设计的初创公司。</span><span class="lang-en">A startup focused on web system development and design.</span></p>
-            </div>
-            <div class="job-details">
-                <h2 class="matrix-text"><span class="lang-zh">实习开发者</span><span class="lang-en">Developer Intern</span></h2>
-                <p class="date matrix-text"><span class="lang-zh">2014年2月 - 7月</span><span class="lang-en">February - July 2014</span></p>
-                <div class="achievements">
-                    <h4 class="matrix-text"><span class="lang-zh">主要职责:</span><span class="lang-en">Main Responsibilities:</span></h4>
-                    <ul>
-                        <li class="matrix-text"><span class="lang-zh"><strong>Web开发基础:</strong> 使用 <strong>C#, Javascript, CSS, HTML, PHP</strong> 参与公司项目开发，包括POS系统和配送系统的模块设计与测试。</span><span class="lang-en"><strong>Web Development Basics:</strong> Participated in company projects using <strong>C#, Javascript, CSS, HTML, PHP</strong>, including module design and testing for POS and delivery systems.</span></li>
-                        <li class="matrix-text"><span class="lang-zh"><strong>系统设计与调试:</strong> 协助高级开发者进行网站设计、功能实现和缺陷修复，为日后的全栈开发打下了坚实的基础。</span><span class="lang-en"><strong>System Design & Debugging:</strong> Assisted senior developers in website design, feature implementation, and bug fixing, building a solid foundation for future full-stack development.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- SKILLS -->
+  <section class="section" id="skills" data-label="03 / STACK">
+    <div class="sec-head">
+      <div class="sec-index">03</div>
+      <div><div class="sec-kicker" data-i18n="sec.skillsKicker">CAPABILITY MATRIX // LOADOUT</div><h2 class="sec-title" data-i18n="sec.skills">SKILL MATRIX</h2></div>
+      <div class="sec-meta" id="skill-count"></div>
+    </div>
+    <div class="skills-layout">
+      <div class="skill-groups" id="skill-groups"></div>
+      <div class="radar-wrap">
+        <div class="radout-head" data-i18n="skills.radar">PROFICIENCY SCAN</div>
+        <canvas id="radar-canvas" aria-hidden="true"></canvas>
+        <div class="radar-legend" id="radar-legend"></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- 个人项目区域 -->
-    <section id="projects" class="full-section animated-section">
-        <div class="projects-container" style="width: 100%; max-width: 1200px;">
-            <h2 class="matrix-text"><span class="lang-zh">个人项目</span><span class="lang-en">Personal Projects</span></h2>
-            <div class="projects-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
-                
-                <!-- 项目 1: 白嫖雷达 -->
-                <div class="project-card matrix-text">
-                    <h3>Loot Game Radar (白嫖雷达)</h3>
-                    <p class="lang-zh">一个追踪全平台（Steam, Epic, GOG等）免费游戏领取资讯的Web应用。支持多语言、主题切换以及玩家领取的游戏库管理。</p>
-                    <p class="lang-en">A web application tracking free video game giveaways across platforms (Steam, Epic, GOG). Features multi-language support, dark mode, and a loot library.</p>
-                    <div class="tech-tags"><span>Web App</span><span>API Integration</span><span>UI/UX</span></div>
-                    <a href="https://github.com/yikchun1234/这里替换成你的白嫖雷达仓库名" target="_blank" class="project-link">View on GitHub ➔</a>
-                </div>
+  <!-- ABOUT / TELEMETRY -->
+  <section class="section" id="about" data-label="04 / PROFILE">
+    <div class="sec-head">
+      <div class="sec-index">04</div>
+      <div><div class="sec-kicker" data-i18n="sec.aboutKicker">OPERATOR PROFILE // BRIEF</div><h2 class="sec-title" data-i18n="sec.about">ABOUT</h2></div>
+    </div>
+    <div class="about-layout">
+      <p class="about-text" data-i18n="about.text"></p>
+      <div class="stat-grid" id="stat-grid"></div>
+    </div>
+    <p class="about-quote" data-i18n="about.quote"></p>
+    <div class="edu-band">
+      <div class="edu-block" id="edu-block"></div>
+      <div class="lang-block" id="lang-block"></div>
+    </div>
+    <div class="cert-block" id="cert-block"></div>
+  </section>
 
-                <!-- 项目 2: 麻将与拉米计分器 -->
-                <div class="project-card matrix-text">
-                    <h3>Mahjong & Lami Score Tracker</h3>
-                    <p class="lang-zh">为麻将和拉米游戏设计的计分与支付追踪应用。包含直观的转账界面和防呆逻辑设计，大幅优化用户记录体验。</p>
-                    <p class="lang-en">A scoring and payment tracking application for Mahjong and Lami. Features intuitive UI/UX for transfers and robust logic to prevent user errors.</p>
-                    <div class="tech-tags"><span>JavaScript</span><span>Logic Design</span></div>
-                    <a href="https://github.com/yikchun1234/这里替换成你的麻将计分器仓库名" target="_blank" class="project-link">View on GitHub ➔</a>
-                </div>
+  <!-- CONTACT -->
+  <section class="section contact" id="contact" data-label="05 / UPLINK">
+    <div class="contact-inner">
+      <div class="sec-kicker" data-i18n="sec.contactKicker">OPEN CHANNEL // UPLINK READY</div>
+      <h2 class="contact-title" data-i18n="contact.title">LET'S BUILD<br>SOMETHING.</h2>
+      <p class="contact-sub" data-i18n="contact.sub"></p>
+      <div class="contact-links" id="contact-links"></div>
+      <div class="contact-terminal">
+        <span class="prompt">visitor@amos:~$ </span><span id="terminal-text"></span><span class="term-caret">▌</span>
+      </div>
+      <button class="btn btn-primary magnetic" id="copy-mail"><span data-i18n="contact.copy">COPY EMAIL</span><span class="btn-arrow">⧉</span></button>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <footer class="footer">
+      <span>© <span id="year"></span> AMOS TAN</span>
+      <span data-i18n="footer.built">BUILT WITH CURIOSITY &amp; TOO MUCH COFFEE</span>
+      <span id="footer-coord">LAT 3.1390 / LON 101.6869</span>
+    </footer>
+  </section>
 
-            </div>
-            <div style="margin-top: 3rem;" class="matrix-text">
-                <a href="https://github.com/yikchun1234" target="_blank" class="btn-download">
-                    <span class="lang-zh">查看更多 GitHub 开源项目</span><span class="lang-en">View More on GitHub</span>
-                </a>
-            </div>
-        </div>
-    </section>
+</main>
 
-    <section id="skills" class="full-section animated-section">
-        <div class="skills-container">
-            <h2><span class="lang-zh">专业技能</span><span class="lang-en">Professional Skills</span></h2>
+<!-- command palette -->
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="palette-box">
+    <div class="palette-input-wrap"><span class="prompt">&gt;</span><input id="palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command or jump to section..."></div>
+    <div class="palette-list" id="palette-list"></div>
+    <div class="palette-foot"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></div>
+  </div>
+</div>
 
-            <div class="skill-category">
-                <h3><span class="lang-zh">数据库 & 数据工程</span><span class="lang-en">Databases & Data Engineering</span></h3>
-                 <div class="skills-grid">
-                    <span>MS SQL Server</span>
-                    <span>SSIS (Integration Services)</span>
-                    <span>ETL (Extract, Transform, Load)</span>
-                    <span>Engineering Data Management</span>
-                    <span>Database Maintenance</span>
-                    <span>Data Migration</span>
-                    <span>Database Monitoring</span>
-                    <span>AWS Database</span>
-                    <span>MySQL</span>
-                    <span>IBM DB2</span>
-                    <span>Oracle</span>
-                    <span>PostGIS</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3><span class="lang-zh">编程 & AI</span><span class="lang-en">Programming & AI</span></h3>
-                <div class="skills-grid">
-                    <span>AI Prompting</span><span>C#</span><span>Java</span><span>PHP</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>C</span><span>Assembly</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3><span class="lang-zh">工具 & 平台</span><span class="lang-en">Tools & Platforms</span></h3>
-                 <div class="skills-grid">
-                    <span>Alibaba Cloud</span>
-                    <span>AWS</span>
-                    <span>Visual Studio</span>
-                    <span>Stress Testing</span>
-                    <span>Power Automate</span>
-                    <span>Power BI</span>
-                    <span>Looker Studio</span>
-                    <span>HubSpot</span>
-                    <span>Google Ads</span>
-                    <span>Audio-Visual Operator</span>
-                </div>
-            </div>
-
-             <div class="skill-category">
-                <h3><span class="lang-zh">操作系统</span><span class="lang-en">Operating Systems</span></h3>
-                 <div class="skills-grid">
-                    <span>Windows Server</span><span>Ubuntu</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="education" class="full-section animated-section">
-         <div class="education-container">
-            <h2 class="matrix-text"><span class="lang-zh">教育背景 & 认证</span><span class="lang-en">Education & Certifications</span></h2>
-            <div class="education-entry">
-                <h3 class="matrix-text"><span class="lang-zh">信息系统工程理学学士</span><span class="lang-en">Bachelor of Science in Information System Engineering</span></h3>
-                <p class="matrix-text"><span class="lang-zh">Campbell University / 拉曼大学学院</span><span class="lang-en">Campbell University / Tunku Abdul Rahman University College</span></p>
-                <p class="matrix-text"><span class="lang-zh">毕业年份: 2014年10月</span><span class="lang-en">Graduated: October 2014</span></p>
-            </div>
-            <div class="education-entry">
-                <h3 class="matrix-text"><span class="lang-zh">信息系统工程理学文凭</span><span class="lang-en">Diploma in Science in Information System Engineering</span></h3>
-                <p class="matrix-text"><span class="lang-zh">拉曼大学学院</span><span class="lang-en">Tunku Abdul Rahman University College</span></p>
-                 <p class="matrix-text"><span class="lang-zh">毕业年份: 2012年9月 (优异)</span><span class="lang-en">Graduated: September 2012 (Merit)</span></p>
-            </div>
-             <div class="education-entry certifications">
-                <h3 class="matrix-text"><span class="lang-zh">其他课程认证</span><span class="lang-en">Additional Courses Attended</span></h3>
-                 <p class="matrix-text"><span class="lang-zh">人工智能入门与 ChatGPT 实用提示词技巧</span><span class="lang-en">Introduction to A.I and Practical Prompting with ChatGPT</span></p>
-                 <p class="matrix-text"><span class="lang-zh">Novell 认证 Linux 管理员 & CCNA (路由, 交换, 网络基础)</span><span class="lang-en">Novell Certified Linux Administration & CCNA (Routing, Switching, Network Fundamentals)</span></p>
-            </div>
-        </div>
-    </section>
-
-    <section id="languages" class="full-section animated-section">
-        <div class="languages-container">
-            <h2 class="matrix-text"><span class="lang-zh">语言能力</span><span class="lang-en">Languages</span></h2>
-            <div class="language-entry matrix-text">
-                <span class="lang-name"><span class="lang-zh">英语</span><span class="lang-en">English</span></span>
-                <div class="proficiency-bar-container"><div class="proficiency-bar" style="width: 80%;"></div></div>
-            </div>
-            <div class="language-entry matrix-text">
-                <span class="lang-name"><span class="lang-zh">中文 (普通话)</span><span class="lang-en">Chinese (Mandarin)</span></span>
-                <div class="proficiency-bar-container"><div class="proficiency-bar" style="width: 90%;"></div></div>
-            </div>
-            <div class="language-entry matrix-text">
-                <span class="lang-name"><span class="lang-zh">马来语</span><span class="lang-en">Malay</span></span>
-                <div class="proficiency-bar-container"><div class="proficiency-bar" style="width: 70%;"></div></div>
-            </div>
-            <div class="language-entry matrix-text">
-                <span class="lang-name"><span class="lang-zh">中文 (粤语)</span><span class="lang-en">Chinese (Cantonese)</span></span>
-                <div class="proficiency-bar-container"><div class="proficiency-bar" style="width: 90%;"></div></div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="full-section animated-section">
-        <div class="contact-content">
-            <h2 class="matrix-text"><span class="lang-zh">与我联系</span><span class="lang-en">Get In Touch</span></h2>
-            <p class="matrix-text"><span class="lang-zh">我目前正在寻找新的职业机会，期待与您交流！</span><span class="lang-en">I'm currently seeking new opportunities. Let's connect!</span></p>
-            <div class="contact-details">
-                <div class="matrix-text">
-                    <a href="https://www.linkedin.com/in/yik-chun-tan-7219332b1/" target="_blank" class="contact-link">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                        LinkedIn
-                    </a>
-                </div>
-                <div class="matrix-text">
-                    <a href="mailto:yikchun1234@gmail.com" class="contact-link">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
-                        <span class="lang-zh">邮箱</span><span class="lang-en">Email</span>
-                    </a>
-                </div>
-                <div class="matrix-text">
-                    <a href="https://wa.me/60146413102?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E4%BB%8E%E6%82%A8%E7%9A%84%E4%B8%AA%E4%BA%BA%E7%AE%80%E5%8E%86%E9%A1%B5%E9%9D%A2%E8%BF%87%E6%9D%A5%EF%BC%8C%E6%83%B3%E4%BA%86%E8%A7%A3%E4%B8%80%E4%B8%8B%E6%BD%9C%E5%9C%A8%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%9C%BA%E4%BC%9A%E3%80%82" target="_blank" class="contact-link lang-zh">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99 0-3.903-.52-5.687-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.447-4.435-9.884-9.888-9.884-5.448 0-9.886 4.434-9.889 9.884.001 2.245.75 4.405 2.134 6.212l-1.38 5.025 5.163-1.353zm4.965-6.201c-.338-.167-1.995-1.01-2.304-1.123-.309-.113-.533-.167-.758.167-.225.334-.872 1.123-1.071 1.348-.199.225-.398.251-.737.083-.339-.167-1.422-.525-2.71-1.67-.992-.878-1.666-1.958-1.865-2.292-.199-.334-.021-.51.147-.678.151-.152.338-.398.507-.597.169-.199.225-.334.338-.56.113-.225.056-.424-.028-.592-.084-.167-.758-1.815-.982-2.49-.225-.658-.451-.56-.625-.572-.16-.012-.338-.012-.511-.012-.172 0-.45.056-.686.334-.236.279-.899 1.071-.899 2.615 0 1.545.923 3.033 1.05 3.258.128.225 1.816 2.953 4.403 4.135 2.587 1.183 2.587.79 3.044.752.457-.038 1.995-.833 2.268-1.646.273-.812.273-1.501.199-1.646-.074-.144-.249-.225-.512-.392z"/></svg>
-                        WhatsApp
-                    </a>
-                </div>
-                 <button id="bored-btn">
-                    <span class="lang-zh">觉得无聊？</span><span class="lang-en">Feeling Bored?</span>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <section id="game" class="full-section animated-section">
-        <div class="game-container">
-            <h2 class="matrix-text"><span class="lang-zh">拼图挑战</span><span class="lang-en">Puzzle Challenge</span></h2>
-            <div class="game-controls">
-                <label for="difficulty" class="matrix-text"><span class="lang-zh">选择难度:</span><span class="lang-en">Select Difficulty:</span></label>
-                <select id="difficulty">
-                    <option value="3">3x3</option>
-                    <option value="4">4x4</option>
-                    <option value="5">5x5</option>
-                </select>
-                <button id="start-game-btn"><span class="lang-zh">开始游戏</span><span class="lang-en">Start Game</span></button>
-            </div>
-            <div id="puzzle-container">
-                <canvas id="puzzle-canvas"></canvas>
-            </div>
-            <p id="win-message" class="matrix-text"></p>
-        </div>
-    </section>
-
-    <!-- 回到顶部悬浮按钮 -->
-    <button id="back-to-top" title="Go to top">↑</button>
-
-    <script>
-document.addEventListener('DOMContentLoaded', () => {
-
-    // --- 亮/暗主题切换逻辑 ---
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const currentTheme = localStorage.getItem('theme') || 'dark';
-    
-    // 初始化主题
-    if (currentTheme === 'light') {
-        document.documentElement.setAttribute('data-theme', 'light');
-        themeToggleBtn.textContent = '🌙';
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-        let theme = document.documentElement.getAttribute('data-theme');
-        if (theme === 'light') {
-            document.documentElement.removeAttribute('data-theme');
-            localStorage.setItem('theme', 'dark');
-            themeToggleBtn.textContent = '☀️';
-        } else {
-            document.documentElement.setAttribute('data-theme', 'light');
-            localStorage.setItem('theme', 'light');
-            themeToggleBtn.textContent = '🌙';
-        }
-    });
-
-    // --- 语言切换逻辑 ---
-    const langEnBtn = document.getElementById('lang-en-btn');
-    const langZhBtn = document.getElementById('lang-zh-btn');
-    const langEnElements = document.querySelectorAll('.lang-en');
-    const langZhElements = document.querySelectorAll('.lang-zh');
-    const htmlEl = document.documentElement;
-
-    const setLanguage = (lang) => {
-        const isEn = lang === 'en';
-        langEnElements.forEach(el => el.classList.toggle('hidden', !isEn));
-        langZhElements.forEach(el => el.classList.toggle('hidden', isEn));
-        langEnBtn.classList.toggle('active', isEn);
-        langZhBtn.classList.toggle('active', !isEn);
-        htmlEl.setAttribute('lang', isEn ? 'en' : 'zh-CN');
-        localStorage.setItem('language', lang);
-    };
-
-    langEnBtn.addEventListener('click', () => setLanguage('en'));
-    langZhBtn.addEventListener('click', () => setLanguage('zh'));
-
-    // --- 汉堡菜单逻辑 ---
-    const hamburger = document.getElementById('hamburger-menu');
-    const navLinks = document.getElementById('nav-links');
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
-
-    // --- 滚动动画触发 (全新稳定版) ---
-    const animatedSections = document.querySelectorAll('.animated-section');
-    const allAnimatedText = document.querySelectorAll('.matrix-text');
-
-    allAnimatedText.forEach(el => {
-        el.classList.add('pre-animate');
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            const section = entry.target;
-            const textElements = section.querySelectorAll('.matrix-text');
-
-            if (entry.isIntersecting) {
-                textElements.forEach((textEl, index) => {
-                    textEl.classList.remove('pre-animate');
-                    if (window.innerWidth > 1024) {
-                        textEl.classList.add('typing-effect');
-                        if (textEl.classList.contains('bio') || textEl.closest('.achievements') || textEl.closest('.company-info') || textEl.closest('.project-card')) {
-                             textEl.classList.remove('typing-effect');
-                             textEl.classList.add('fade-in-effect');
-                        }
-                    } else {
-                        textEl.classList.add('fade-in-effect');
-                    }
-                    textEl.style.animationDelay = `${0.3 + index * 0.1}s`;
-                });
-            } else {
-                textElements.forEach(textEl => {
-                    textEl.classList.add('pre-animate');
-                    textEl.classList.remove('typing-effect', 'fade-in-effect');
-                });
-            }
-        });
-    }, { threshold: 0.2 });
-
-    animatedSections.forEach(section => {
-        observer.observe(section);
-    });
-
-    // --- 导航栏与回到顶部滚动处理 ---
-    let lastScrollTop = 0;
-    const navbar = document.querySelector('.navbar');
-    const backToTopBtn = document.getElementById('back-to-top');
-
-    window.addEventListener('scroll', () => {
-        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        
-        // 导航栏隐藏逻辑
-        if (scrollTop > lastScrollTop && scrollTop > navbar.offsetHeight) {
-            navbar.style.top = '-100px';
-        } else {
-            navbar.style.top = '0';
-        }
-        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-
-        // 回到顶部按钮显示逻辑
-        if (scrollTop > 500) {
-            backToTopBtn.style.display = "block";
-        } else {
-            backToTopBtn.style.display = "none";
-        }
-    });
-
-    backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // --- “觉得无聊？”按钮逻辑 ---
-    const boredBtn = document.getElementById('bored-btn');
-    const gameSection = document.getElementById('game');
-    boredBtn.addEventListener('click', () => {
-        gameSection.scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // --- 拼图游戏逻辑 ---
-    const canvas = document.getElementById('puzzle-canvas');
-    const ctx = canvas.getContext('2d');
-    const difficultySelect = document.getElementById('difficulty');
-    const startGameBtn = document.getElementById('start-game-btn');
-    const winMessage = document.getElementById('win-message');
-    const puzzleContainer = document.getElementById('puzzle-container');
-
-    let image = new Image();
-    let pieces = [];
-    let puzzleSize = 3;
-    let pieceWidth, pieceHeight;
-    let selectedPiece1 = null;
-    let isGameActive = false;
-    image.crossOrigin = "Anonymous";
-
-    const setupCanvas = () => {
-        const size = Math.min(puzzleContainer.clientWidth, puzzleContainer.clientHeight);
-        canvas.width = size;
-        canvas.height = size;
-        if (isGameActive) drawPuzzle();
-    };
-
-    const sliceAndShuffle = () => {
-        pieces = [];
-        pieceWidth = canvas.width / puzzleSize;
-        pieceHeight = canvas.height / puzzleSize;
-        let tempPieces = [];
-        for (let y = 0; y < puzzleSize; y++) {
-            for (let x = 0; x < puzzleSize; x++) {
-                tempPieces.push({
-                    sx: x * image.width / puzzleSize,
-                    sy: y * image.height / puzzleSize,
-                    id: y * puzzleSize + x
-                });
-            }
-        }
-        let shuffled = [...tempPieces];
-        for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-        }
-        for(let i = 0; i < tempPieces.length; i++){
-            pieces.push({ ...shuffled[i], currentPosId: i, correctPosId: shuffled[i].id });
-        }
-    };
-
-    const drawPuzzle = () => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(piece => {
-            const pos_x = (piece.currentPosId % puzzleSize) * pieceWidth;
-            const pos_y = Math.floor(piece.currentPosId / puzzleSize) * pieceHeight;
-            ctx.drawImage(image, piece.sx, piece.sy, image.width / puzzleSize, image.height / puzzleSize, pos_x, pos_y, pieceWidth, pieceHeight);
-            ctx.strokeStyle = '#0a0a14';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(pos_x, pos_y, pieceWidth, pieceHeight);
-        });
-        if (selectedPiece1) {
-            const pos_x = (selectedPiece1.currentPosId % puzzleSize) * pieceWidth;
-            const pos_y = Math.floor(selectedPiece1.currentPosId / puzzleSize) * pieceHeight;
-            ctx.strokeStyle = '#4a90e2';
-            ctx.lineWidth = 4;
-            ctx.strokeRect(pos_x, pos_y, pieceWidth, pieceHeight);
-        }
-    };
-
-    const checkWin = () => {
-        if (pieces.every(p => p.currentPosId === p.correctPosId)) {
-            winMessage.textContent = document.documentElement.lang === 'zh-CN' ? '恭喜你，挑战成功！' : 'Congratulations, You Win!';
-            isGameActive = false;
-        }
-    };
-
-    canvas.addEventListener('click', (e) => {
-        if (!isGameActive) return;
-        const rect = canvas.getBoundingClientRect();
-        const mouseX = e.clientX - rect.left;
-        const mouseY = e.clientY - rect.top;
-        const col = Math.floor(mouseX / pieceWidth);
-        const row = Math.floor(mouseY / pieceHeight);
-        const clickedPosId = row * puzzleSize + col;
-        const clickedPiece = pieces.find(p => p.currentPosId === clickedPosId);
-
-        if (!selectedPiece1) {
-            selectedPiece1 = clickedPiece;
-        } else {
-            const tempPosId = selectedPiece1.currentPosId;
-            selectedPiece1.currentPosId = clickedPiece.currentPosId;
-            clickedPiece.currentPosId = tempPosId;
-            selectedPiece1 = null;
-            drawPuzzle();
-            checkWin();
-        }
-        drawPuzzle();
-    });
-
-    startGameBtn.addEventListener('click', () => {
-        puzzleSize = parseInt(difficultySelect.value);
-        winMessage.textContent = '';
-        isGameActive = true;
-        selectedPiece1 = null;
-        const randomId = Math.floor(Math.random() * 500);
-        image.src = `https://picsum.photos/id/${randomId}/500/500`;
-        image.onload = () => { setupCanvas(); sliceAndShuffle(); drawPuzzle(); };
-        image.onerror = () => { image.src = 'https://placehold.co/500x500/cccccc/666666?text=Image+Error'; };
-    });
-
-    // --- 页面加载时初始化 ---
-    const savedLang = localStorage.getItem('language') || 'zh';
-    setLanguage(savedLang);
-    window.addEventListener('resize', setupCanvas);
-
-});
-    </script>
+<script src="app.js?v=20260115m"></script>
 </body>
 </html>
