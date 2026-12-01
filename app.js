@@ -10,8 +10,8 @@ const DATA = {
     "hud.sub":["PORTFOLIO_OS","PORTFOLIO_OS"],
     "hero.eyebrow":["SYSTEM ONLINE · AVAILABLE FOR OPPORTUNITIES","系统在线 · 开放新机会"],
     "hero.intro":[
-      "I build systems that move data — and now systems that put AI to work. ETL pipelines, databases and intelligent platforms at SF Express Malaysia, turning LLMs and agents into real operations. Twelve years from SQL Server internals to AI-driven products.",
-      "我搭建让数据流动的系统 —— 如今也让 AI 真正落地。在顺丰马来西亚构建 ETL 管道、数据库与智能平台，把大模型与智能体变成实际生产力。十二年从 SQL Server 内核走到 AI 驱动的产品。"
+      "Hey — I'm Amos. A builder at heart, driven by curiosity and the rush of turning hard problems into things that just work. I care about craft, clarity, and tech that earns its place. Give me a challenge and I'll find a way through.",
+      "你好，我是 Amos。骨子里是个创造者 —— 被好奇心驱动，也享受把难题变成简单好用之物的那种快感。我在意手艺、清晰，以及真正创造价值的技术。给我一个挑战，我总能找到出路。"
     ],
     "hero.explore":["EXPLORE SYSTEM","探索系统"],
     "hero.contact":["INITIATE CONTACT","发起联系"],
