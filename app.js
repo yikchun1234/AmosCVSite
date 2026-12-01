@@ -10,8 +10,8 @@ const DATA = {
     "hud.sub":["PORTFOLIO_OS","PORTFOLIO_OS"],
     "hero.eyebrow":["SYSTEM ONLINE · AVAILABLE FOR OPPORTUNITIES","系统在线 · 开放新机会"],
     "hero.intro":[
-      "Hey — I'm Amos. A builder at heart, driven by curiosity and the rush of turning hard problems into things that just work. I care about craft, clarity, and tech that earns its place. Give me a challenge and I'll find a way through.",
-      "你好，我是 Amos。骨子里是个创造者 —— 被好奇心驱动，也享受把难题变成简单好用之物的那种快感。我在意手艺、清晰，以及真正创造价值的技术。给我一个挑战，我总能找到出路。"
+      "Hey — I'm Amos. A builder at heart, driven by curiosity and the rush of turning hard problems into things that just work. I love the web, and I love what AI makes possible — that's where I want to be. Give me a challenge and I'll find a way through.",
+      "你好，我是 Amos。骨子里是个创造者 —— 被好奇心驱动，也享受把难题变成简单好用之物的那种快感。我热爱网页，也热爱 AI 带来的无限可能 —— 那是我最想投入的方向。给我一个挑战，我总能找到出路。"
     ],
     "hero.explore":["EXPLORE SYSTEM","探索系统"],
     "hero.contact":["INITIATE CONTACT","发起联系"],
@@ -426,18 +426,32 @@ function boot(){
    ============================================================ */
 let typeTimer;
 function startTypewriter(){
-  const el = $('#role-type'); let ri=0, ci=0, deleting=false;
-  clearInterval(typeTimer);
-  typeTimer = setInterval(()=>{
+  const el = $('#role-type');
+  if(!el) return;
+  clearTimeout(typeTimer);
+  let ri=0, ci=0, phase='type'; // type -> hold -> delete -> gap -> next
+  const HOLD=2800, GAP=320, TYPE=90, DEL=45;
+  const tick=()=>{
+    if(!el.isConnected) return;
     const word = pick(DATA.roles[ri]);
-    if(!deleting){
+    let wait;
+    if(phase==='type'){
       el.textContent = word.slice(0,++ci);
-      if(ci===word.length){ deleting=true; ci=word.length; clearInterval(typeTimer); typeTimer=setInterval(()=>{
-        el.textContent = word.slice(0,--ci);
-        if(ci===0){ clearInterval(typeTimer); deleting=false; ri=(ri+1)%DATA.roles.length; startTypewriter(); }
-      },45); }
+      if(ci>=word.length){ phase='hold'; wait=HOLD; }
+      else wait=TYPE;
+    } else if(phase==='hold'){
+      el.textContent = word;
+      phase='delete'; wait=DEL;
+    } else if(phase==='delete'){
+      el.textContent = word.slice(0,--ci);
+      if(ci<=0){ phase='gap'; wait=GAP; }
+      else wait=DEL;
+    } else {
+      ri=(ri+1)%DATA.roles.length; ci=0; phase='type'; wait=0;
     }
-  },90);
+    typeTimer=setTimeout(tick,wait);
+  };
+  tick();
 }
 function scrambleName(){
   if(reduced) return;
