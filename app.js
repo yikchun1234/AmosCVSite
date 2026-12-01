@@ -65,7 +65,12 @@ const DATA = {
     {id:"contact",en:"UPLINK",zh:"联系"},
   ],
 
-  roles:["AI IMPLEMENTATION STRATEGIST","DATA ENGINEER","SYSTEMS BUILDER","ETL ARCHITECT"],
+  roles:[
+    {en:"I BUILD WHAT'S NEXT", zh:"我，创造下一个可能"},
+    {en:"DATA INTO REAL IMPACT", zh:"让数据变成真实价值"},
+    {en:"AI THAT ACTUALLY WORKS", zh:"让 AI 真正落地见效"},
+    {en:"12 YEARS, STILL BUILDING", zh:"十二年，仍在构建"}
+  ],
 
   experience:[
     {
@@ -424,7 +429,7 @@ function startTypewriter(){
   const el = $('#role-type'); let ri=0, ci=0, deleting=false;
   clearInterval(typeTimer);
   typeTimer = setInterval(()=>{
-    const word = DATA.roles[ri];
+    const word = pick(DATA.roles[ri]);
     if(!deleting){
       el.textContent = word.slice(0,++ci);
       if(ci===word.length){ deleting=true; ci=word.length; clearInterval(typeTimer); typeTimer=setInterval(()=>{
