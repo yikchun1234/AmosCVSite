@@ -622,12 +622,22 @@ function copyEmail(){
   else showToast(email);
 }
 function setupMisc(){
-  $$('[data-scroll]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:reduced?'auto':'smooth'})));
-  $$('[data-cmd]').forEach(b=>b.addEventListener('click',()=>runCommand(DATA.commands.find(c=>c.id===b.dataset.cmd))));
+  // Delegated listeners on document: renderNav() rebuilds hudNav/rail innerHTML
+  // on language switch, so direct per-button bindings are lost. Delegation survives.
+  document.addEventListener('click',e=>{
+    const sb=e.target.closest('[data-scroll]');
+    if(sb){
+      document.getElementById(sb.dataset.scroll)?.scrollIntoView({behavior:reduced?'auto':'smooth'});
+      const menu=$('#menu-toggle'),nav=$('#hud-nav');
+      if(menu&&nav){menu.classList.remove('open');nav.classList.remove('mobile-open');}
+      return;
+    }
+    const cb=e.target.closest('[data-cmd]');
+    if(cb) runCommand(DATA.commands.find(c=>c.id===cb.dataset.cmd));
+  });
   $('#copy-mail').addEventListener('click',copyEmail);
   const menu=$('#menu-toggle'),nav=$('#hud-nav');
   menu.addEventListener('click',()=>{menu.classList.toggle('open');nav.classList.toggle('mobile-open');});
-  $$('[data-scroll]',nav).forEach(b=>b.addEventListener('click',()=>{menu.classList.remove('open');nav.classList.remove('mobile-open');}));
   const clock=$('#hud-clock');
   const tick=()=>{const d=new Date();clock.textContent=d.toLocaleTimeString('en-GB',{hour12:false})+' MY';};
   tick();setInterval(tick,1000);
