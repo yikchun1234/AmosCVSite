@@ -126,9 +126,9 @@ body::before{
 .ch-x{left:0;right:0;height:1px;top:0}
 .ch-y{top:0;bottom:0;width:1px;left:0}
 .ch-coord{position:absolute;font-family:var(--font-mono);font-size:10px;color:var(--signal);padding:6px 8px;border:1px solid var(--line);background:var(--ink);transform:translate(14px,14px)}
-.cursor-dot{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--signal);z-index:9001;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;opacity:0;transition:opacity .3s,width .2s,height .2s}
+.cursor-dot{position:fixed;width:26px;height:26px;border-radius:50%;background:var(--signal);border:1px solid transparent;z-index:9001;pointer-events:none;transform:translate(-50%,-50%) scale(.269);mix-blend-mode:difference;opacity:0;transition:opacity .3s,transform .2s var(--ease),background-color .2s,border-color .2s}
 .cursor-dot.on{opacity:1}
-.cursor-dot.hot{width:26px;height:26px;background:transparent;border:1px solid var(--signal)}
+.cursor-dot.hot{transform:translate(-50%,-50%) scale(1);background:transparent;border-color:var(--signal)}
 @media (pointer:coarse){.crosshair,.cursor-dot{display:none}}
 
 /* ============================================================
