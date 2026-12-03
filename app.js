@@ -896,7 +896,7 @@ function buildFolio(){
 
 /* ---------- FOLIO driver: horizontal page turn / phone snap ---------- */
 const Folio={
-  i:0, bound:false, desktop:false, lock:0, dragX:0, dragging:false,
+  i:0, bound:false, desktop:false, lock:0, dragX:0, dragging:false, _curlTok:0, _curlT:0,
   pages(){ const s=$$('#folio-root .f-sheet'); return s.length?s:$$('main > section'); },
   indexFor(key){
     const p=this.pages(), k=p.findIndex(s=>(s.dataset.sheet||s.id)===key);
@@ -921,9 +921,56 @@ const Folio={
       if(target) target.scrollIntoView({behavior:'instant',block:'start'}); }
     this.i=0;
   },
+  curlEl(){
+    if(!this._curl){
+      const d=document.createElement('div');
+      d.className='f-curl'; d.setAttribute('aria-hidden','true');
+      document.getElementById('folio-root').appendChild(d);
+      this._curl=d;
+    }
+    return this._curl;
+  },
+  // bx = viewport x of the fold line, w = how much paper has peeled back
+  _curlAt(bx,w,op,dir){
+    const el=this.curlEl();
+    el.style.transition='none';
+    el.style.width=Math.max(0,w)+'px';
+    el.style.transform=`translate3d(${Math.round(dir==='b'?bx:bx-w)}px,0,0)`;
+    el.style.opacity=op;
+    if(dir) el.dataset.dir=dir;
+  },
+  _curlOff(){
+    const el=this._curl; if(!el) return;
+    el.style.transition='opacity .22s ease';
+    el.style.opacity=0;
+  },
+  curlAuto(from,to){
+    if(!this.desktop||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el=this.curlEl(), W=innerWidth, dir=to>from?1:-1, tok=++this._curlTok;
+    const w=Math.round(W*0.13);
+    // the boundary rides the track, so both use the same duration and easing
+    const start=dir>0?W-w:0, end=dir>0?-w:W;
+    el.dataset.dir=dir>0?'f':'b';
+    el.style.transition='none';
+    el.style.width=w+'px';
+    el.style.opacity='0';
+    el.style.transform=`translate3d(${start}px,0,0)`;
+    void el.offsetWidth;
+    el.style.transition='transform .62s cubic-bezier(.65,.05,.36,1), opacity .1s linear';
+    el.style.opacity='1';
+    el.style.transform=`translate3d(${end}px,0,0)`;
+    clearTimeout(this._curlT);
+    this._curlT=setTimeout(()=>{
+      if(tok!==this._curlTok) return;
+      el.style.transition='opacity .2s ease';
+      el.style.opacity='0';
+    },460);
+  },
   go(n,animate=true){
     const pages=this.pages(); if(!pages.length) return;
+    const from=this.i;
     n=Math.max(0,Math.min(pages.length-1,n)); this.i=n;
+    if(animate&&!this._noCurl&&from!==n) this.curlAuto(from,n);
     const track=document.getElementById('f-track');
     if(track&&this.desktop){
       if(!animate) track.style.transition='none';
@@ -986,6 +1033,15 @@ const Folio={
       let x=-this.i*innerWidth+dx;
       if((this.i===0&&dx>0)||(this.i===last&&dx<0)) x=-this.i*innerWidth+dx*0.28;
       track.style.transform=`translate3d(${x}px,0,0)`;
+      if(this.desktop){
+        const dir=dx<0?1:-1;
+        const can=dir>0?this.i<last:this.i>0;
+        if(!can){ this._curlOff(); return; }
+        const left=track.getBoundingClientRect().left, W=innerWidth;
+        const bx=left+(this.i+(dir>0?1:0))*W;
+        const w=Math.min(W*0.52,Math.abs(dx)*0.55);
+        this._curlAt(bx,w,w>10?1:0,dir>0?'f':'b');
+      }
     };
     this._up=()=>{
       if(!this.dragging) return;
@@ -995,8 +1051,9 @@ const Folio={
       if(track) track.style.transition='';
       const dx=this.dragBy||0, th=Math.max(90,innerWidth*0.16);
       this.dragBy=0;
-      if(dx<-th) this.go(this.i+1);
-      else if(dx>th) this.go(this.i-1);
+      this._curlOff();
+      const target=dx<-th?this.i+1:dx>th?this.i-1:this.i;
+      if(target!==this.i){ this._noCurl=true; this.go(target); this._noCurl=false; }
       else this.go(this.i);
     };
     this._resize=()=>{ this.desktop=matchMedia('(min-width:1101px)').matches; this.go(this.i,false); };

@@ -943,3 +943,46 @@ html.f-drag #f-track::before{opacity:1}
   transition:opacity .4s}
 .f-hint.off{opacity:0}
 @media (max-width:1100px){.f-hint{bottom:auto;top:4.6rem}}
+
+/* ===== the leaf itself: a curled sheet of paper ===== */
+.f-curl{position:fixed;top:60px;height:calc(100vh - 60px);width:0;z-index:6;pointer-events:none;opacity:0;
+  border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,
+    rgba(60,45,20,.34) 0%,
+    rgba(60,45,20,.10) 2.5%,
+    #efe9dc 8%,
+    #fbf8f0 32%,
+    #f4efe3 58%,
+    #e7dfcd 84%,
+    #d6cdb8 100%);
+  box-shadow:
+    -52px 0 70px -30px rgba(60,45,20,.5),
+    -10px 0 22px -14px rgba(60,45,20,.55),
+    inset 12px 0 20px -12px rgba(0,0,0,.38),
+    inset -12px 0 18px -13px rgba(255,255,255,.75);
+  will-change:transform,width,opacity}
+/* a hairline where the paper actually folds */
+.f-curl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(60,45,20,.35)}
+.f-curl::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:22px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5))}
+
+/* turning backwards: the fold runs the other way */
+.f-curl[data-dir="b"]{border-radius:3px 0 0 3px;
+  background:linear-gradient(270deg,
+    rgba(60,45,20,.34) 0%,
+    rgba(60,45,20,.10) 2.5%,
+    #efe9dc 8%,
+    #fbf8f0 32%,
+    #f4efe3 58%,
+    #e7dfcd 84%,
+    #d6cdb8 100%);
+  box-shadow:
+    52px 0 70px -30px rgba(60,45,20,.5),
+    10px 0 22px -14px rgba(60,45,20,.55),
+    inset -12px 0 20px -12px rgba(0,0,0,.38),
+    inset 12px 0 18px -13px rgba(255,255,255,.75)}
+.f-curl[data-dir="b"]::before{left:auto;right:0}
+.f-curl[data-dir="b"]::after{right:auto;left:-1px;background:linear-gradient(270deg,transparent,rgba(255,255,255,.5))}
+
+@media (max-width:1100px){.f-curl{display:none!important}}
+@media (prefers-reduced-motion:reduce){.f-curl{display:none!important}}
