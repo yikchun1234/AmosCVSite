@@ -830,9 +830,10 @@ html:not([data-theme="folio"]) #folio-root{display:none}
 
 /* ---- skills ---- */
 .f-cats{display:grid;gap:1.2rem;margin-top:1.6rem}
-.f-cat-blk h3{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+.f-cat-blk h3{display:flex;align-items:baseline;gap:.7rem;
   font-family:var(--font-display);font-weight:400;font-size:1rem;margin:0;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
-.f-cat-blk h3 span{font-family:var(--font-mono);font-size:.54rem;color:var(--signal)}
+.f-cat-blk h3 span{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.1em;color:var(--signal);
+  transform:translateY(-.35em)}
 .f-cat-blk p{margin:.35rem 0 0;font-size:.76rem;line-height:1.7;color:var(--muted)}
 
 .f-langs,.f-edu{width:100%;border-collapse:collapse}
@@ -935,7 +936,8 @@ html.f-drag #f-track::before{opacity:1}
 /* dog-ear + hint */
 .f-sheet::after{left:clamp(1.6rem,5vw,4.5rem);right:auto}
 .f-spread::after{left:calc(clamp(1.8rem,3.4vw,3.4rem))}
-.f-ear{position:absolute;right:0;bottom:0;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;z-index:4}
+.f-end{display:flex;justify-content:flex-end;align-items:flex-end;margin-top:1.5rem}
+.f-ear{position:relative;display:block;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer}
 .f-ear::after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;border-style:solid;
   border-width:0 0 52px 52px;border-color:transparent transparent rgba(194,64,42,.22) transparent;
   transition:border-width .25s var(--ease),border-color .25s}
@@ -1012,7 +1014,7 @@ html.f-drag #f-track::before{opacity:1}
 /* ---- credentials: nine stubs in a ruled grid ---- */
 .f-cred-grid{list-style:none;margin:1.9rem 0 0;padding:0;display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--text)}
-.f-cred{position:relative;padding:1rem 1.2rem 1rem 0;
+.f-cred{position:relative;padding:1rem 1.2rem 1rem .9rem;
   border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft);
   transition:background-color .2s}
 .f-cred:nth-child(3n){border-right:0}

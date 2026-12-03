@@ -926,7 +926,14 @@ function buildFolio(){
       const live=document.getElementById('theme-live');
       if(live) live.textContent=T('Page marked','已标记这一页');
     });
-    s.appendChild(b);
+    // the dog-ear belongs to the end of the page, so it travels with the text
+    const host=s.classList.contains('f-spread')
+      ? [].slice.call(s.querySelectorAll('.f-page')).pop()
+      : (s.querySelector('.f-contact-in')||s);
+    const end=document.createElement('div');
+    end.className='f-end';
+    end.appendChild(b);
+    (host||s).appendChild(end);
   });
   root.querySelectorAll('.f-contents li').forEach(li=>{
     const btn=li.querySelector('[data-sheet-go]');
@@ -1049,8 +1056,14 @@ const Folio={
     if(this.bound) return; this.bound=true;
     this._wheel=e=>{
       const page=this.pages()[this.i]; if(!page) return;
-      const scrollable=page.scrollHeight-page.clientHeight>4;
-      const atTop=page.scrollTop<=0, atEnd=page.scrollTop>=page.scrollHeight-page.clientHeight-2;
+      // the column under the cursor scrolls first; the page only turns at its edge
+      let col=page;
+      for(const p of page.querySelectorAll('.f-page')){
+        const r=p.getBoundingClientRect();
+        if(e.clientX>=r.left&&e.clientX<=r.right){ col=p; break; }
+      }
+      const scrollable=col.scrollHeight-col.clientHeight>4;
+      const atTop=col.scrollTop<=0, atEnd=col.scrollTop>=col.scrollHeight-col.clientHeight-2;
       const turn=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
       if(Math.abs(turn)<16) return;
       if(scrollable&&!(turn>0?atEnd:atTop)) return;
