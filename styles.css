@@ -759,23 +759,27 @@ html:not([data-theme="folio"]) #folio-root{display:none}
   font-family:var(--font-display);font-style:italic;font-size:.85rem;color:var(--signal)}
 .f-sheet::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
 
-/* ---- cover ---- */
-.f-cover{display:flex;flex-direction:column}
-.f-cover-kick{display:flex;justify-content:space-between;font-family:var(--font-mono);
+/* ---- cover: a two-column opener, masthead left, contents right ---- */
+.f-cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  grid-template-rows:auto 1fr auto;gap:1rem clamp(2rem,4vw,4.5rem);align-content:start}
+.f-cover-kick{grid-column:1/-1;display:flex;justify-content:space-between;font-family:var(--font-mono);
   font-size:.58rem;letter-spacing:.26em;color:var(--muted);padding-bottom:.7rem;border-bottom:1px solid var(--text)}
-.f-cover-name{font-family:var(--font-display);font-weight:400;margin:clamp(.8rem,3vh,2rem) 0 0;
-  font-size:clamp(3rem,8.4vw,7.2rem);line-height:.85;letter-spacing:-.04em}
-.f-cover-line{margin-top:1.1rem;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.3em;
+.f-cover-main{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.f-cover-side{display:flex;flex-direction:column;justify-content:center;gap:2rem;min-width:0}
+.f-cover-name{font-family:var(--font-display);font-weight:400;margin:0;
+  font-size:clamp(3rem,7.6vw,6.6rem);line-height:.85;letter-spacing:-.04em}
+.f-cover-line{margin-top:1.4rem;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.3em;
   text-transform:uppercase;color:var(--muted)}
-.f-cover-deck{max-width:36ch;margin:1.8rem 0 0;font-size:1rem;line-height:1.75;color:var(--muted)}
-.f-contents{list-style:none;margin:2.2rem 0 0;padding:0;max-width:620px}
+.f-cover-deck{margin:0;font-size:.96rem;line-height:1.72;color:var(--muted);max-width:46ch}
+.f-contents{list-style:none;margin:0;padding:0}
 .f-contents button{display:flex;align-items:baseline;gap:.9rem;width:100%;background:none;border:0;
   border-bottom:1px solid var(--line-soft);padding:.5rem 0;color:inherit;cursor:pointer;
   font-family:var(--font-display);font-size:1.02rem;text-align:left}
 .f-contents b{font-family:var(--font-mono);font-weight:400;font-size:.58rem;letter-spacing:.12em;color:var(--signal)}
 .f-contents i{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-.25rem)}
 .f-contents button:hover span{color:var(--signal)}
-.f-cover-foot{display:flex;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:1rem;
+.f-cover-foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:1rem;
+  padding-top:1rem;align-self:end;
   border-top:1px solid var(--text);font-family:var(--font-mono);font-size:.56rem;letter-spacing:.16em;color:var(--muted-2)}
 
 /* ---- spread ---- */
@@ -873,6 +877,10 @@ html:not([data-theme="folio"]) #folio-root{display:none}
   .f-spread .f-page:first-child{border-top:0}
   .f-spread::after{left:clamp(1.1rem,5vw,2rem)}
   .f-cover-name{font-size:clamp(2.6rem,15vw,4.4rem)}
+  .f-cover{grid-template-columns:1fr;grid-template-rows:auto auto auto auto}
+  .f-cover-main{justify-content:flex-start}
+  .f-cover-side{gap:1.6rem;justify-content:flex-start}
+  .f-cover-deck{max-width:none;font-size:.92rem}
   .f-cover-foot{flex-wrap:wrap;gap:.4rem}
   .f-rec{grid-template-columns:64px minmax(0,1fr);gap:.8rem}
   .f-langs td:nth-child(2){width:38%}
@@ -897,22 +905,15 @@ html.f-drag #f-track{box-shadow:0 0 60px rgba(60,45,20,.22)}
   background:linear-gradient(90deg,rgba(60,45,20,.16),transparent);opacity:0;transition:opacity .2s}
 html.f-drag #f-track::before{opacity:1}
 
-/* arrive: the page inks itself in, top to bottom */
-@keyframes fIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.f-sheet.arrive .f-page>*{animation:fIn .5s var(--ease) both}
-.f-sheet.arrive .f-page>*:nth-child(2){animation-delay:.04s}
-.f-sheet.arrive .f-page>*:nth-child(3){animation-delay:.08s}
-.f-sheet.arrive .f-page>*:nth-child(4){animation-delay:.12s}
-.f-sheet.arrive .f-page>*:nth-child(5){animation-delay:.16s}
-.f-sheet.arrive .f-page>*:nth-child(6){animation-delay:.2s}
-.f-sheet.arrive .f-item,.f-sheet.arrive .f-rec{animation:fIn .42s var(--ease) both}
-.f-sheet.arrive .f-item:nth-child(2),.f-sheet.arrive .f-rec:nth-child(2){animation-delay:.05s}
-.f-sheet.arrive .f-item:nth-child(3),.f-sheet.arrive .f-rec:nth-child(3){animation-delay:.1s}
-.f-sheet.arrive .f-item:nth-child(4),.f-sheet.arrive .f-rec:nth-child(4){animation-delay:.15s}
-.f-sheet.arrive .f-item:nth-child(5),.f-sheet.arrive .f-rec:nth-child(5){animation-delay:.2s}
-.f-sheet.arrive .f-item:nth-child(6),.f-sheet.arrive .f-rec:nth-child(6){animation-delay:.25s}
-.f-sheet.arrive .f-item:nth-child(7),.f-sheet.arrive .f-rec:nth-child(7){animation-delay:.3s}
-.f-sheet.arrive .f-item:nth-child(8),.f-sheet.arrive .f-rec:nth-child(8){animation-delay:.35s}
+/* ---- one reveal for the whole book: every glyph rises, letter by letter ---- */
+.ch{display:inline-block}
+.wd{display:inline-block;white-space:nowrap}
+@keyframes chIn{from{opacity:0;transform:translateY(.24em)}to{opacity:1;transform:none}}
+.f-sheet.arrive .ch{animation:chIn .46s var(--ease) both;
+  animation-delay:calc(var(--ci,0) * var(--lt,6ms))}
+@media (prefers-reduced-motion:reduce){
+  .f-sheet.arrive .ch{animation:none}
+}
 
 /* proof marks: a red rule runs down whatever you point at */
 .f-rec,.f-item,.f-cert,.f-certs li,.f-index>div{position:relative}
@@ -945,12 +946,18 @@ html.f-drag #f-track::before{opacity:1}
 .f-contents li.marked span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:.6rem;
   background:var(--signal);border-radius:50%;vertical-align:.15em}
 
-.f-hint{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:8300;pointer-events:none;
-  font-family:var(--font-mono);font-size:.56rem;letter-spacing:.26em;color:var(--muted);
-  padding:.5rem .9rem;border:1px solid var(--line);background:rgba(244,240,230,.9);opacity:1;
-  transition:opacity .4s}
-.f-hint.off{opacity:0}
-@media (max-width:1100px){.f-hint{bottom:auto;top:4.6rem}}
+.f-hint{position:fixed;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:8300;pointer-events:none;
+  display:flex;align-items:center;gap:.7rem;
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.28em;color:var(--text);
+  padding:.62rem 1.1rem;border:1px solid var(--signal);background:rgba(244,240,230,.94);
+  box-shadow:0 6px 22px rgba(60,45,20,.18);opacity:1;
+  animation:hintNudge 2.4s ease-in-out infinite;transition:opacity .35s}
+.f-hint b{font-weight:400;color:var(--signal);font-size:.95rem;line-height:1}
+.f-hint.off{opacity:0;animation:none}
+@keyframes hintNudge{
+  0%,100%{transform:translateX(-50%) translateX(-6px)}
+  50%{transform:translateX(-50%) translateX(6px)}}
+@media (max-width:1100px){.f-hint{bottom:1.3rem;font-size:.58rem;letter-spacing:.22em}}
 
 /* ===== the leaf itself: a curled sheet of paper ===== */
 .f-curl{position:fixed;top:60px;height:calc(100vh - 60px);width:0;z-index:6;pointer-events:none;opacity:0;
@@ -994,5 +1001,7 @@ html.f-drag #f-track::before{opacity:1}
 
 @media (max-width:1100px){
   .f-curl{border-radius:0 2px 2px 0}
+  /* a folio number pinned to a scrolling phone page reads as a sticker: drop it */
+  .f-sheet::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){.f-curl{display:none!important}}

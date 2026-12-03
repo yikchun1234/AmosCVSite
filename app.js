@@ -727,10 +727,48 @@ const FOLIO_KEYS=[
   {key:'about',     n:'05',en:'PROFILE',   zh:'关于'},
   {key:'contact',   n:'06',en:'CONTACT',   zh:'联系'}
 ];
+/* every glyph becomes a span so the whole book reveals the same way */
+function letterize(sheet){
+  if(sheet.dataset.lt) return;
+  sheet.dataset.lt='1';
+  const cjk=/[\u3400-\u9fff\uf900-\ufaff]/;
+  const nodes=[], wk=document.createTreeWalker(sheet,NodeFilter.SHOW_TEXT);
+  let nd; while(nd=wk.nextNode()){ if(nd.nodeValue.trim()) nodes.push(nd); }
+  let n=0;
+  const mk=ch=>{ const s=document.createElement('span'); s.className='ch'; s.textContent=ch;
+    s.style.setProperty('--ci',n++); return s; };
+  for(const node of nodes){
+    const t=node.nodeValue, frag=document.createDocumentFragment();
+    let lead=node.parentElement.classList.contains('f-drop')&&!node.parentElement.querySelector('.ch');
+    if(cjk.test(t)){
+      for(const ch of t){
+        if(/\s/.test(ch)) frag.appendChild(document.createTextNode(ch));
+        else frag.appendChild(mk(ch));
+      }
+    }else{
+      for(const part of t.split(/(\s+)/)){
+        if(!part) continue;
+        if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); continue; }
+        const wd=document.createElement('span'); wd.className='wd';
+        for(const ch of part){
+          if(lead){ frag.appendChild(document.createTextNode(ch)); lead=false; }
+          else wd.appendChild(mk(ch));
+        }
+        if(wd.childNodes.length) frag.appendChild(wd);
+      }
+    }
+    node.parentNode.replaceChild(frag,node);
+  }
+  // one window for the whole page, however long it is
+  sheet.style.setProperty('--lt',Math.max(0.45,Math.min(12,1100/Math.max(1,n)))+'ms');
+}
+
 function buildFolio(){
   const root=document.getElementById('folio-root'); if(!root) return;
   const zh=LANG==='zh';
   const T=(en,z)=>zh?z:en;
+  // DATA.i18n values are [en,zh] pairs, not {en,zh} — pick() would print undefined
+  const tx=k=>{ const p=DATA.i18n[k]; return p?(p[zh?1:0]??p[0]):''; };
   const yr=new Date().getFullYear();
   const exp=DATA.experience, proj=DATA.projects, skl=DATA.skills;
   const itemCount=skl.reduce((n,g)=>n+g.items.length,0);
@@ -750,12 +788,16 @@ function buildFolio(){
 
     <section class="f-sheet f-cover" data-sheet="home" data-n="01">
       <div class="f-cover-kick"><span>${T('PORTFOLIO · ISSUE 01','作品集 · 第 01 期')}</span><span>${T('UPDATED','更新')} ${yr}</span></div>
-      <h1 class="f-cover-name">TAN<br>YIK<br>CHUN</h1>
-      <div class="f-cover-line">${T('Data Engineer · AI Implementation','数据工程师 · AI 落地')}</div>
-      <p class="f-cover-deck">${pick(DATA.i18n['hero.intro'])}</p>
-      <ol class="f-contents">
-        ${FOLIO_KEYS.map(s=>`<li><button data-sheet-go="${s.key}"><b>${s.n}</b><i></i><span>${T(s.en,s.zh)}</span></button></li>`).join('')}
-      </ol>
+      <div class="f-cover-main">
+        <h1 class="f-cover-name">TAN<br>YIK<br>CHUN</h1>
+        <div class="f-cover-line">${T('Data Engineer · AI Implementation','数据工程师 · AI 落地')}</div>
+      </div>
+      <div class="f-cover-side">
+        <p class="f-cover-deck">${tx('hero.intro')}</p>
+        <ol class="f-contents">
+          ${FOLIO_KEYS.map(s=>`<li><button data-sheet-go="${s.key}"><b>${s.n}</b><i></i><span>${T(s.en,s.zh)}</span></button></li>`).join('')}
+        </ol>
+      </div>
       <div class="f-cover-foot"><span>CHERAS · SELANGOR · MY</span><span>${T('SIX PAGES','共六页')}</span><span>${yr}</span></div>
     </section>
 
@@ -826,8 +868,8 @@ function buildFolio(){
         <div class="f-run"><b>05</b><span>${T('PROFILE','关于')}</span></div>
         <h2 class="f-opener f-opener-sm">${T('PROFILE','关于')}</h2>
         <div class="f-rule"></div>
-        <p class="f-drop">${pick(DATA.i18n['about.text'])}</p>
-        <blockquote>${pick(DATA.i18n['about.quote'])}</blockquote>
+        <p class="f-drop">${tx('about.text')}</p>
+        <blockquote>${tx('about.quote')}</blockquote>
       </div>
       <div class="f-page">
         <div class="f-run"><span>${T('CERTIFICATIONS','证书')} · ${DATA.certifications.length}</span></div>
@@ -883,12 +925,11 @@ function buildFolio(){
     const btn=li.querySelector('[data-sheet-go]');
     li.classList.toggle('marked',!!btn&&marks.includes(btn.dataset.sheetGo));
   });
-  if(!localStorage.getItem('po-folio-seen')){
+  // a mouse already turns the page with the wheel, so only touch needs teaching
+  if(matchMedia('(hover:none) and (pointer:coarse)').matches&&!localStorage.getItem('po-folio-seen')){
     const h=document.createElement('div');
     h.className='f-hint';
-    h.textContent=matchMedia('(max-width:1100px)').matches
-      ? T('SWIPE THE PAGE','左右滑动翻页')
-      : T('DRAG THE PAGE · ← → · SCROLL','拖动页面 · ←→ · 滚轮');
+    h.innerHTML=`<b>‹</b><span>${T('SWIPE','左右滑动')}</span><b>›</b>`;
     root.appendChild(h);
   }
 
@@ -986,8 +1027,9 @@ const Folio={
     $$('[data-scroll]').forEach(b=>b.classList.toggle('active',b.dataset.scroll===key));
     const sheet=pages[n];
     if(sheet){
+      letterize(sheet);
       sheet.classList.remove('arrive'); void sheet.offsetWidth; sheet.classList.add('arrive');
-      clearTimeout(this._arrT); this._arrT=setTimeout(()=>sheet.classList.remove('arrive'),1100);
+      clearTimeout(this._arrT); this._arrT=setTimeout(()=>sheet.classList.remove('arrive'),1900);
     }
     const hint=document.querySelector('.f-hint');
     if(hint&&n!==0){ hint.classList.add('off'); try{ localStorage.setItem('po-folio-seen','1'); }catch(e){} }
