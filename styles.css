@@ -862,14 +862,22 @@ html:not([data-theme="folio"]) #folio-root{display:none}
 .f-contact .f-cover-foot{margin-top:2.6rem}
 
 @media (max-width:1100px){
-  html[data-theme="folio"]{scroll-snap-type:y proximity}
-  #f-track{display:block;width:100%}
-  .f-sheet{width:100%;height:auto;min-height:100vh;margin-top:0;padding-top:5rem;scroll-snap-align:start}
-  .f-spread{display:block}
-  .f-spread .f-page{border-left:0!important;border-top:1px solid var(--line);height:auto}
+  /* the book stays a book on a phone: same horizontal track, one leaf per screen */
+  #f-track{display:flex;width:max-content}
+  .f-sheet{width:100vw;height:calc(100vh - 56px);height:calc(100dvh - 56px);min-height:0;
+    margin-top:56px;padding:3.2rem clamp(1.1rem,5vw,2rem) 3rem;
+    overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+  .f-spread{display:grid;grid-template-columns:1fr}
+  .f-spread .f-page{border-left:0!important;border-top:1px solid var(--line);height:auto;
+    overflow:visible;padding:2.4rem clamp(1.1rem,5vw,2rem)}
   .f-spread .f-page:first-child{border-top:0}
-  .f-cover-name{font-size:clamp(2.6rem,13vw,4rem)}
+  .f-spread::after{left:clamp(1.1rem,5vw,2rem)}
+  .f-cover-name{font-size:clamp(2.6rem,15vw,4.4rem)}
   .f-cover-foot{flex-wrap:wrap;gap:.4rem}
+  .f-rec{grid-template-columns:64px minmax(0,1fr);gap:.8rem}
+  .f-langs td:nth-child(2){width:38%}
+  .f-contents button{font-size:.96rem;padding:.62rem 0}
+  .f-hint{top:auto;bottom:1rem}
 }
 
 /* print: the book is a screen object, print the plain document instead */
@@ -984,5 +992,7 @@ html.f-drag #f-track::before{opacity:1}
 .f-curl[data-dir="b"]::before{left:auto;right:0}
 .f-curl[data-dir="b"]::after{right:auto;left:-1px;background:linear-gradient(270deg,transparent,rgba(255,255,255,.5))}
 
-@media (max-width:1100px){.f-curl{display:none!important}}
+@media (max-width:1100px){
+  .f-curl{border-radius:0 2px 2px 0}
+}
 @media (prefers-reduced-motion:reduce){.f-curl{display:none!important}}

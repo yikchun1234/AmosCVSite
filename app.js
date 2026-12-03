@@ -886,7 +886,9 @@ function buildFolio(){
   if(!localStorage.getItem('po-folio-seen')){
     const h=document.createElement('div');
     h.className='f-hint';
-    h.textContent=T('DRAG THE PAGE · ← → · SCROLL','拖动页面 · ←→ · 滚轮');
+    h.textContent=matchMedia('(max-width:1100px)').matches
+      ? T('SWIPE THE PAGE','左右滑动翻页')
+      : T('DRAG THE PAGE · ← → · SCROLL','拖动页面 · ←→ · 滚轮');
     root.appendChild(h);
   }
 
@@ -908,17 +910,16 @@ const Folio={
     freezeBuild();
     if(!$$('#folio-root .f-sheet').length) buildFolio();
     this.pages().forEach(s=>s.classList.add('in'));
-    if(this.desktop){ this.i=Math.max(0,Math.min(this.pages().length-1,idx||0)); this.bind(); this.go(this.i,false); }
+    this.i=Math.max(0,Math.min(this.pages().length-1,idx||0));
+    this.bind(); this.go(this.i,false);
     if(replay) this.pulse();
   },
   leave(){
     document.documentElement.classList.remove('folio-mode');
     this.unbind();
+    this._curlOff();
     const track=document.getElementById('f-track');
-    if(track){ track.style.transition=''; track.style.transform=''; }
-    if(this.desktop){ const s=this.pages()[this.i]; const key=s&&(s.dataset.sheet||s.id);
-      const target=key&&document.getElementById(key);
-      if(target) target.scrollIntoView({behavior:'instant',block:'start'}); }
+    if(track) track.style.transform='';
     this.i=0;
   },
   curlEl(){
@@ -933,6 +934,8 @@ const Folio={
   // bx = viewport x of the fold line, w = how much paper has peeled back
   _curlAt(bx,w,op,dir){
     const el=this.curlEl();
+    const sh=this.pages()[this.i];
+    if(sh){ const r=sh.getBoundingClientRect(); el.style.top=r.top+'px'; el.style.height=r.height+'px'; }
     el.style.transition='none';
     el.style.width=Math.max(0,w)+'px';
     el.style.transform=`translate3d(${Math.round(dir==='b'?bx:bx-w)}px,0,0)`;
@@ -945,9 +948,11 @@ const Folio={
     el.style.opacity=0;
   },
   curlAuto(from,to){
-    if(!this.desktop||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const el=this.curlEl(), W=innerWidth, dir=to>from?1:-1, tok=++this._curlTok;
-    const w=Math.round(W*0.13);
+    const w=Math.round(Math.min(260,Math.max(80,W*0.16)));
+    const sh=this.pages()[to];
+    if(sh){ const r=sh.getBoundingClientRect(); el.style.top=r.top+'px'; el.style.height=r.height+'px'; }
     // the boundary rides the track, so both use the same duration and easing
     const start=dir>0?W-w:0, end=dir>0?-w:W;
     el.dataset.dir=dir>0?'f':'b';
@@ -972,12 +977,10 @@ const Folio={
     n=Math.max(0,Math.min(pages.length-1,n)); this.i=n;
     if(animate&&!this._noCurl&&from!==n) this.curlAuto(from,n);
     const track=document.getElementById('f-track');
-    if(track&&this.desktop){
+    if(track){
       if(!animate) track.style.transition='none';
       track.style.transform=`translate3d(${-n*100}vw,0,0)`;
       if(!animate) requestAnimationFrame(()=>{ track.style.transition=''; });
-    } else if(pages[n]&&!this.desktop){
-      pages[n].scrollIntoView({behavior:'smooth',block:'start'});
     }
     const key=pages[n]&&(pages[n].dataset.sheet||pages[n].id);
     $$('[data-scroll]').forEach(b=>b.classList.toggle('active',b.dataset.scroll===key));
@@ -1033,15 +1036,13 @@ const Folio={
       let x=-this.i*innerWidth+dx;
       if((this.i===0&&dx>0)||(this.i===last&&dx<0)) x=-this.i*innerWidth+dx*0.28;
       track.style.transform=`translate3d(${x}px,0,0)`;
-      if(this.desktop){
-        const dir=dx<0?1:-1;
-        const can=dir>0?this.i<last:this.i>0;
-        if(!can){ this._curlOff(); return; }
-        const left=track.getBoundingClientRect().left, W=innerWidth;
-        const bx=left+(this.i+(dir>0?1:0))*W;
-        const w=Math.min(W*0.52,Math.abs(dx)*0.55);
-        this._curlAt(bx,w,w>10?1:0,dir>0?'f':'b');
-      }
+      const dir=dx<0?1:-1;
+      const can=dir>0?this.i<last:this.i>0;
+      if(!can){ this._curlOff(); return; }
+      const left=track.getBoundingClientRect().left, W=innerWidth;
+      const bx=left+(this.i+(dir>0?1:0))*W;
+      const w=Math.min(W*0.52,Math.abs(dx)*0.55);
+      this._curlAt(bx,w,w>10?1:0,dir>0?'f':'b');
     };
     this._up=()=>{
       if(!this.dragging) return;
@@ -1049,7 +1050,7 @@ const Folio={
       document.documentElement.classList.remove('f-drag');
       const track=document.getElementById('f-track');
       if(track) track.style.transition='';
-      const dx=this.dragBy||0, th=Math.max(90,innerWidth*0.16);
+      const dx=this.dragBy||0, th=Math.max(56,innerWidth*0.16);
       this.dragBy=0;
       this._curlOff();
       const target=dx<-th?this.i+1:dx>th?this.i-1:this.i;
