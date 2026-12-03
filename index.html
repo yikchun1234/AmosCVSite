@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261203e">
+<link rel="stylesheet" href="styles.css?v=20261203g">
 <script>
 // Refresh always starts from the top (boot + hero), never from the section you were on.
 // Must run in <head>: the browser decides whether to restore scroll during load.
@@ -114,7 +114,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         </div>
       </div>
       <div class="hero-side">
-        <div class="readout">
+        <div class="readout" data-fiction>
           <div class="readout-head"><span data-i18n="hero.readout">LIVE TELEMETRY</span><span class="readout-id">SYS/01</span></div>
           <div class="wave-wrap"><canvas id="wave-canvas" aria-hidden="true"></canvas></div>
           <div class="readout-row"><span data-i18n="hero.location">BASE</span><b>CHERAS, SELANGOR, MY</b></div>
@@ -155,7 +155,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     </div>
     <div class="skills-layout">
       <div class="skill-groups" id="skill-groups"></div>
-      <div class="radar-wrap">
+      <div class="radar-wrap" data-fiction>
         <div class="radout-head" data-i18n="skills.radar">PROFICIENCY SCAN</div>
         <canvas id="radar-canvas" aria-hidden="true"></canvas>
         <div class="radar-legend" id="radar-legend"></div>
@@ -171,7 +171,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     </div>
     <div class="about-layout">
       <p class="about-text" data-i18n="about.text"></p>
-      <div class="stat-grid" id="stat-grid"></div>
+      <div class="stat-grid" id="stat-grid" data-fiction></div>
     </div>
     <p class="about-quote" data-i18n="about.quote"></p>
     <div class="edu-band">

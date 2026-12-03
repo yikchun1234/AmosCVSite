@@ -706,3 +706,38 @@ main{position:relative;z-index:1}
   #depth{left:1.1rem;bottom:1rem}
   #depth b{font-size:1.5rem}
 }
+
+/* ===== fiction blocks belong to SIGNAL only =====
+   The telemetry readout, the 12+/99.9% stat cards and the PROFICIENCY SCAN
+   radar are part of the mission-control fiction. FOLIO and TIDE are not
+   mission control, so they do not carry them over. */
+[data-theme="folio"] [data-fiction],
+[data-theme="tide"] [data-fiction]{display:none!important}
+[data-theme="folio"] .hero-grid,
+[data-theme="tide"] .hero-grid{grid-template-columns:minmax(0,1fr)}
+[data-theme="folio"] .skills-layout,
+[data-theme="tide"] .skills-layout{grid-template-columns:minmax(0,1fr)}
+[data-theme="folio"] .about-layout,
+[data-theme="tide"] .about-layout{grid-template-columns:minmax(0,1fr)}
+[data-theme="tide"] .about-text,
+[data-theme="folio"] .about-text{max-width:72ch}
+[data-theme="folio"] .scroll-cue{display:none}
+
+/* ===== drop the terminal grammar in the two non-terminal themes ===== */
+[data-theme="folio"] .hud-clock,
+[data-theme="folio"] .role-bracket,
+[data-theme="folio"] .role-caret,
+[data-theme="folio"] .live-dot,
+[data-theme="tide"] .role-bracket,
+[data-theme="tide"] .role-caret,
+[data-theme="tide"] .build-status{display:none}
+[data-theme="tide"] .build-status{display:none}
+
+[data-theme="folio"] .contact-terminal,
+[data-theme="tide"] .contact-terminal{border:0;background:none;padding:0}
+[data-theme="folio"] .contact-terminal .prompt,
+[data-theme="tide"] .contact-terminal .prompt,
+[data-theme="folio"] .term-caret,
+[data-theme="tide"] .term-caret{display:none}
+[data-theme="folio"] .contact-terminal{font-family:var(--font-display);font-style:italic;
+  font-size:clamp(1.15rem,2.1vw,1.8rem);line-height:1.5;color:var(--muted);max-width:24ch}
