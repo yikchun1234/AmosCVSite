@@ -970,6 +970,7 @@ const Folio={
     this.pages().forEach(s=>s.classList.add('in'));
     this.i=Math.max(0,Math.min(this.pages().length-1,idx||0));
     this.bind(); this.go(this.i,false);
+    this.reveal(this.pages()[this.i]);
     if(replay) this.pulse();
   },
   leave(){
@@ -1045,13 +1046,20 @@ const Folio={
     const key=pages[n]&&(pages[n].dataset.sheet||pages[n].id);
     $$('[data-scroll]').forEach(b=>b.classList.toggle('active',b.dataset.scroll===key));
     const sheet=pages[n];
-    if(sheet&&n!==from){
-      letterize(sheet);
-      sheet.classList.remove('arrive'); void sheet.offsetWidth; sheet.classList.add('arrive');
-      clearTimeout(this._arrT); this._arrT=setTimeout(()=>sheet.classList.remove('arrive'),1900);
-    }
+    if(sheet&&n!==from) this.reveal(sheet);
     const hint=document.querySelector('.f-hint');
     if(hint&&n!==0){ hint.classList.add('off'); try{ localStorage.setItem('po-folio-seen','1'); }catch(e){} }
+  },
+  // a leaf shows nothing until its glyphs animate in, so the text never appears
+  // first and animates afterwards
+  reveal(sheet){
+    if(!sheet) return;
+    letterize(sheet);
+    sheet.classList.remove('arrive','settled');
+    void sheet.offsetWidth;
+    sheet.classList.add('arrive');
+    clearTimeout(this._arrT);
+    this._arrT=setTimeout(()=>sheet.classList.add('settled'),1900);
   },
   goKey(key){ const k=this.indexFor(key); if(k>=0) this.go(k); },
   goTo(id){ this.goKey(id); },
@@ -1338,7 +1346,7 @@ const Tide={
     if(this.io) this.io.disconnect();
     this.io=null;
     this.blocks=$$('#tide-root [data-rev]');
-    if(replay) this.blocks.forEach(b=>b.classList.remove('arrive'));
+    if(replay) this.blocks.forEach(b=>b.classList.remove('arrive','settled'));
     // every block is letterized now, while the glyphs are still invisible: the
     // text must never be readable before its animation starts
     for(const el of this.blocks){
@@ -1364,6 +1372,7 @@ const Tide={
       if(!(r.bottom<0||r.top<=line||(atEnd&&r.top<innerHeight))) continue;
       void el.offsetWidth;
       el.classList.add('arrive');
+      setTimeout(()=>el.classList.add('settled'),2400);   // insurance: never leave a glyph at opacity 0
       const z=el.closest('.t-zone');
       if(z) this.lightTick(z.dataset.depth);
     }

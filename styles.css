@@ -818,7 +818,9 @@ main{position:relative;z-index:1}
 
 
 /* one reveal for the whole dive, same rhythm as the book */
-#tide-root [data-rev] .ch{opacity:0}
+#tide-root [data-rev] .ch{opacity:1}
+#tide-root [data-rev]:not(.arrive):not(.settled) .ch{opacity:0}
+#tide-root [data-rev].settled .ch{opacity:1;animation:none}
 [data-rev].arrive .ch{animation:chIn .46s var(--ease) both;
   animation-delay:calc(var(--ci,0) * var(--lt,6ms))}
 @media (prefers-reduced-motion:reduce){
@@ -1058,9 +1060,12 @@ html.f-drag #f-track::before{opacity:1}
 .ch{display:inline-block}
 .wd{display:inline-block;white-space:nowrap}
 @keyframes chIn{from{opacity:0;transform:translateY(.24em)}to{opacity:1;transform:none}}
+.f-sheet .ch{opacity:0}
 .f-sheet.arrive .ch{animation:chIn .46s var(--ease) both;
   animation-delay:calc(var(--ci,0) * var(--lt,6ms))}
+.f-sheet.settled .ch{opacity:1;animation:none}
 @media (prefers-reduced-motion:reduce){
+  .f-sheet .ch{opacity:1}
   .f-sheet.arrive .ch{animation:none}
 }
 
@@ -1190,7 +1195,10 @@ html.f-drag #f-track::before{opacity:1}
 
 /* the crosshair and the difference dot are SIGNAL's instruments */
 [data-theme="tide"] .crosshair,
-[data-theme="tide"] .cursor-dot{display:none}
+[data-theme="tide"] .cursor-dot,
+[data-theme="tide"] .swarm-canvas,
+[data-theme="tide"] .build-overlay,
+[data-theme="tide"] .spine{display:none}
 
 /* here the pointer is a sonar ring that reads the depth it is floating at */
 #t-aim{position:fixed;left:0;top:0;z-index:9001;pointer-events:none;display:none;opacity:0;mix-blend-mode:normal;
