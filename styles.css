@@ -818,9 +818,11 @@ main{position:relative;z-index:1}
 
 
 /* one reveal for the whole dive, same rhythm as the book */
+#tide-root [data-rev] .ch{opacity:0}
 [data-rev].arrive .ch{animation:chIn .46s var(--ease) both;
   animation-delay:calc(var(--ci,0) * var(--lt,6ms))}
 @media (prefers-reduced-motion:reduce){
+  #tide-root [data-rev] .ch{opacity:1}
   [data-rev].arrive .ch{animation:none}
   .t-cue i{animation:none}
 }
@@ -1196,15 +1198,13 @@ html.f-drag #f-track::before{opacity:1}
   will-change:transform}
 [data-theme="tide"] #t-aim{display:block;opacity:1}
 #t-aim i{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
-  border:1px solid rgba(127,216,255,.55);transition:width .22s var(--ease),height .22s var(--ease),
+  border:1px solid rgba(255,255,255,.6);transition:width .22s var(--ease),height .22s var(--ease),
   margin .22s var(--ease),border-color .22s,box-shadow .22s}
 #t-aim i::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;
-  border-radius:50%;background:#bfeeff}
-#t-aim b{position:absolute;left:17px;top:11px;font-family:var(--font-mono);font-size:.46rem;
-  letter-spacing:.14em;color:#8fd0e6;white-space:nowrap;font-weight:400}
-#t-aim.hot i{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:#bfeeff;
-  box-shadow:0 0 0 6px rgba(127,216,255,.10)}
-#t-aim.hot b{color:#bfeeff}
+  border-radius:50%;background:#fff}
+#t-aim.hot i{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:#fff;
+  box-shadow:0 0 0 6px rgba(255,255,255,.10)}
+
 @media (pointer:coarse){#t-aim{display:none!important}}
 
 /* 汉字不要拉丁字距：uppercase mono 标签的宽字距会把中文拆成散字 */

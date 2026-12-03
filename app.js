@@ -1336,27 +1336,37 @@ const Tide={
   // reveal each block as it comes into view, glyph by glyph, same rhythm as the book
   watch(replay){
     if(this.io) this.io.disconnect();
-    const blocks=$$('#tide-root [data-rev]');
-    blocks.forEach(b=>{ if(replay) b.classList.remove('arrive'); });
-    // start late and stay short: a block begins when it is properly on screen,
-    // and a block taller than the screen reveals only the part you can see
-    this.io=new IntersectionObserver(es=>{
-      es.forEach(e=>{
-        if(!e.isIntersecting) return;
-        const el=e.target;
-        this.io.unobserve(el);
-        letterize(el);
-        const n=el.querySelectorAll('.ch').length||1;
-        const seen=Math.min(n,Math.max(24,Math.round(n*Math.min(1,innerHeight/Math.max(1,el.offsetHeight)))));
-        el.style.setProperty('--lt',Math.max(0.6,Math.min(9,780/seen))+'ms');
-        if(el.classList.contains('t-hero-name')) el.style.setProperty('--lt','78ms');  // the name is the opening, it earns a slower read
-        void el.offsetWidth;
-        el.classList.add('arrive');
-        const z=el.closest('.t-zone');
-        if(z) this.lightTick(z.dataset.depth);
-      });
-    },{rootMargin:'0px 0px -32% 0px',threshold:.01});
-    blocks.forEach(b=>this.io.observe(b));
+    this.io=null;
+    this.blocks=$$('#tide-root [data-rev]');
+    if(replay) this.blocks.forEach(b=>b.classList.remove('arrive'));
+    // every block is letterized now, while the glyphs are still invisible: the
+    // text must never be readable before its animation starts
+    for(const el of this.blocks){
+      if(!el.dataset.lt) letterize(el);
+      const n=el.querySelectorAll('.ch').length||1;
+      const seen=Math.min(n,Math.max(24,Math.round(n*Math.min(1,innerHeight/Math.max(1,el.offsetHeight)))));
+      el.style.setProperty('--lt',Math.max(0.6,Math.min(9,780/seen))+'ms');
+      if(el.classList.contains('t-hero-name')) el.style.setProperty('--lt','78ms');  // the name is the opening, it earns a slower read
+    }
+    this.scan();
+  },
+  // scroll drives the reveal, not an observer: a block starts when it crosses the
+  // 68% line, so the animation can never already be over when you get there
+  scan(){
+    if(!this.blocks||!this.blocks.length) return;
+    const line=innerHeight*0.68;
+    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+    for(const el of this.blocks){
+      if(el.classList.contains('arrive')) continue;
+      const r=el.getBoundingClientRect();
+      // above the fold it has already been read: settle it silently.
+      // otherwise it starts only once it crosses the 68% line.
+      if(!(r.bottom<0||r.top<=line||(atEnd&&r.top<innerHeight))) continue;
+      void el.offsetWidth;
+      el.classList.add('arrive');
+      const z=el.closest('.t-zone');
+      if(z) this.lightTick(z.dataset.depth);
+    }
   },
   measure(){
     const root=document.getElementById('tide-root'); if(!root) return;
@@ -1386,7 +1396,7 @@ const Tide={
     document.documentElement.style.setProperty('--dive',this.depth.toFixed(4));
     const n=document.getElementById('t-gnum');
     if(n) n.textContent=String(Math.round(d)).padStart(3,'0');
-    if(this.aimB) this.aimB.textContent=String(Math.round(d)).padStart(3,'0')+' M';
+    this.scan();
   },
   diveTo(m){
     const z=document.getElementById('t-'+m); if(!z) return;
@@ -1405,10 +1415,10 @@ const Tide={
     let aim=document.getElementById('t-aim');
     if(!aim){
       aim=document.createElement('div'); aim.id='t-aim'; aim.setAttribute('aria-hidden','true');
-      aim.innerHTML='<i></i><b>000 M</b>';
+      aim.innerHTML='<i></i>';
       document.body.appendChild(aim);
     }
-    this.aim=aim; this.aimB=aim.querySelector('b');
+    this.aim=aim;
     const ring=e=>{
       const p=e.touches?e.touches[0]:e;
       if(!p) return;
@@ -1669,6 +1679,7 @@ const Builder={
         const len=(it.full||it.el.textContent||'').length;
         it.dur=it.isText?Math.min(1700,Math.max(440,len*17)):(it.isBox?720:560);
         it.start=0; // start when a worker claims it
+        it.qAt=performance.now();
         this.queue.push(it);
       }
     },{rootMargin:'0px 0px -6% 0px',threshold:0.01});
@@ -1725,6 +1736,22 @@ const Builder={
     // On-screen items are picked by distance to viewport centre, so the section
     // you're actually looking at builds first instead of starving behind others.
     if(sw){
+      // 0) nothing may sit half-built. A phone whose cursor never got a frame left
+      // the education block permanently offset and rotated. Any item that has
+      // been on screen for a moment, or that has scrolled past, is finished
+      // whether or not an observer or a cursor ever reached it.
+      if(now-(this.sweep||0)>300){
+        this.sweep=now;
+        const born=this.t0||(this.t0=now);
+        let dirty=false;
+        for(const it of this.items){
+          if(it.state==='done') continue;
+          const r=it.el.getBoundingClientRect();
+          it.r=r;
+          if(r.bottom<0||(r.top<innerHeight&&now-(it.qAt||born)>1600)){ this.finish(it); dirty=true; }
+        }
+        if(dirty) this.queue=this.queue.filter(q=>q.state!=='done');
+      }
       // 1) flush any queued item that has scrolled off screen
       for(let q=this.queue.length-1;q>=0;q--){
         const it=this.queue[q];
