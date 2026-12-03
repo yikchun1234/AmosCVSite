@@ -664,7 +664,7 @@ main{position:relative;z-index:1}
 .t-hero-top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   font-family:var(--font-mono);font-size:.56rem;letter-spacing:.26em;color:var(--muted-2);
   border-bottom:1px solid var(--line);padding-bottom:.9rem}
-.t-name{font-family:var(--font-display);font-weight:300;margin:0;
+.t-hero-name{font-family:var(--font-display);font-weight:300;margin:0;
   font-size:clamp(3rem,10.5vw,9.2rem);line-height:.85;letter-spacing:-.045em;
   background:linear-gradient(180deg,#ffffff 0%,#a9e2f4 54%,#3f8ea6 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
@@ -802,7 +802,7 @@ main{position:relative;z-index:1}
 .t-grail button.on::before{background:var(--signal);width:12px}
 .t-grail button.on em{opacity:1}
 .t-grail button:hover em,.t-grail button:focus-visible em{opacity:1;color:var(--signal)}
-.t-glab{font-size:.44rem;letter-spacing:.26em;writing-mode:vertical-rl;color:var(--muted-2)}
+
 
 /* one reveal for the whole dive, same rhythm as the book */
 [data-rev].arrive .ch{animation:chIn .46s var(--ease) both;
@@ -819,7 +819,7 @@ main{position:relative;z-index:1}
 
 @media (max-width:900px){
   .t-hero{padding-top:calc(56px + 4vh)}
-  .t-name{font-size:clamp(3rem,17vw,5.2rem)}
+  .t-hero-name{font-size:clamp(3rem,17vw,5.2rem)}
   .t-hero-b{grid-template-columns:minmax(0,1fr)}
   .t-role{align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap;gap:.9rem}
   .t-zhead{grid-template-columns:minmax(0,1fr);gap:.5rem}
@@ -1167,3 +1167,38 @@ html.f-drag #f-track::before{opacity:1}
   .f-cred{border-right:0;padding-right:0}
   .f-cred h3{min-height:0}
 }
+
+/* ============================================================
+   TIDE · cursor, tracking corrections
+   ============================================================ */
+
+/* the crosshair and the difference dot are SIGNAL's instruments */
+[data-theme="tide"] .crosshair,
+[data-theme="tide"] .cursor-dot{display:none}
+
+/* here the pointer is a sonar ring that reads the depth it is floating at */
+#t-aim{position:fixed;left:0;top:0;z-index:9001;pointer-events:none;display:none;opacity:0;
+  transform:translate3d(-120px,-120px,0);transition:transform .085s linear,opacity .3s;
+  will-change:transform;mix-blend-mode:screen}
+[data-theme="tide"] #t-aim{display:block;opacity:1}
+#t-aim i{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
+  border:1px solid rgba(255,122,89,.5);transition:width .22s var(--ease),height .22s var(--ease),
+  margin .22s var(--ease),border-color .22s,box-shadow .22s}
+#t-aim i::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;
+  border-radius:50%;background:var(--signal)}
+#t-aim b{position:absolute;left:17px;top:11px;font-family:var(--font-mono);font-size:.46rem;
+  letter-spacing:.14em;color:var(--muted);white-space:nowrap;font-weight:400}
+#t-aim.hot i{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:var(--signal);
+  box-shadow:0 0 0 6px rgba(255,122,89,.06)}
+#t-aim.hot b{color:var(--signal)}
+@media (pointer:coarse){#t-aim{display:none!important}}
+
+/* 汉字不要拉丁字距：uppercase mono 标签的宽字距会把中文拆成散字 */
+html[lang^="zh"] :is(.t-hero-top,.t-role,.t-zhead p,.t-when,.t-org,.t-tags,.t-pm,
+  .t-facts h4,.t-creds em,.t-creds span,.t-links,.t-foot,.t-glab,.t-gread span,.t-cue,
+  .f-cover-kick,.f-cover-foot,.f-cover-line,.f-contents b,.f-run,.f-openmeta,.f-rec-o,
+  .f-rec-t,.f-item-m,.f-links,.f-cred-top,.f-cred-foot,.hud-nav button,.sec-kicker,.sec-meta,
+  .sec-index,.tl-date,.tl-org,.tag,.chip){letter-spacing:.03em}
+
+/* the gauge label reads horizontally; vertical set read as stacked debris */
+.t-glab{writing-mode:horizontal-tb;letter-spacing:.18em;font-size:.44rem}

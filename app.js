@@ -1204,7 +1204,7 @@ function buildTide(){
       <span>${T('SURFACE','水面')} · 000 M</span>
       <span>CHERAS · SELANGOR · MY</span>
     </div>
-    <h1 class="t-name" data-rev>TAN<br>YIK<br>CHUN</h1>
+    <h1 class="t-hero-name" data-rev>TAN<br>YIK<br>CHUN</h1>
     <div class="t-hero-b">
       <p class="t-deck" data-rev>${tx('hero.intro')}</p>
       <div class="t-role">
@@ -1320,7 +1320,10 @@ const Tide={
     removeEventListener('resize',this._rz);
     removeEventListener('pointermove',this._mv);
     removeEventListener('touchmove',this._mv);
+    removeEventListener('pointerdown',this._tap);
+    document.removeEventListener('mouseover',this._hot);
     removeEventListener('scroll',this._sc);
+    if(this.aim) this.aim.classList.remove('hot');
     if(this.io){ this.io.disconnect(); this.io=null; }
     this.rip.length=0;
   },
@@ -1341,7 +1344,7 @@ const Tide={
         const el=e.target;
         this.io.unobserve(el);
         letterize(el);
-        if(el.classList.contains('t-name')) el.style.setProperty('--lt','78ms');  // the name is the opening, it earns a slower read
+        if(el.classList.contains('t-hero-name')) el.style.setProperty('--lt','78ms');  // the name is the opening, it earns a slower read
         void el.offsetWidth;
         el.classList.add('arrive');
         const z=el.closest('.t-zone');
@@ -1378,6 +1381,7 @@ const Tide={
     document.documentElement.style.setProperty('--dive',this.depth.toFixed(4));
     const n=document.getElementById('t-gnum');
     if(n) n.textContent=String(Math.round(d)).padStart(3,'0');
+    if(this.aimB) this.aimB.textContent=String(Math.round(d)).padStart(3,'0')+' M';
   },
   diveTo(m){
     const z=document.getElementById('t-'+m); if(!z) return;
@@ -1390,16 +1394,32 @@ const Tide={
     cv.style.display='block';
     this.cv=cv; this.ctx=cv.getContext('2d');
     this.resize();
+    this.grow=matchMedia('(pointer:coarse)').matches?2.4:1.7;   // bigger rings under a finger
     this._rz=()=>{ this.resize(); this.measure(); this.updateDepth(); };
-    this._mv=e=>{
+    // a sonar ring instead of SIGNAL's crosshair; the ring is the only cursor here
+    let aim=document.getElementById('t-aim');
+    if(!aim){
+      aim=document.createElement('div'); aim.id='t-aim'; aim.setAttribute('aria-hidden','true');
+      aim.innerHTML='<i></i><b>000 M</b>';
+      document.body.appendChild(aim);
+    }
+    this.aim=aim; this.aimB=aim.querySelector('b');
+    const ring=e=>{
       const p=e.touches?e.touches[0]:e;
-      this.rip.push({x:p.clientX,y:p.clientY,r:0,a:.42});
-      if(this.rip.length>16) this.rip.shift();
+      if(!p) return;
+      this.rip.push({x:p.clientX,y:p.clientY,r:0,a:.46,g:(e.pointerType==='touch'||e.touches)?2.4:1.7});
+      if(this.rip.length>18) this.rip.shift();
+      if(this.aim&&!e.touches) this.aim.style.transform='translate3d('+p.clientX+'px,'+p.clientY+'px,0)';
     };
+    this._mv=ring;
+    this._tap=e=>{ const p=e.touches?e.touches[0]:e; if(p) ring(p); };
+    this._hot=e=>{ if(this.aim) this.aim.classList.toggle('hot',!!(e.target.closest&&e.target.closest('a,button'))); };
     this._sc=()=>this.updateDepth();
     addEventListener('resize',this._rz);
     addEventListener('pointermove',this._mv,{passive:true});
     addEventListener('touchmove',this._mv,{passive:true});
+    addEventListener('pointerdown',this._tap,{passive:true});
+    document.addEventListener('mouseover',this._hot);
     addEventListener('scroll',this._sc,{passive:true});
   },
   resize(){
@@ -1449,7 +1469,7 @@ const Tide={
     }
     for(let i=this.rip.length-1;i>=0;i--){
       const r=this.rip[i];
-      r.r+=1.7; r.a*=0.972;
+      r.r+=(r.g||this.grow||1.7); r.a*=0.972;
       if(r.a<0.012){ this.rip.splice(i,1); continue; }
       c.beginPath(); c.arc(r.x,r.y,r.r,0,6.2832);
       c.strokeStyle='rgba(255,122,89,'+(r.a*0.5).toFixed(3)+')'; c.lineWidth=1.2; c.stroke();
