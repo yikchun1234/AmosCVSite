@@ -979,11 +979,13 @@ const Folio={
     if(track) track.style.transform='';
     this.i=0;
   },
+  // buildFolio() replaces #folio-root's HTML, so the curl must be rebuilt after any rebuild
   curlEl(){
-    if(!this._curl){
+    if(!this._curl||!this._curl.isConnected){
       const d=document.createElement('div');
       d.className='f-curl'; d.setAttribute('aria-hidden','true');
-      document.getElementById('folio-root').appendChild(d);
+      const root=document.getElementById('folio-root');
+      if(root) root.appendChild(d);
       this._curl=d;
     }
     return this._curl;
@@ -1000,7 +1002,7 @@ const Folio={
     if(dir) el.dataset.dir=dir;
   },
   _curlOff(){
-    const el=this._curl; if(!el) return;
+    const el=this._curl; if(!el||!el.isConnected) return;
     el.style.transition='opacity .22s ease';
     el.style.opacity=0;
   },
