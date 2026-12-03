@@ -945,11 +945,7 @@ html.f-drag #f-track::before{opacity:1}
 .f-ear.on::after{border-width:0 0 66px 66px;border-color:transparent transparent var(--signal) transparent}
 .f-ear:focus-visible{outline:2px solid var(--signal);outline-offset:-2px}
 
-/* one dot per marked page: the label is the only direct span child of the button,
-   letterize() wraps every glyph in spans inside it, so a descendant selector
-   would paint a dot after every character */
-.f-contents li.marked > button > span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:.6rem;
-  background:var(--signal);border-radius:50%;vertical-align:.15em}
+/* a folded page is shown on the dog-ear itself; no dot in the contents list */
 
 .f-hint{position:fixed;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:8300;pointer-events:none;
   display:flex;align-items:center;gap:.7rem;
