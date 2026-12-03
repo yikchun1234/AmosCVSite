@@ -1338,19 +1338,24 @@ const Tide={
     if(this.io) this.io.disconnect();
     const blocks=$$('#tide-root [data-rev]');
     blocks.forEach(b=>{ if(replay) b.classList.remove('arrive'); });
+    // start late and stay short: a block begins when it is properly on screen,
+    // and a block taller than the screen reveals only the part you can see
     this.io=new IntersectionObserver(es=>{
       es.forEach(e=>{
         if(!e.isIntersecting) return;
         const el=e.target;
         this.io.unobserve(el);
         letterize(el);
+        const n=el.querySelectorAll('.ch').length||1;
+        const seen=Math.min(n,Math.max(24,Math.round(n*Math.min(1,innerHeight/Math.max(1,el.offsetHeight)))));
+        el.style.setProperty('--lt',Math.max(0.6,Math.min(9,780/seen))+'ms');
         if(el.classList.contains('t-hero-name')) el.style.setProperty('--lt','78ms');  // the name is the opening, it earns a slower read
         void el.offsetWidth;
         el.classList.add('arrive');
         const z=el.closest('.t-zone');
         if(z) this.lightTick(z.dataset.depth);
       });
-    },{rootMargin:'0px 0px -10% 0px',threshold:.06});
+    },{rootMargin:'0px 0px -32% 0px',threshold:.01});
     blocks.forEach(b=>this.io.observe(b));
   },
   measure(){

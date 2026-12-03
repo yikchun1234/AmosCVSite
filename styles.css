@@ -682,27 +682,34 @@ main{position:relative;z-index:1}
 @keyframes tideCue{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(6px);opacity:1}}
 
 /* ---------- zones ---------- */
-.t-zone{position:relative;z-index:1;max-width:1180px;margin:0 auto;
-  padding:clamp(4rem,11vh,7.5rem) clamp(1.2rem,5vw,5rem)}
+.t-zone{position:relative;z-index:1;max-width:1580px;margin:0 auto;
+  padding:clamp(4rem,11vh,7.5rem) clamp(1.2rem,5.5vw,5.5rem)}
 .t-zhead{display:grid;grid-template-columns:auto 1fr;gap:.3rem clamp(1rem,3vw,2.4rem);
   align-items:baseline;border-top:1px solid var(--line);padding-top:clamp(1rem,2.5vh,1.8rem);
   margin-bottom:clamp(1.8rem,5vh,3.2rem)}
 .t-znum{grid-row:span 2;display:flex;align-items:baseline;gap:.35rem;align-self:start;
-  font-family:var(--font-mono);font-size:clamp(2.4rem,6.5vw,4.8rem);line-height:.8;
+  font-family:var(--font-mono);font-size:clamp(3rem,9.5vw,8rem);line-height:.78;
   font-variant-numeric:tabular-nums;color:var(--text);letter-spacing:-.02em}
 .t-znum span{font-size:.4em;letter-spacing:.16em;color:var(--signal)}
 .t-zhead h2{font-family:var(--font-display);font-weight:400;margin:0;
-  font-size:clamp(1.5rem,3.2vw,2.5rem);letter-spacing:-.012em}
-.t-zhead p{margin:.45rem 0 0;font-family:var(--font-mono);font-size:.56rem;letter-spacing:.2em;
-  color:var(--muted-2);text-transform:uppercase}
+  font-size:clamp(1.9rem,5vw,3.9rem);letter-spacing:-.02em;line-height:1.02}
+.t-zhead p{margin:.5rem 0 0;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;
+  color:var(--muted-2)}
+/* an instrument, not a heading: every station carries its own depth rule */
+.t-zhead::after{content:"";grid-column:1/-1;height:10px;margin-top:clamp(.8rem,2vh,1.4rem);
+  background:
+    repeating-linear-gradient(90deg,rgba(147,196,212,.34) 0 1px,transparent 1px 13px) 0 100%/100% 6px no-repeat,
+    repeating-linear-gradient(90deg,rgba(147,196,212,.14) 0 1px,transparent 1px 52px) 0 100%/100% 10px no-repeat;
+  border-bottom:1px solid var(--line-soft)}
 
 /* experience: a spine with dates in the margin */
 .t-exp{list-style:none;margin:0;padding:0}
-.t-exp>li{display:grid;grid-template-columns:minmax(92px,148px) minmax(0,1fr);
+.t-exp>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,170px);
   gap:clamp(.8rem,3vw,2.4rem);padding:clamp(1.3rem,3vh,2.1rem) 0;border-top:1px solid var(--line-soft)}
 .t-exp>li:first-child{border-top:0;padding-top:0}
-.t-when{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;color:var(--signal);
-  line-height:1.9;padding-top:.3rem}
+.t-when{grid-column:2;grid-row:1;text-align:right;font-family:var(--font-mono);font-size:.58rem;
+  letter-spacing:.1em;color:var(--signal);line-height:1.9;padding-top:.45rem}
+.t-what{grid-column:1;grid-row:1}
 .t-when span{display:block;color:var(--muted-2)}
 .t-what h3{font-family:var(--font-display);font-weight:400;margin:0;
   font-size:clamp(1.02rem,1.7vw,1.32rem);line-height:1.3}
@@ -718,10 +725,10 @@ main{position:relative;z-index:1}
 .t-proj>li{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.2rem clamp(.8rem,2.5vw,2rem);
   padding:clamp(1.3rem,3vh,2rem) 0;border-top:1px solid var(--line-soft)}
 .t-proj>li:first-child{border-top:0;padding-top:0}
-.t-pn{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;color:var(--signal);padding-top:.4rem}
+.t-pn{font-family:var(--font-mono);font-size:clamp(.9rem,1.9vw,1.5rem);color:var(--signal);padding-top:.15rem}
 .t-pb h3{font-family:var(--font-display);font-weight:400;margin:0;
   font-size:clamp(1.05rem,1.9vw,1.42rem);line-height:1.28}
-.t-pb p{margin:.45rem 0 .9rem;font-size:.9rem;line-height:1.68;color:var(--muted);max-width:72ch}
+.t-pb p{margin:.45rem 0 .9rem;font-size:.92rem;line-height:1.7;color:var(--muted);max-width:88ch}
 .t-pm{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   font-family:var(--font-mono);font-size:.54rem;letter-spacing:.14em;color:var(--muted-2)}
 .t-pm a{color:var(--signal);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .25s}
@@ -729,13 +736,19 @@ main{position:relative;z-index:1}
 .t-pb h3 a{color:inherit;text-decoration:none}
 
 /* skills: two columns of plain sets */
-.t-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+.t-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
   gap:clamp(1.5rem,3vw,2.4rem) clamp(2rem,5vw,4rem)}
 .t-skill h3{font-family:var(--font-display);font-weight:400;margin:0;display:flex;
   align-items:baseline;gap:.6rem;font-size:1.02rem;padding-bottom:.45rem;
   border-bottom:1px solid var(--line-soft)}
 .t-skill h3 span{font-family:var(--font-mono);font-size:.5rem;letter-spacing:.1em;color:var(--signal)}
 .t-skill p{margin:.65rem 0 0;font-size:.82rem;line-height:1.72;color:var(--muted)}
+
+@media (min-width:1200px){
+  .t-proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:clamp(2rem,4vw,3.6rem)}
+  .t-proj>li:first-child,.t-proj>li:nth-child(2){border-top:0;padding-top:0}
+}
 
 /* profile */
 .t-lede{margin:0;max-width:66ch;font-size:clamp(.98rem,1.5vw,1.12rem);line-height:1.78;color:var(--text)}
@@ -825,7 +838,8 @@ main{position:relative;z-index:1}
   .t-zhead{grid-template-columns:minmax(0,1fr);gap:.5rem}
   .t-znum{grid-row:auto;font-size:clamp(2.2rem,11vw,3rem)}
   .t-exp>li{grid-template-columns:minmax(0,1fr);gap:.7rem}
-  .t-when{display:flex;gap:.6rem;align-items:baseline;padding-top:0}
+  .t-when{grid-column:1;grid-row:1;text-align:left;display:flex;gap:.6rem;align-items:baseline;padding-top:0}
+  .t-what{grid-column:1;grid-row:2}
   .t-when span{display:inline}
   .t-skills,.t-facts{grid-template-columns:minmax(0,1fr)}
   .t-creds{columns:1}
@@ -1177,20 +1191,20 @@ html.f-drag #f-track::before{opacity:1}
 [data-theme="tide"] .cursor-dot{display:none}
 
 /* here the pointer is a sonar ring that reads the depth it is floating at */
-#t-aim{position:fixed;left:0;top:0;z-index:9001;pointer-events:none;display:none;opacity:0;
+#t-aim{position:fixed;left:0;top:0;z-index:9001;pointer-events:none;display:none;opacity:0;mix-blend-mode:normal;
   transform:translate3d(-120px,-120px,0);transition:transform .085s linear,opacity .3s;
-  will-change:transform;mix-blend-mode:screen}
+  will-change:transform}
 [data-theme="tide"] #t-aim{display:block;opacity:1}
 #t-aim i{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
-  border:1px solid rgba(255,122,89,.5);transition:width .22s var(--ease),height .22s var(--ease),
+  border:1px solid rgba(127,216,255,.55);transition:width .22s var(--ease),height .22s var(--ease),
   margin .22s var(--ease),border-color .22s,box-shadow .22s}
 #t-aim i::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;
-  border-radius:50%;background:var(--signal)}
+  border-radius:50%;background:#bfeeff}
 #t-aim b{position:absolute;left:17px;top:11px;font-family:var(--font-mono);font-size:.46rem;
-  letter-spacing:.14em;color:var(--muted);white-space:nowrap;font-weight:400}
-#t-aim.hot i{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:var(--signal);
-  box-shadow:0 0 0 6px rgba(255,122,89,.06)}
-#t-aim.hot b{color:var(--signal)}
+  letter-spacing:.14em;color:#8fd0e6;white-space:nowrap;font-weight:400}
+#t-aim.hot i{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:#bfeeff;
+  box-shadow:0 0 0 6px rgba(127,216,255,.10)}
+#t-aim.hot b{color:#bfeeff}
 @media (pointer:coarse){#t-aim{display:none!important}}
 
 /* 汉字不要拉丁字距：uppercase mono 标签的宽字距会把中文拆成散字 */
