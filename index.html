@@ -10,6 +10,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261201c">
+<script>
+// Refresh always starts from the top (boot + hero), never from the section you were on.
+// Must run in <head>: the browser decides whether to restore scroll during load.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+(function(){
+  const top = () => {
+    if (location.hash) return;            // keep deep links like #projects working
+    try { window.scrollTo({top:0, left:0, behavior:'instant'}); }
+    catch(e){ document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
+  };
+  // early: runs before fonts finish, so it can't yank a visitor who already scrolled
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', top, {once:true});
+  else top();
+  window.addEventListener('pageshow', e => { if (e.persisted) top(); });
+})();
+</script>
 </head>
 <body>
 
