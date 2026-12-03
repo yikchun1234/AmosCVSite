@@ -741,3 +741,139 @@ main{position:relative;z-index:1}
 [data-theme="tide"] .term-caret{display:none}
 [data-theme="folio"] .contact-terminal{font-family:var(--font-display);font-style:italic;
   font-size:clamp(1.15rem,2.1vw,1.8rem);line-height:1.5;color:var(--muted);max-width:24ch}
+
+/* ============================================================
+   FOLIO BOOK — its own document (#folio-root), built from DATA
+   ============================================================ */
+html:not([data-theme="folio"]) #folio-root{display:none}
+[data-theme="folio"] #main{display:none!important}
+[data-theme="folio"] .rail{display:none}
+
+#folio-root{position:relative;z-index:2}
+#f-track{display:flex;width:max-content;counter-reset:fsheet}
+
+.f-sheet{position:relative;width:100vw;height:calc(100vh - 60px);margin-top:60px;
+  overflow-y:auto;overflow-x:hidden;
+  padding:clamp(2.6rem,6vh,4.4rem) clamp(1.6rem,5vw,4.5rem) clamp(3rem,5vh,4rem)}
+.f-sheet::after{content:attr(data-n);position:absolute;bottom:1.3rem;right:clamp(1.6rem,5vw,4.5rem);
+  font-family:var(--font-display);font-style:italic;font-size:.85rem;color:var(--signal)}
+.f-sheet::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
+
+/* ---- cover ---- */
+.f-cover{display:flex;flex-direction:column}
+.f-cover-kick{display:flex;justify-content:space-between;font-family:var(--font-mono);
+  font-size:.58rem;letter-spacing:.26em;color:var(--muted);padding-bottom:.7rem;border-bottom:1px solid var(--text)}
+.f-cover-name{font-family:var(--font-display);font-weight:400;margin:clamp(.8rem,3vh,2rem) 0 0;
+  font-size:clamp(3rem,8.4vw,7.2rem);line-height:.85;letter-spacing:-.04em}
+.f-cover-line{margin-top:1.1rem;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted)}
+.f-cover-deck{max-width:36ch;margin:1.8rem 0 0;font-size:1rem;line-height:1.75;color:var(--muted)}
+.f-contents{list-style:none;margin:2.2rem 0 0;padding:0;max-width:620px}
+.f-contents button{display:flex;align-items:baseline;gap:.9rem;width:100%;background:none;border:0;
+  border-bottom:1px solid var(--line-soft);padding:.5rem 0;color:inherit;cursor:pointer;
+  font-family:var(--font-display);font-size:1.02rem;text-align:left}
+.f-contents b{font-family:var(--font-mono);font-weight:400;font-size:.58rem;letter-spacing:.12em;color:var(--signal)}
+.f-contents i{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-.25rem)}
+.f-contents button:hover span{color:var(--signal)}
+.f-cover-foot{display:flex;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:1rem;
+  border-top:1px solid var(--text);font-family:var(--font-mono);font-size:.56rem;letter-spacing:.16em;color:var(--muted-2)}
+
+/* ---- spread ---- */
+.f-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;overflow:hidden}
+.f-spread .f-page{overflow-y:auto;padding:clamp(2.6rem,6vh,4.4rem) clamp(1.8rem,3.4vw,3.4rem)}
+.f-spread .f-page+.f-page{border-left:1px solid var(--line)}
+.f-spread::after{right:calc(clamp(1.8rem,3.4vw,3.4rem))}
+
+.f-run{display:flex;gap:.7rem;align-items:baseline;font-family:var(--font-mono);
+  font-size:.58rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-bottom:1.9rem}
+.f-run b{color:var(--signal);font-weight:400}
+.f-run-gap{margin-top:2.6rem}
+.f-opener{font-family:var(--font-display);font-weight:400;margin:0 0 .7rem;
+  font-size:clamp(2.4rem,5vw,4.4rem);line-height:.94;letter-spacing:-.03em}
+.f-opener-sm{font-size:clamp(2rem,3.8vw,3.2rem)}
+.f-openmeta{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.18em;color:var(--muted-2)}
+.f-rule{height:1px;background:var(--text);margin:1.8rem 0 0}
+
+.f-index{margin-top:1.6rem}
+.f-index>div{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px solid var(--line-soft)}
+.f-index span{font-family:var(--font-display);font-size:.9rem}
+.f-index em{font-style:normal;font-family:var(--font-mono);font-size:.56rem;color:var(--muted-2);text-align:right}
+
+/* ---- experience ---- */
+.f-records,.f-list,.f-certs{list-style:none;margin:0;padding:0}
+.f-rec{display:grid;grid-template-columns:84px minmax(0,1fr);gap:1.1rem;padding:1rem 0;border-top:1px solid var(--line-soft)}
+.f-rec:first-child{border-top:1px solid var(--text)}
+.f-rec-y{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;color:var(--signal);padding-top:.3rem;line-height:1.6}
+.f-rec-y span{color:var(--muted-2)}
+.f-rec-b h3{font-family:var(--font-display);font-weight:400;font-size:1.1rem;margin:0 0 .15rem;line-height:1.25}
+.f-rec-o{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.45rem}
+.f-rec-b ul{margin:.35rem 0 0;padding-left:.9rem}
+.f-rec-b li{font-size:.82rem;line-height:1.62;color:var(--muted);margin-bottom:.28rem}
+.f-rec-b b{color:var(--text);font-weight:500}
+.f-rec-t{font-family:var(--font-mono);font-size:.54rem;letter-spacing:.1em;color:var(--muted-2);margin-top:.5rem}
+
+/* ---- catalogue ---- */
+.f-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:.7rem;padding:.8rem 0;border-top:1px solid var(--line-soft)}
+.f-list .f-item:first-child{border-top:1px solid var(--text)}
+.f-item-n{font-family:var(--font-mono);font-size:.56rem;color:var(--signal);padding-top:.28rem}
+.f-item-b h3{font-family:var(--font-display);font-weight:400;font-size:.98rem;margin:0 0 .2rem;line-height:1.3}
+.f-item-b p{margin:0;font-size:.78rem;line-height:1.6;color:var(--muted)}
+.f-item-m{display:flex;justify-content:space-between;gap:1rem;margin-top:.3rem;
+  font-family:var(--font-mono);font-size:.52rem;letter-spacing:.1em;color:var(--muted-2)}
+.f-item-m a{color:var(--signal);border-bottom:1px solid transparent}
+.f-item-m a:hover{border-bottom-color:var(--signal)}
+.f-list-cont{padding-top:.1rem}
+
+/* ---- skills ---- */
+.f-cats{display:grid;gap:1.2rem;margin-top:1.6rem}
+.f-cat-blk h3{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  font-family:var(--font-display);font-weight:400;font-size:1rem;margin:0;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+.f-cat-blk h3 span{font-family:var(--font-mono);font-size:.54rem;color:var(--signal)}
+.f-cat-blk p{margin:.35rem 0 0;font-size:.76rem;line-height:1.7;color:var(--muted)}
+
+.f-langs,.f-edu{width:100%;border-collapse:collapse}
+.f-langs th,.f-edu th{text-align:left;font-family:var(--font-display);font-weight:400;font-size:.86rem;
+  padding:.5rem .7rem .5rem 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.f-langs td{font-family:var(--font-mono);font-size:.56rem;color:var(--muted-2);padding:.5rem 0;width:1%}
+.f-langs td:nth-child(2){width:46%;padding-right:1rem}
+.f-langs i{display:block;height:2px;background:var(--line);position:relative}
+.f-langs i::after{content:"";position:absolute;inset:0;width:var(--v);background:var(--signal)}
+.f-edu td{font-family:var(--font-mono);font-size:.54rem;color:var(--muted-2);
+  padding:.5rem 0 .5rem .8rem;text-align:right;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+
+/* ---- profile ---- */
+.f-drop{margin:1.6rem 0 0;font-size:.94rem;line-height:1.82;color:var(--text)}
+.f-drop::first-letter{float:left;font-family:var(--font-display);font-size:3.3em;line-height:.8;padding:.06em .1em 0 0;color:var(--signal)}
+.f-article blockquote{margin:1.8rem 0 0;padding-left:1rem;border-left:2px solid var(--signal);
+  font-family:var(--font-display);font-style:italic;font-size:1.02rem;line-height:1.6;color:var(--muted)}
+.f-certs li{padding:.55rem 0;border-bottom:1px solid var(--line-soft)}
+.f-certs span{font-family:var(--font-mono);font-size:.54rem;color:var(--signal);margin-right:.55rem}
+.f-certs b{font-weight:400;font-size:.82rem}
+.f-certs em{display:block;font-style:normal;font-family:var(--font-mono);font-size:.52rem;color:var(--muted-2);margin-top:.15rem}
+
+/* ---- contact ---- */
+.f-contact{display:flex;align-items:center;justify-content:center}
+.f-contact-in{width:min(780px,100%)}
+.f-mail{display:block;width:max-content;max-width:100%;margin:1.3rem 0 2rem;padding-bottom:.25rem;
+  font-family:var(--font-display);font-size:clamp(1.3rem,3.2vw,2.4rem);color:var(--signal);border-bottom:1px solid var(--signal)}
+.f-links{display:flex;flex-wrap:wrap;gap:1.1rem;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.16em}
+.f-links a{padding-bottom:.2rem;border-bottom:1px solid var(--line)}
+.f-links a:hover{color:var(--signal);border-bottom-color:var(--signal)}
+.f-contact .f-cover-foot{margin-top:2.6rem}
+
+@media (max-width:1100px){
+  html[data-theme="folio"]{scroll-snap-type:y proximity}
+  #f-track{display:block;width:100%}
+  .f-sheet{width:100%;height:auto;min-height:100vh;margin-top:0;padding-top:5rem;scroll-snap-align:start}
+  .f-spread{display:block}
+  .f-spread .f-page{border-left:0!important;border-top:1px solid var(--line);height:auto}
+  .f-spread .f-page:first-child{border-top:0}
+  .f-cover-name{font-size:clamp(2.6rem,13vw,4rem)}
+  .f-cover-foot{flex-wrap:wrap;gap:.4rem}
+}
+
+/* print: the book is a screen object, print the plain document instead */
+@media print{
+  #folio-root{display:none!important}
+  [data-theme] #main{display:block!important}
+}

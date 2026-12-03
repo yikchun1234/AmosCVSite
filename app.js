@@ -399,6 +399,7 @@ function rebuildContent(){
   applyI18n(); renderNav(); renderTimeline(); renderProjects(); renderSkills(); renderAbout(); renderContact();
   setupScrollReveal();
   markBuildables(); requestBuildUpdate();
+  if(THEME==='folio') buildFolio();
   if(document.documentElement.classList.contains('folio-mode')||THEME==='tide') freezeBuild();
 }
 
@@ -718,14 +719,156 @@ function replayEntrance(){
   replayTimer=setTimeout(()=>{ B.items.forEach(it=>{ if(it.state!=='done') B.finish(it); }); },2600);
 }
 
+/* ---------- FOLIO: a printed document built from DATA, not a reskin ---------- */
+const FOLIO_KEYS=[
+  {key:'experience',n:'02',en:'EXPERIENCE',zh:'经历'},
+  {key:'projects',  n:'03',en:'PROJECTS',  zh:'项目'},
+  {key:'skills',    n:'04',en:'SKILLS',    zh:'技能'},
+  {key:'about',     n:'05',en:'PROFILE',   zh:'关于'},
+  {key:'contact',   n:'06',en:'CONTACT',   zh:'联系'}
+];
+function buildFolio(){
+  const root=document.getElementById('folio-root'); if(!root) return;
+  const zh=LANG==='zh';
+  const T=(en,z)=>zh?z:en;
+  const yr=new Date().getFullYear();
+  const exp=DATA.experience, proj=DATA.projects, skl=DATA.skills;
+  const itemCount=skl.reduce((n,g)=>n+g.items.length,0);
+  const projMid=Math.ceil(proj.length/2);
+
+  const projItem=p=>{ const url=p.link||''; const ext=url.startsWith('http')?'target="_blank" rel="noopener"':''; return `<li class="f-item">
+      <div class="f-item-n">${p.id}</div>
+      <div class="f-item-b">
+        <h3>${pick(p.title)}</h3>
+        <p>${pick(p.desc)}</p>
+        <div class="f-item-m"><span>${p.tags.join(' / ')}</span>${url?`<a href="${url}" ${ext}>${p.linkLabel||'LINK'} ↗</a>`:''}</div>
+      </div>
+    </li>`; };
+
+  root.innerHTML=`
+  <div class="f-track" id="f-track">
+
+    <section class="f-sheet f-cover" data-sheet="home" data-n="01">
+      <div class="f-cover-kick"><span>${T('PORTFOLIO · ISSUE 01','作品集 · 第 01 期')}</span><span>${T('UPDATED','更新')} ${yr}</span></div>
+      <h1 class="f-cover-name">TAN<br>YIK<br>CHUN</h1>
+      <div class="f-cover-line">${T('Data Engineer · AI Implementation','数据工程师 · AI 落地')}</div>
+      <p class="f-cover-deck">${pick(DATA.i18n['hero.intro'])}</p>
+      <ol class="f-contents">
+        ${FOLIO_KEYS.map(s=>`<li><button data-sheet-go="${s.key}"><b>${s.n}</b><i></i><span>${T(s.en,s.zh)}</span></button></li>`).join('')}
+      </ol>
+      <div class="f-cover-foot"><span>CHERAS · SELANGOR · MY</span><span>${T('SIX PAGES','共六页')}</span><span>${yr}</span></div>
+    </section>
+
+    <section class="f-sheet f-spread" data-sheet="experience" data-n="02">
+      <div class="f-page f-page-open">
+        <div class="f-run"><b>02</b><span>${T('EXPERIENCE','经历')}</span></div>
+        <h2 class="f-opener">${T('EXPERIENCE','经历')}</h2>
+        <div class="f-openmeta">${exp.length} ${T('positions','段任职')} · 2014 — ${yr}</div>
+        <div class="f-rule"></div>
+        <div class="f-index">
+          ${exp.map(e=>`<div><span>${pick(e.org)}</span><em>${pick(e.role)}</em></div>`).join('')}
+        </div>
+      </div>
+      <div class="f-page">
+        <ol class="f-records">
+          ${exp.map(e=>`<li class="f-rec">
+            <div class="f-rec-y">${pick(e.date)}<br><span>${pick(e.to)}</span></div>
+            <div class="f-rec-b">
+              <h3>${pick(e.role)}</h3>
+              <div class="f-rec-o">${pick(e.org)}</div>
+              <ul>${e.points.map(p=>`<li>${pick(p)}</li>`).join('')}</ul>
+              <div class="f-rec-t">${e.tags.join(' · ')}</div>
+            </div>
+          </li>`).join('')}
+        </ol>
+      </div>
+    </section>
+
+    <section class="f-sheet f-spread f-cat" data-sheet="projects" data-n="03">
+      <div class="f-page">
+        <div class="f-run"><b>03</b><span>${T('PROJECTS','项目')}</span></div>
+        <h2 class="f-opener f-opener-sm">${T('PROJECTS','项目')}</h2>
+        <div class="f-openmeta">${proj.length} ${T('entries','则')} · ${T('selected work','精选')}</div>
+        <ol class="f-list">${proj.slice(0,projMid).map(projItem).join('')}</ol>
+      </div>
+      <div class="f-page">
+        <ol class="f-list f-list-cont">${proj.slice(projMid).map(projItem).join('')}</ol>
+      </div>
+    </section>
+
+    <section class="f-sheet f-spread" data-sheet="skills" data-n="04">
+      <div class="f-page f-page-open">
+        <div class="f-run"><b>04</b><span>${T('SKILLS','技能')}</span></div>
+        <h2 class="f-opener">${T('SKILLS','技能')}</h2>
+        <div class="f-openmeta">${skl.length} ${T('categories','类')} · ${itemCount} ${T('items','项')}</div>
+        <div class="f-rule"></div>
+        <div class="f-cats">
+          ${skl.map(g=>`<div class="f-cat-blk">
+            <h3>${pick(g.name)}<span>${String(g.items.length).padStart(2,'0')}</span></h3>
+            <p>${g.items.join(' · ')}</p>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="f-page">
+        <div class="f-run"><span>${T('LANGUAGES','语言')}</span></div>
+        <table class="f-langs">
+          ${DATA.languages.map(l=>`<tr><th>${pick(l)}</th><td><i style="--v:${l.v}%"></i></td><td>${l.v}</td></tr>`).join('')}
+        </table>
+        <div class="f-run f-run-gap"><span>${T('EDUCATION','学历')}</span></div>
+        <table class="f-edu">
+          ${DATA.education.map(d=>`<tr><th>${pick(d)}</th><td>${zh?d.metaZh:d.metaEn}</td></tr>`).join('')}
+        </table>
+      </div>
+    </section>
+
+    <section class="f-sheet f-spread" data-sheet="about" data-n="05">
+      <div class="f-page f-page-open f-article">
+        <div class="f-run"><b>05</b><span>${T('PROFILE','关于')}</span></div>
+        <h2 class="f-opener f-opener-sm">${T('PROFILE','关于')}</h2>
+        <div class="f-rule"></div>
+        <p class="f-drop">${pick(DATA.i18n['about.text'])}</p>
+        <blockquote>${pick(DATA.i18n['about.quote'])}</blockquote>
+      </div>
+      <div class="f-page">
+        <div class="f-run"><span>${T('CERTIFICATIONS','证书')} · ${DATA.certifications.length}</span></div>
+        <ol class="f-certs">
+          ${DATA.certifications.map(c=>`<li><span>${c.date}</span><b>${pick(c)}</b><em>${c.issuer}</em></li>`).join('')}
+        </ol>
+      </div>
+    </section>
+
+    <section class="f-sheet f-contact" data-sheet="contact" data-n="06">
+      <div class="f-contact-in">
+        <div class="f-run"><b>06</b><span>${T('CONTACT','联系')}</span></div>
+        <h2 class="f-opener">${T('Say hello.','说句话吧。')}</h2>
+        <a class="f-mail" href="mailto:${DATA.contact.email}">${DATA.contact.email}</a>
+        <div class="f-links">
+          ${DATA.contact.links.map(l=>`<a href="${l.url}" ${l.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${l.label} ↗</a>`).join('')}
+        </div>
+        <div class="f-cover-foot"><span>© ${yr} TAN YIK CHUN</span><span>${T('SET IN GEORGIA','排版 Georgia')}</span></div>
+      </div>
+    </section>
+
+  </div>`;
+
+  root.querySelectorAll('[data-sheet-go]').forEach(b=>b.addEventListener('click',()=>Folio.goKey(b.dataset.sheetGo)));
+  // the track is new markup: put the reader back on the page they were on
+  if(document.documentElement.classList.contains('folio-mode')) Folio.go(Folio.i,false);
+}
+
 /* ---------- FOLIO driver: horizontal page turn / phone snap ---------- */
 const Folio={
   i:0, bound:false, desktop:false, lock:0, dragX:0, dragging:false,
-  pages(){ return $$('main > section'); },
+  pages(){ const s=$$('#folio-root .f-sheet'); return s.length?s:$$('main > section'); },
+  indexFor(key){
+    const p=this.pages(), k=p.findIndex(s=>(s.dataset.sheet||s.id)===key);
+    return k;
+  },
   enter(replay,idx){
     document.documentElement.classList.add('folio-mode');
     this.desktop=matchMedia('(min-width:1101px)').matches;
     freezeBuild();
+    if(!$$('#folio-root .f-sheet').length) buildFolio();
     this.pages().forEach(s=>s.classList.add('in'));
     if(this.desktop){ this.i=Math.max(0,Math.min(this.pages().length-1,idx||0)); this.bind(); this.go(this.i,false); }
     if(replay) this.pulse();
@@ -733,29 +876,29 @@ const Folio={
   leave(){
     document.documentElement.classList.remove('folio-mode');
     this.unbind();
-    const main=$('#main');
-    if(main){ main.style.transition=''; main.style.transform=''; }
-    document.querySelectorAll('.page-enter').forEach(s=>s.classList.remove('page-enter'));
-    if(this.desktop){ const s=this.pages()[this.i]; if(s) s.scrollIntoView({behavior:'instant',block:'start'}); }
+    const track=document.getElementById('f-track');
+    if(track){ track.style.transition=''; track.style.transform=''; }
+    if(this.desktop){ const s=this.pages()[this.i]; const key=s&&(s.dataset.sheet||s.id);
+      const target=key&&document.getElementById(key);
+      if(target) target.scrollIntoView({behavior:'instant',block:'start'}); }
     this.i=0;
   },
   go(n,animate=true){
     const pages=this.pages(); if(!pages.length) return;
     n=Math.max(0,Math.min(pages.length-1,n)); this.i=n;
-    const main=$('#main');
-    if(main){
-      if(!animate) main.style.transition='none';
-      main.style.transform=`translate3d(${-n*100}vw,0,0)`;
-      if(!animate) requestAnimationFrame(()=>{ main.style.transition=''; });
+    const track=document.getElementById('f-track');
+    if(track&&this.desktop){
+      if(!animate) track.style.transition='none';
+      track.style.transform=`translate3d(${-n*100}vw,0,0)`;
+      if(!animate) requestAnimationFrame(()=>{ track.style.transition=''; });
+    } else if(pages[n]&&!this.desktop){
+      pages[n].scrollIntoView({behavior:'smooth',block:'start'});
     }
-    pages.forEach((p,k)=>{
-      p.classList.remove('page-enter');
-      if(k===n){ void p.offsetWidth; p.classList.add('page-enter'); }
-    });
-    const id=pages[n].id;
-    $$('[data-scroll]').forEach(b=>b.classList.toggle('active',b.dataset.scroll===id));
+    const key=pages[n]&&(pages[n].dataset.sheet||pages[n].id);
+    $$('[data-scroll]').forEach(b=>b.classList.toggle('active',b.dataset.scroll===key));
   },
-  goTo(id){ const k=this.pages().findIndex(p=>p.id===id); if(k>=0) this.go(k); },
+  goKey(key){ const k=this.indexFor(key); if(k>=0) this.go(k); },
+  goTo(id){ this.goKey(id); },
   step(d){ const now=performance.now(); if(now-this.lock<680) return; this.lock=now; this.go(this.i+d); },
   pulse(){ const p=this.pages()[this.i]; if(!p) return; p.classList.remove('page-enter'); void p.offsetWidth; p.classList.add('page-enter'); },
   bind(){
