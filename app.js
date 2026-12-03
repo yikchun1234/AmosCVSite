@@ -852,6 +852,44 @@ function buildFolio(){
   </div>`;
 
   root.querySelectorAll('[data-sheet-go]').forEach(b=>b.addEventListener('click',()=>Folio.goKey(b.dataset.sheetGo)));
+
+  // dog-ear bookmarks + first-run hint
+  let marks=[]; try{ marks=JSON.parse(localStorage.getItem('po-folio-marks')||'[]'); }catch(e){}
+  root.querySelectorAll('.f-sheet').forEach(s=>{
+    const b=document.createElement('button');
+    b.className='f-ear'+(marks.includes(s.dataset.sheet)?' on':'');
+    b.dataset.ear=s.dataset.sheet;
+    b.type='button';
+    b.setAttribute('aria-label',T('Bookmark this page','标记这一页'));
+    b.setAttribute('aria-pressed',String(marks.includes(s.dataset.sheet)));
+    b.addEventListener('click',()=>{
+      const key=s.dataset.sheet;
+      const on=!b.classList.contains('on');
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',String(on));
+      const next=marks.filter(k=>k!==key); if(on) next.push(key);
+      marks=next;
+      try{ localStorage.setItem('po-folio-marks',JSON.stringify(marks)); }catch(e){}
+      root.querySelectorAll('.f-contents li').forEach(li=>{
+        const btn=li.querySelector('[data-sheet-go]');
+        li.classList.toggle('marked',!!btn&&marks.includes(btn.dataset.sheetGo));
+      });
+      const live=document.getElementById('theme-live');
+      if(live) live.textContent=T('Page marked','已标记这一页');
+    });
+    s.appendChild(b);
+  });
+  root.querySelectorAll('.f-contents li').forEach(li=>{
+    const btn=li.querySelector('[data-sheet-go]');
+    li.classList.toggle('marked',!!btn&&marks.includes(btn.dataset.sheetGo));
+  });
+  if(!localStorage.getItem('po-folio-seen')){
+    const h=document.createElement('div');
+    h.className='f-hint';
+    h.textContent=T('DRAG THE PAGE · ← → · SCROLL','拖动页面 · ←→ · 滚轮');
+    root.appendChild(h);
+  }
+
   // the track is new markup: put the reader back on the page they were on
   if(document.documentElement.classList.contains('folio-mode')) Folio.go(Folio.i,false);
 }
@@ -896,6 +934,13 @@ const Folio={
     }
     const key=pages[n]&&(pages[n].dataset.sheet||pages[n].id);
     $$('[data-scroll]').forEach(b=>b.classList.toggle('active',b.dataset.scroll===key));
+    const sheet=pages[n];
+    if(sheet){
+      sheet.classList.remove('arrive'); void sheet.offsetWidth; sheet.classList.add('arrive');
+      clearTimeout(this._arrT); this._arrT=setTimeout(()=>sheet.classList.remove('arrive'),1100);
+    }
+    const hint=document.querySelector('.f-hint');
+    if(hint&&n!==0){ hint.classList.add('off'); try{ localStorage.setItem('po-folio-seen','1'); }catch(e){} }
   },
   goKey(key){ const k=this.indexFor(key); if(k>=0) this.go(k); },
   goTo(id){ this.goKey(id); },
@@ -921,21 +966,47 @@ const Folio={
       else if(e.key==='End'){ e.preventDefault(); this.go(this.pages().length-1); }
     };
     this._click=e=>{
+      if(this.moved){ this.moved=0; e.preventDefault(); e.stopPropagation(); return; }
       const b=e.target.closest('[data-scroll]'); if(!b) return;
-      e.preventDefault(); e.stopPropagation(); this.goTo(b.dataset.scroll);
+      e.preventDefault(); e.stopPropagation(); this.goKey(b.dataset.scroll);
     };
-    this._down=e=>{ this.dragging=true; this.dragX=e.clientX; };
-    this._up=e=>{
-      if(!this.dragging) return; this.dragging=false;
-      const dx=e.clientX-this.dragX;
-      if(Math.abs(dx)>70) this.step(dx<0?1:-1);
+    this._down=e=>{
+      if(e.button!==0) return;
+      this.dragging=true; this.x0=e.clientX; this.dragBy=0; this.moved=0;
+      const track=document.getElementById('f-track');
+      if(track) track.style.transition='none';
+      document.documentElement.classList.add('f-drag');
+    };
+    this._move=e=>{
+      if(!this.dragging) return;
+      const dx=e.clientX-this.x0; this.dragBy=dx;
+      if(Math.abs(dx)>6) this.moved=1;
+      const track=document.getElementById('f-track'); if(!track) return;
+      const last=this.pages().length-1;
+      let x=-this.i*innerWidth+dx;
+      if((this.i===0&&dx>0)||(this.i===last&&dx<0)) x=-this.i*innerWidth+dx*0.28;
+      track.style.transform=`translate3d(${x}px,0,0)`;
+    };
+    this._up=()=>{
+      if(!this.dragging) return;
+      this.dragging=false;
+      document.documentElement.classList.remove('f-drag');
+      const track=document.getElementById('f-track');
+      if(track) track.style.transition='';
+      const dx=this.dragBy||0, th=Math.max(90,innerWidth*0.16);
+      this.dragBy=0;
+      if(dx<-th) this.go(this.i+1);
+      else if(dx>th) this.go(this.i-1);
+      else this.go(this.i);
     };
     this._resize=()=>{ this.desktop=matchMedia('(min-width:1101px)').matches; this.go(this.i,false); };
     addEventListener('wheel',this._wheel,{passive:false});
     addEventListener('keydown',this._key);
     document.addEventListener('click',this._click,true);
     addEventListener('pointerdown',this._down);
+    addEventListener('pointermove',this._move);
     addEventListener('pointerup',this._up);
+    addEventListener('pointercancel',this._up);
     addEventListener('resize',this._resize);
   },
   unbind(){
@@ -944,7 +1015,9 @@ const Folio={
     removeEventListener('keydown',this._key);
     document.removeEventListener('click',this._click,true);
     removeEventListener('pointerdown',this._down);
+    removeEventListener('pointermove',this._move);
     removeEventListener('pointerup',this._up);
+    removeEventListener('pointercancel',this._up);
     removeEventListener('resize',this._resize);
   }
 };

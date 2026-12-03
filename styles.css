@@ -877,3 +877,69 @@ html:not([data-theme="folio"]) #folio-root{display:none}
   #folio-root{display:none!important}
   [data-theme] #main{display:block!important}
 }
+
+/* ---- FOLIO: direct manipulation ---- */
+#f-track{cursor:grab}
+html.f-drag #f-track{cursor:grabbing}
+html.f-drag,html.f-drag *{user-select:none!important;cursor:grabbing!important}
+html.f-drag #f-track{box-shadow:0 0 60px rgba(60,45,20,.22)}
+
+/* edge shade so a dragged page reads as paper being pulled */
+#f-track::before{content:"";position:fixed;top:60px;bottom:0;left:0;width:60px;pointer-events:none;z-index:3;
+  background:linear-gradient(90deg,rgba(60,45,20,.16),transparent);opacity:0;transition:opacity .2s}
+html.f-drag #f-track::before{opacity:1}
+
+/* arrive: the page inks itself in, top to bottom */
+@keyframes fIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.f-sheet.arrive .f-page>*{animation:fIn .5s var(--ease) both}
+.f-sheet.arrive .f-page>*:nth-child(2){animation-delay:.04s}
+.f-sheet.arrive .f-page>*:nth-child(3){animation-delay:.08s}
+.f-sheet.arrive .f-page>*:nth-child(4){animation-delay:.12s}
+.f-sheet.arrive .f-page>*:nth-child(5){animation-delay:.16s}
+.f-sheet.arrive .f-page>*:nth-child(6){animation-delay:.2s}
+.f-sheet.arrive .f-item,.f-sheet.arrive .f-rec{animation:fIn .42s var(--ease) both}
+.f-sheet.arrive .f-item:nth-child(2),.f-sheet.arrive .f-rec:nth-child(2){animation-delay:.05s}
+.f-sheet.arrive .f-item:nth-child(3),.f-sheet.arrive .f-rec:nth-child(3){animation-delay:.1s}
+.f-sheet.arrive .f-item:nth-child(4),.f-sheet.arrive .f-rec:nth-child(4){animation-delay:.15s}
+.f-sheet.arrive .f-item:nth-child(5),.f-sheet.arrive .f-rec:nth-child(5){animation-delay:.2s}
+.f-sheet.arrive .f-item:nth-child(6),.f-sheet.arrive .f-rec:nth-child(6){animation-delay:.25s}
+.f-sheet.arrive .f-item:nth-child(7),.f-sheet.arrive .f-rec:nth-child(7){animation-delay:.3s}
+.f-sheet.arrive .f-item:nth-child(8),.f-sheet.arrive .f-rec:nth-child(8){animation-delay:.35s}
+
+/* proof marks: a red rule runs down whatever you point at */
+.f-rec,.f-item,.f-cert,.f-certs li,.f-index>div{position:relative}
+.f-rec::before,.f-item::before,.f-certs li::before,.f-index>div::before{
+  content:"";position:absolute;left:-.9rem;top:.1rem;bottom:.1rem;width:2px;background:var(--signal);
+  transform:scaleY(0);transform-origin:top;transition:transform .28s var(--ease)}
+.f-rec:hover::before,.f-item:hover::before,.f-certs li:hover::before,.f-index>div:hover::before{transform:scaleY(1)}
+.f-item, .f-rec, .f-certs li{transition:background-color .2s}
+.f-item:hover,.f-rec:hover,.f-certs li:hover{background:rgba(194,64,42,.045)}
+.f-item:hover h3,.f-rec:hover h3{color:var(--signal)}
+.f-item h3,.f-rec h3{transition:color .2s}
+.f-contents button:hover b{letter-spacing:.3em}
+
+/* the cover breathes */
+.f-cover-name{transition:letter-spacing .6s var(--ease)}
+.f-cover:hover .f-cover-name{letter-spacing:-.055em}
+@media (hover:none){.f-cover:hover .f-cover-name{letter-spacing:-.04em}}
+
+/* dog-ear + hint */
+.f-sheet::after{left:clamp(1.6rem,5vw,4.5rem);right:auto}
+.f-spread::after{left:calc(clamp(1.8rem,3.4vw,3.4rem))}
+.f-ear{position:absolute;right:0;bottom:0;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;z-index:4}
+.f-ear::after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;border-style:solid;
+  border-width:0 0 52px 52px;border-color:transparent transparent rgba(194,64,42,.22) transparent;
+  transition:border-width .25s var(--ease),border-color .25s}
+.f-ear:hover::after{border-width:0 0 66px 66px;border-color:transparent transparent rgba(194,64,42,.5) transparent}
+.f-ear.on::after{border-width:0 0 66px 66px;border-color:transparent transparent var(--signal) transparent}
+.f-ear:focus-visible{outline:2px solid var(--signal);outline-offset:-2px}
+
+.f-contents li.marked span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:.6rem;
+  background:var(--signal);border-radius:50%;vertical-align:.15em}
+
+.f-hint{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:8300;pointer-events:none;
+  font-family:var(--font-mono);font-size:.56rem;letter-spacing:.26em;color:var(--muted);
+  padding:.5rem .9rem;border:1px solid var(--line);background:rgba(244,240,230,.9);opacity:1;
+  transition:opacity .4s}
+.f-hint.off{opacity:0}
+@media (max-width:1100px){.f-hint{bottom:auto;top:4.6rem}}
