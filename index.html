@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="signal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261201c">
+<link rel="stylesheet" href="styles.css?v=20261203e">
 <script>
 // Refresh always starts from the top (boot + hero), never from the section you were on.
 // Must run in <head>: the browser decides whether to restore scroll during load.
@@ -70,6 +70,15 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     <div class="hud-clock" id="hud-clock">--:--:--</div>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button data-lang="en" class="lang-btn">EN</button><span class="lang-slash">/</span><button data-lang="zh" class="lang-btn is-active">中</button>
+    </div>
+    <div class="theme-pick" id="theme-pick">
+      <button class="theme-trigger" id="theme-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="theme-menu" aria-label="Theme">
+        <span class="theme-swatch" id="theme-swatch" aria-hidden="true"></span>
+        <span class="theme-label" id="theme-label">SIGNAL</span>
+        <span class="theme-caret" aria-hidden="true"></span>
+      </button>
+      <ul class="theme-menu" id="theme-menu" role="listbox" aria-label="Theme"></ul>
+      <span class="sr-only" id="theme-live" aria-live="polite"></span>
     </div>
   </div>
 </header>
@@ -203,6 +212,6 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   </div>
 </div>
 
-<script src="app.js?v=20261201a"></script>
+<script src="app.js?v=20261203k"></script>
 </body>
 </html>
