@@ -400,6 +400,7 @@ function rebuildContent(){
   setupScrollReveal();
   markBuildables(); requestBuildUpdate();
   if(THEME==='folio') buildFolio();
+  if(THEME==='tide'){ buildTide(); Tide.watch(true); Tide.measure(); Tide.updateDepth(); }
   if(document.documentElement.classList.contains('folio-mode')||THEME==='tide') freezeBuild();
 }
 
@@ -653,7 +654,7 @@ function applyTheme(id,{replay=true}={}){
   try{ localStorage.setItem('po-theme',t.id); }catch(e){}
   updateThemeTrigger(); renderThemeMenu();
   if(t.id==='folio'){ Tide.leave(); Folio.enter(replay,idx); }
-  else if(t.id==='tide'){ Folio.leave(); Tide.enter(replay); }
+  else if(t.id==='tide'){ Folio.leave(); if(!$$('#tide-root .t-zone').length) buildTide(); Tide.enter(replay); }
   else { Folio.leave(); Tide.leave(); if(replay) replayEntrance(); }
   document.dispatchEvent(new CustomEvent('themechange',{detail:{theme:t.id}}));
 }
@@ -1160,28 +1161,228 @@ function freezeBuild(){
   if(B.overlay) B.overlay.innerHTML='';
 }
 
-/* ---------- TIDE driver: the page is a dive ---------- */
+/* ---------- TIDE: the page is a descent, and depth is the only structure ---------- */
+const TIDE_ZONES=[
+  {k:'experience', d:12,  en:'EXPERIENCE', zh:'经历'},
+  {k:'projects',   d:34,  en:'PROJECTS',   zh:'项目'},
+  {k:'skills',     d:62,  en:'SKILLS',     zh:'技能'},
+  {k:'about',      d:84,  en:'PROFILE',    zh:'关于'},
+  {k:'credentials',d:104, en:'CREDENTIALS',zh:'认证'},
+  {k:'contact',    d:120, en:'CONTACT',    zh:'联系'}
+];
+
+function buildTide(){
+  const root=document.getElementById('tide-root'); if(!root) return;
+  const zh=LANG==='zh';
+  const T=(en,z)=>zh?z:en;
+  // DATA.i18n values are [en,zh] pairs, not {en,zh}
+  const tx=k=>{ const p=DATA.i18n[k]; return p?(p[zh?1:0]??p[0]):''; };
+  const yr=new Date().getFullYear();
+  const exp=DATA.experience, proj=DATA.projects, skl=DATA.skills;
+  const itemCount=skl.reduce((n,g)=>n+g.items.length,0);
+  const Z=TIDE_ZONES;
+
+  const head=z=>`
+    <header class="t-zhead" data-rev>
+      <div class="t-znum"><b>${String(z.d).padStart(3,'0')}</b><span>M</span></div>
+      <h2>${T(z.en,z.zh)}</h2>
+      <p>${z.meta}</p>
+    </header>`;
+
+  const projRow=p=>{ const url=p.link||''; const ext=url.startsWith('http')?'target="_blank" rel="noopener"':''; return `<li data-rev>
+      <div class="t-pn">${p.id}</div>
+      <div class="t-pb">
+        <h3>${pick(p.title)}</h3>
+        <p>${pick(p.desc)}</p>
+        <div class="t-pm"><span>${p.tags.join(' / ')}</span>${url?`<a href="${url}" ${ext}>${p.linkLabel||'LINK'} ↗</a>`:''}</div>
+      </div>
+    </li>`; };
+
+  root.innerHTML=`
+  <div class="t-hero">
+    <div class="t-hero-top">
+      <span>${T('SURFACE','水面')} · 000 M</span>
+      <span>CHERAS · SELANGOR · MY</span>
+    </div>
+    <h1 class="t-name" data-rev>TAN<br>YIK<br>CHUN</h1>
+    <div class="t-hero-b">
+      <p class="t-deck" data-rev>${tx('hero.intro')}</p>
+      <div class="t-role">
+        <span>${T('DATA ENGINEER','数据工程师')}</span>
+        <span>${T('AI IMPLEMENTATION','AI 落地')}</span>
+        <span>${T('12 YEARS DOWN','水下十二年')}</span>
+      </div>
+    </div>
+    <button class="t-cue" data-dive="12" type="button">
+      <span>${T('BEGIN THE DESCENT','开始下潜')}</span><i>↓</i>
+    </button>
+  </div>
+
+  <aside class="t-gauge" aria-label="${T('Depth','深度')}">
+    <div class="t-gread"><b id="t-gnum">000</b><span>M</span></div>
+    <div class="t-grail">
+      <i class="t-gfill"></i>
+      ${Z.map(z=>`<button type="button" data-dive="${z.d}" aria-label="${z.d} m"><em>${z.d}</em></button>`).join('')}
+    </div>
+    <div class="t-glab">${T('DEPTH','深度')}</div>
+  </aside>
+
+  <section class="t-zone" id="t-12" data-depth="12">
+    ${head({...Z[0],meta:`${exp.length} ${T('positions','段任职')} · 2014 — ${yr}`})}
+    <ol class="t-exp">
+      ${exp.map(e=>`<li data-rev>
+        <div class="t-when">${pick(e.date)}<span>${pick(e.to)}</span></div>
+        <div class="t-what">
+          <h3>${pick(e.role)}</h3>
+          <div class="t-org">${pick(e.org)}</div>
+          <ul>${e.points.map(p=>`<li>${pick(p)}</li>`).join('')}</ul>
+          <div class="t-tags">${e.tags.join(' · ')}</div>
+        </div>
+      </li>`).join('')}
+    </ol>
+  </section>
+
+  <section class="t-zone" id="t-34" data-depth="34">
+    ${head({...Z[1],meta:`${proj.length} ${T('entries','则')} · ${T('selected work','精选')}`})}
+    <ol class="t-proj">${proj.map(projRow).join('')}</ol>
+  </section>
+
+  <section class="t-zone" id="t-62" data-depth="62">
+    ${head({...Z[2],meta:`${skl.length} ${T('categories','类')} · ${itemCount} ${T('items','项')}`})}
+    <div class="t-skills">
+      ${skl.map(g=>`<div class="t-skill" data-rev>
+        <h3>${pick(g.name)}<span>${String(g.items.length).padStart(2,'0')}</span></h3>
+        <p>${g.items.join(' · ')}</p>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="t-zone" id="t-84" data-depth="84">
+    ${head({...Z[3],meta:T('who is down here','下面是谁')})}
+    <p class="t-lede" data-rev>${tx('about.text')}</p>
+    <blockquote class="t-quote" data-rev>${tx('about.quote')}</blockquote>
+    <div class="t-facts">
+      <div data-rev>
+        <h4>${T('LANGUAGES','语言')}</h4>
+        ${DATA.languages.map(l=>`<div class="t-lang"><span>${pick(l)}</span><i style="--v:${l.v}%"></i><em>${l.v}</em></div>`).join('')}
+      </div>
+      <div data-rev>
+        <h4>${T('EDUCATION','学历')}</h4>
+        ${DATA.education.map(d=>`<div class="t-edu"><span>${pick(d)}</span><em>${zh?d.metaZh:d.metaEn}</em></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="t-zone" id="t-104" data-depth="104">
+    ${head({...Z[4],meta:`${DATA.certifications.length} ${T('issued by S.F. Express · Anthropic','由 S.F. Express · Anthropic 签发')}`})}
+    <ol class="t-creds">
+      ${DATA.certifications.map((c,i)=>`<li data-rev>
+        <span>${String(i+1).padStart(2,'0')}</span>
+        <b>${pick(c)}</b>
+        <em>${c.date} · ${c.issuer} · ${c.id}</em>
+      </li>`).join('')}
+    </ol>
+  </section>
+
+  <section class="t-zone t-floor" id="t-120" data-depth="120">
+    ${head({...Z[5],meta:T('the seabed · say hello','海床 · 说句话')})}
+    <a class="t-mail" href="mailto:${DATA.contact.email}" data-rev>${DATA.contact.email}</a>
+    <div class="t-links" data-rev>
+      ${DATA.contact.links.map(l=>`<a href="${l.url}" ${l.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${l.label} ↗</a>`).join('')}
+    </div>
+    <div class="t-foot">
+      <span>© ${yr} TAN YIK CHUN</span>
+      <span>120 M · ${T('NO FURTHER','到底了')}</span>
+    </div>
+  </section>`;
+
+  root.querySelectorAll('[data-dive]').forEach(b=>b.addEventListener('click',()=>Tide.diveTo(+b.dataset.dive)));
+}
+
+/* ---------- TIDE driver ---------- */
 const Tide={
-  on:false, cv:null, ctx:null, W:0, H:0, dpr:1, raf:0, rip:[], frames:0, t0:0, fps:60, degrade:false, depth:0,
+  on:false, cv:null, ctx:null, W:0, H:0, dpr:1, raf:0, rip:[], frames:0, t0:0, fps:60, degrade:false,
+  depth:0, io:null, pts:[],
   enter(replay){
     freezeBuild();
     if(!this.on){ this.on=true; this.mount(); this.loop(); }
+    this.watch(replay);
+    this.measure();
     this.updateDepth();
-    if(replay) this.surface();
+    document.documentElement.classList.add('tide-mode');
   },
   leave(){
     if(!this.on) return;
     this.on=false;
+    document.documentElement.classList.remove('tide-mode');
     cancelAnimationFrame(this.raf); this.raf=0;
     if(this.cv) this.cv.style.display='none';
     removeEventListener('resize',this._rz);
     removeEventListener('pointermove',this._mv);
     removeEventListener('touchmove',this._mv);
+    removeEventListener('scroll',this._sc);
+    if(this.io){ this.io.disconnect(); this.io=null; }
     this.rip.length=0;
   },
-  pages(){ return $$('main > section'); },
-  surface(){
-    this.pages().forEach(s=>{ s.classList.remove('in'); void s.offsetWidth; s.classList.add('in'); });
+  zones(){ return $$('#tide-root .t-zone'); },
+  // the tick for a depth you have reached stays lit, so the gauge doubles as a map
+  lightTick(d){
+    const b=document.querySelector('.t-grail button[data-dive="'+d+'"]');
+    if(b) b.classList.add('on');
+  },
+  // reveal each block as it comes into view, glyph by glyph, same rhythm as the book
+  watch(replay){
+    if(this.io) this.io.disconnect();
+    const blocks=$$('#tide-root [data-rev]');
+    blocks.forEach(b=>{ if(replay) b.classList.remove('arrive'); });
+    this.io=new IntersectionObserver(es=>{
+      es.forEach(e=>{
+        if(!e.isIntersecting) return;
+        const el=e.target;
+        this.io.unobserve(el);
+        letterize(el);
+        if(el.classList.contains('t-name')) el.style.setProperty('--lt','78ms');  // the name is the opening, it earns a slower read
+        void el.offsetWidth;
+        el.classList.add('arrive');
+        const z=el.closest('.t-zone');
+        if(z) this.lightTick(z.dataset.depth);
+      });
+    },{rootMargin:'0px 0px -10% 0px',threshold:.06});
+    blocks.forEach(b=>this.io.observe(b));
+  },
+  measure(){
+    const root=document.getElementById('tide-root'); if(!root) return;
+    const top=root.getBoundingClientRect().top+scrollY;
+    const hero=root.querySelector('.t-hero');
+    const y0=hero?hero.getBoundingClientRect().bottom+scrollY-innerHeight*0.42:top;
+    const pts=[{y:y0,d:0}];
+    this.zones().forEach(z=>pts.push({y:z.getBoundingClientRect().top+scrollY,d:+z.dataset.depth}));
+    const last=pts[pts.length-1];
+    pts.push({y:Math.max(last.y+1,top+root.offsetHeight-innerHeight),d:last.d});
+    this.pts=pts;
+  },
+  depthAt(y){
+    const p=this.pts; if(!p.length) return 0;
+    const mid=y+innerHeight*0.42;
+    for(let i=1;i<p.length;i++){
+      if(mid<p[i].y){
+        const a=p[i-1], t=Math.min(1,Math.max(0,(mid-a.y)/Math.max(1,p[i].y-a.y)));
+        return a.d+(p[i].d-a.d)*t;
+      }
+    }
+    return p[p.length-1].d;
+  },
+  updateDepth(){
+    const d=this.depthAt(scrollY||0);
+    this.depth=Math.min(1,d/120);
+    document.documentElement.style.setProperty('--dive',this.depth.toFixed(4));
+    const n=document.getElementById('t-gnum');
+    if(n) n.textContent=String(Math.round(d)).padStart(3,'0');
+  },
+  diveTo(m){
+    const z=document.getElementById('t-'+m); if(!z) return;
+    const y=z.getBoundingClientRect().top+scrollY-innerHeight*0.12;
+    scrollTo({top:Math.max(0,y),behavior:'smooth'});
   },
   mount(){
     let cv=document.getElementById('tide-canvas');
@@ -1189,32 +1390,23 @@ const Tide={
     cv.style.display='block';
     this.cv=cv; this.ctx=cv.getContext('2d');
     this.resize();
-    this._rz=()=>this.resize();
+    this._rz=()=>{ this.resize(); this.measure(); this.updateDepth(); };
     this._mv=e=>{
       const p=e.touches?e.touches[0]:e;
       this.rip.push({x:p.clientX,y:p.clientY,r:0,a:.42});
       if(this.rip.length>16) this.rip.shift();
     };
-    this._sc=null;
+    this._sc=()=>this.updateDepth();
     addEventListener('resize',this._rz);
     addEventListener('pointermove',this._mv,{passive:true});
     addEventListener('touchmove',this._mv,{passive:true});
-    let d=document.getElementById('depth');
-    if(!d){ d=document.createElement('div'); d.id='depth'; d.innerHTML='<b>000</b><span>m<i>DEPTH</i></span>'; document.body.appendChild(d); }
-    this.depthEl=d;
+    addEventListener('scroll',this._sc,{passive:true});
   },
   resize(){
     if(!this.cv) return;
     this.W=innerWidth; this.H=innerHeight; this.dpr=Math.min(devicePixelRatio||1,1.5);
     this.cv.width=this.W*this.dpr; this.cv.height=this.H*this.dpr;
     this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
-  },
-  updateDepth(){
-    const max=document.documentElement.scrollHeight-innerHeight;
-    const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
-    this.depth=p;
-    const b=this.depthEl&&this.depthEl.querySelector('b');
-    if(b) b.textContent=String(Math.round(p*120)).padStart(3,'0');
   },
   loop(){
     this.raf=requestAnimationFrame(()=>this.loop());
@@ -1224,8 +1416,8 @@ const Tide={
       this.fps=this.frames*1000/(now-this.t0); this.frames=0; this.t0=now;
       this.degrade=this.fps<45;
     }
-    if(now-(this._lastD||0)>90){ this._lastD=now; this.updateDepth(); }
     this.frames++;
+    if(now-(this._lastD||0)>90){ this._lastD=now; this.updateDepth(); }
     this.draw(now);
   },
   draw(now){
@@ -1233,21 +1425,24 @@ const Tide={
     const W=this.W, H=this.H, t=now/1000, d=this.depth;
     c.clearRect(0,0,W,H);
     const g=c.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,'rgba(3,12,20,'+(0.08+d*0.30).toFixed(3)+')');
-    g.addColorStop(1,'rgba(0,4,8,'+(0.50+d*0.28).toFixed(3)+')');
+    g.addColorStop(0,'rgba(3,12,20,'+(0.06+d*0.34).toFixed(3)+')');
+    g.addColorStop(1,'rgba(0,4,8,'+(0.42+d*0.34).toFixed(3)+')');
     c.fillStyle=g; c.fillRect(0,0,W,H);
     if(!this.degrade){
+      // light shafts shorten as you go down
       c.globalCompositeOperation='screen';
+      const reach=H*(0.95-d*0.55);
       for(let i=0;i<3;i++){
-        const x=W*(0.22+i*0.28)+Math.sin(t*0.22+i*1.7)*W*0.06;
-        const w=W*0.11;
-        const lg=c.createLinearGradient(x-w,0,x+w,H*0.9);
+        const x=W*(0.24+i*0.27)+Math.sin(t*0.19+i*1.7)*W*0.05;
+        const w=W*0.10;
+        const lg=c.createLinearGradient(x-w,0,x+w,reach);
+        const a=(0.055+Math.sin(t*0.4+i)*0.014)*(1-d*0.65);
         lg.addColorStop(0,'rgba(120,215,240,0)');
-        lg.addColorStop(.45,'rgba(120,215,240,'+(0.055+Math.sin(t*0.4+i)*0.015).toFixed(3)+')');
+        lg.addColorStop(.45,'rgba(120,215,240,'+a.toFixed(3)+')');
         lg.addColorStop(1,'rgba(120,215,240,0)');
         c.fillStyle=lg;
         c.beginPath();
-        c.moveTo(x-w,0); c.lineTo(x+w,0); c.lineTo(x+w+H*0.28,H*0.9); c.lineTo(x-w+H*0.28,H*0.9);
+        c.moveTo(x-w,0); c.lineTo(x+w,0); c.lineTo(x+w+reach*0.26,reach); c.lineTo(x-w+reach*0.26,reach);
         c.closePath(); c.fill();
       }
       c.globalCompositeOperation='source-over';
@@ -1257,11 +1452,11 @@ const Tide={
       r.r+=1.7; r.a*=0.972;
       if(r.a<0.012){ this.rip.splice(i,1); continue; }
       c.beginPath(); c.arc(r.x,r.y,r.r,0,6.2832);
-      c.strokeStyle='rgba(255,122,89,'+(r.a*0.55).toFixed(3)+')'; c.lineWidth=1.2; c.stroke();
+      c.strokeStyle='rgba(255,122,89,'+(r.a*0.5).toFixed(3)+')'; c.lineWidth=1.2; c.stroke();
       const r2=r.r-7;
       if(r2>0){
         c.beginPath(); c.arc(r.x,r.y,r2,0,6.2832);
-        c.strokeStyle='rgba(165,228,245,'+(r.a*0.26).toFixed(3)+')'; c.lineWidth=1; c.stroke();
+        c.strokeStyle='rgba(165,228,245,'+(r.a*0.24).toFixed(3)+')'; c.lineWidth=1; c.stroke();
       }
     }
   }
