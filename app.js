@@ -725,7 +725,8 @@ const FOLIO_KEYS=[
   {key:'projects',  n:'03',en:'PROJECTS',  zh:'项目'},
   {key:'skills',    n:'04',en:'SKILLS',    zh:'技能'},
   {key:'about',     n:'05',en:'PROFILE',   zh:'关于'},
-  {key:'contact',   n:'06',en:'CONTACT',   zh:'联系'}
+  {key:'credentials',n:'06',en:'CREDENTIALS',zh:'认证'},
+  {key:'contact',   n:'07',en:'CONTACT',   zh:'联系'}
 ];
 /* every glyph becomes a span so the whole book reveals the same way */
 function letterize(sheet){
@@ -798,7 +799,7 @@ function buildFolio(){
           ${FOLIO_KEYS.map(s=>`<li><button data-sheet-go="${s.key}"><b>${s.n}</b><i></i><span>${T(s.en,s.zh)}</span></button></li>`).join('')}
         </ol>
       </div>
-      <div class="f-cover-foot"><span>CHERAS · SELANGOR · MY</span><span>${T('SIX PAGES','共六页')}</span><span>${yr}</span></div>
+      <div class="f-cover-foot"><span>CHERAS · SELANGOR · MY</span><span>${T('SEVEN PAGES','共七页')}</span><span>${yr}</span></div>
     </section>
 
     <section class="f-sheet f-spread" data-sheet="experience" data-n="02">
@@ -838,18 +839,26 @@ function buildFolio(){
       </div>
     </section>
 
-    <section class="f-sheet f-spread" data-sheet="skills" data-n="04">
-      <div class="f-page f-page-open">
-        <div class="f-run"><b>04</b><span>${T('SKILLS','技能')}</span></div>
-        <h2 class="f-opener">${T('SKILLS','技能')}</h2>
-        <div class="f-openmeta">${skl.length} ${T('categories','类')} · ${itemCount} ${T('items','项')}</div>
+    <section class="f-sheet f-skills" data-sheet="skills" data-n="04">
+      <div class="f-run"><b>04</b><span>${T('SKILLS','技能')}</span></div>
+      <h2 class="f-opener f-opener-sm">${T('SKILLS','技能')}</h2>
+      <div class="f-openmeta">${skl.length} ${T('categories','类')} · ${itemCount} ${T('items','项')}</div>
+      <div class="f-rule"></div>
+      <div class="f-cats">
+        ${skl.map(g=>`<div class="f-cat-blk">
+          <h3>${pick(g.name)}<span>${String(g.items.length).padStart(2,'0')}</span></h3>
+          <p>${g.items.join(' · ')}</p>
+        </div>`).join('')}
+      </div>
+    </section>
+
+    <section class="f-sheet f-spread" data-sheet="about" data-n="05">
+      <div class="f-page f-page-open f-article">
+        <div class="f-run"><b>05</b><span>${T('PROFILE','关于')}</span></div>
+        <h2 class="f-opener f-opener-sm">${T('PROFILE','关于')}</h2>
         <div class="f-rule"></div>
-        <div class="f-cats">
-          ${skl.map(g=>`<div class="f-cat-blk">
-            <h3>${pick(g.name)}<span>${String(g.items.length).padStart(2,'0')}</span></h3>
-            <p>${g.items.join(' · ')}</p>
-          </div>`).join('')}
-        </div>
+        <p class="f-drop">${tx('about.text')}</p>
+        <blockquote>${tx('about.quote')}</blockquote>
       </div>
       <div class="f-page">
         <div class="f-run"><span>${T('LANGUAGES','语言')}</span></div>
@@ -863,25 +872,23 @@ function buildFolio(){
       </div>
     </section>
 
-    <section class="f-sheet f-spread" data-sheet="about" data-n="05">
-      <div class="f-page f-page-open f-article">
-        <div class="f-run"><b>05</b><span>${T('PROFILE','关于')}</span></div>
-        <h2 class="f-opener f-opener-sm">${T('PROFILE','关于')}</h2>
-        <div class="f-rule"></div>
-        <p class="f-drop">${tx('about.text')}</p>
-        <blockquote>${tx('about.quote')}</blockquote>
-      </div>
-      <div class="f-page">
-        <div class="f-run"><span>${T('CERTIFICATIONS','证书')} · ${DATA.certifications.length}</span></div>
-        <ol class="f-certs">
-          ${DATA.certifications.map(c=>`<li><span>${c.date}</span><b>${pick(c)}</b><em>${c.issuer}</em></li>`).join('')}
-        </ol>
-      </div>
+    <section class="f-sheet f-creds" data-sheet="credentials" data-n="06">
+      <div class="f-run"><b>06</b><span>${T('CREDENTIALS','认证')} · ${DATA.certifications.length}</span></div>
+      <h2 class="f-opener f-opener-sm">${T('CREDENTIALS','认证')}</h2>
+      <div class="f-openmeta">${T('ISSUED BY','签发')} S.F. EXPRESS · ANTHROPIC</div>
+      <div class="f-rule"></div>
+      <ol class="f-cred-grid">
+        ${DATA.certifications.map((c,i)=>`<li class="f-cred">
+          <div class="f-cred-top"><span>${String(i+1).padStart(2,'0')}</span><span>${c.date}</span></div>
+          <h3>${pick(c)}</h3>
+          <div class="f-cred-foot"><span>${c.issuer}</span><span>${T('ID','编号')} ${c.id}</span></div>
+        </li>`).join('')}
+      </ol>
     </section>
 
-    <section class="f-sheet f-contact" data-sheet="contact" data-n="06">
+    <section class="f-sheet f-contact" data-sheet="contact" data-n="07">
       <div class="f-contact-in">
-        <div class="f-run"><b>06</b><span>${T('CONTACT','联系')}</span></div>
+        <div class="f-run"><b>07</b><span>${T('CONTACT','联系')}</span></div>
         <h2 class="f-opener">${T('Say hello.','说句话吧。')}</h2>
         <a class="f-mail" href="mailto:${DATA.contact.email}">${DATA.contact.email}</a>
         <div class="f-links">
@@ -1026,7 +1033,7 @@ const Folio={
     const key=pages[n]&&(pages[n].dataset.sheet||pages[n].id);
     $$('[data-scroll]').forEach(b=>b.classList.toggle('active',b.dataset.scroll===key));
     const sheet=pages[n];
-    if(sheet){
+    if(sheet&&n!==from){
       letterize(sheet);
       sheet.classList.remove('arrive'); void sheet.offsetWidth; sheet.classList.add('arrive');
       clearTimeout(this._arrT); this._arrT=setTimeout(()=>sheet.classList.remove('arrive'),1900);
@@ -1097,7 +1104,7 @@ const Folio={
       this._curlOff();
       const target=dx<-th?this.i+1:dx>th?this.i-1:this.i;
       if(target!==this.i){ this._noCurl=true; this.go(target); this._noCurl=false; }
-      else this.go(this.i);
+      else if(track) track.style.transform=`translate3d(${-this.i*100}vw,0,0)`;   // same page: just settle, never replay
     };
     this._resize=()=>{ this.desktop=matchMedia('(min-width:1101px)').matches; this.go(this.i,false); };
     addEventListener('wheel',this._wheel,{passive:false});

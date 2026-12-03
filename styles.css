@@ -1005,3 +1005,32 @@ html.f-drag #f-track::before{opacity:1}
   .f-sheet::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){.f-curl{display:none!important}}
+
+/* ---- skills as one page, two columns ---- */
+.f-skills .f-cats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem clamp(2rem,4vw,3.5rem)}
+
+/* ---- credentials: nine stubs in a ruled grid ---- */
+.f-cred-grid{list-style:none;margin:1.9rem 0 0;padding:0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--text)}
+.f-cred{position:relative;padding:1rem 1.2rem 1rem 0;
+  border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft);
+  transition:background-color .2s}
+.f-cred:nth-child(3n){border-right:0}
+.f-cred::before{content:"";position:absolute;left:0;top:.7rem;bottom:.7rem;width:2px;background:var(--signal);
+  transform:scaleY(0);transform-origin:top;transition:transform .28s var(--ease)}
+.f-cred:hover::before{transform:scaleY(1)}
+.f-cred:hover{background:rgba(194,64,42,.045)}
+.f-cred:hover h3{color:var(--signal)}
+.f-cred h3{font-family:var(--font-display);font-weight:400;font-size:.95rem;line-height:1.35;
+  margin:.6rem 0 .9rem;min-height:2.7em;transition:color .2s}
+.f-cred-top,.f-cred-foot{display:flex;justify-content:space-between;gap:.7rem;
+  font-family:var(--font-mono);font-size:.52rem;letter-spacing:.12em;color:var(--muted-2)}
+.f-cred-top span:first-child{color:var(--signal)}
+.f-cred-foot{font-size:.5rem;letter-spacing:.08em}
+
+@media (max-width:1100px){
+  .f-skills .f-cats{grid-template-columns:1fr;gap:1.2rem}
+  .f-cred-grid{grid-template-columns:1fr;margin-top:1.4rem}
+  .f-cred{border-right:0;padding-right:0}
+  .f-cred h3{min-height:0}
+}
