@@ -703,20 +703,22 @@ function setupTheme(){
   });
 }
 
-// Re-assemble what is on screen; everything else stays solid. Watchdog = no blank page.
+// Re-assemble what is on screen; anything else stays idle so it animates when you reach it.
 function replayEntrance(){
   const B=window.Builder;
   document.querySelectorAll('.section').forEach(s=>s.classList.add('in'));
   if(!B) return;
   B.init();
-  const vh=innerHeight;
-  B.items.forEach(it=>{
-    const r=it.el.getBoundingClientRect();
-    if(r.bottom<60||r.top>vh-40) B.finish(it);
-  });
   B.start();
   clearTimeout(replayTimer);
-  replayTimer=setTimeout(()=>{ B.items.forEach(it=>{ if(it.state!=='done') B.finish(it); }); },2600);
+  replayTimer=setTimeout(()=>{
+    const vh=innerHeight;
+    B.items.forEach(it=>{
+      if(it.state==='done') return;
+      const r=it.el.getBoundingClientRect();
+      if(r.top<vh&&r.bottom>0) B.finish(it);   // only rescue what can be seen
+    });
+  },2600);
 }
 
 /* ---------- FOLIO: a printed document built from DATA, not a reskin ---------- */
